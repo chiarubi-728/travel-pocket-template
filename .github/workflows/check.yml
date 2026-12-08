@@ -1,0 +1,26 @@
+name: Check travel template
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test data and travel helpers
+        run: node --test tests/core.test.mjs
+      - name: Check JavaScript
+        run: |
+          node --check web/assets/app.js
+          node --check worker/index.js
+      - name: Build portable outputs
+        run: |
+          node scripts/build.mjs
+          node scripts/single-file.mjs

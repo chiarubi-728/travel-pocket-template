@@ -1,0 +1,1 @@
+window.TRAVEL_DATA=window.TRAVEL_DATA||{};window.TRAVEL_DATA.trip={"schemaVersion":1,"id":"my-trip","title":"下一站，換個地方放空","subtitle":"把計畫放進口袋，把回憶帶回家。","destination":"","startDate":"","endDate":"","flights":[],"stays":[],"days":[],"food":[],"gifts":[],"bookmarks":[],"visits":{},"notes":""};

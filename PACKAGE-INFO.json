@@ -1,0 +1,18 @@
+{
+  "createdOn": "2026-12-08",
+  "sourceDesign": "旅行時間軸、深藍綠與米白卡片，依既有旅遊網站重新整理",
+  "coupons": {
+    "okinawa": 15,
+    "other": 27,
+    "total": 42,
+    "snapshotOn": "2026-12-01"
+  },
+  "pokefuta": {
+    "total": 496,
+    "prefectures": 43,
+    "source": "https://local.pokemon.jp/manhole/",
+    "snapshotOn": "2026-12-08"
+  },
+  "personalData": "行程、航班、住宿、訂位、電子郵件、旅行紀錄、私人試算表及原站雲端識別均未收錄",
+  "storage": "預設僅本機；附獨立 Cloudflare Worker + D1 共用後端"
+}

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS shared_trip (
+  id TEXT PRIMARY KEY NOT NULL,
+  data TEXT NOT NULL,
+  revision INTEGER NOT NULL,
+  updated_at TEXT NOT NULL
+);
