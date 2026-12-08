@@ -1,19 +1,19 @@
 # 旅行口袋｜可分享的旅遊網站範本
 
-將這包交給自己的 ChatGPT、Codex、Claude 或 Claude Code，建立各自獨立的旅程網站。保留旅行時間軸、卡片、Google 地圖、可編輯清單與旅行心得，並附日本優惠券與寶可夢水溝蓋資料。
+使用 ChatGPT、Codex、Claude 或 Claude Code，從這份範本建立獨立的旅遊網站。內含旅行時間軸、Google 地圖、可編輯清單與旅行心得，並附日本優惠券與寶可夢水溝蓋資料。
 
 ## 用 GitHub 開始下一趟旅行
 
 在這個儲存庫按 **Use this template → Create a new repository**，或先下載 **Code → Download ZIP**。每一趟旅行建立一個新專案，例如 `tokyo-2027`、`kyoto-2027`；這份範本保持空白，旅程結束後保留各自的旅行網站與備份。
 
-把新專案交給自己的 AI，貼上 [啟動提示詞](docs/AI-START-PROMPT.txt)，再提供日期、住宿、航班與想去的地方。不要把自己的訂位、聯絡方式或私人心得直接提交到公開範本。
+將新專案提供給使用中的 AI 工具，貼上 [啟動提示詞](docs/AI-START-PROMPT.txt)，再提供日期、住宿、航班與想去的地方。個人訂位、聯絡方式及私人心得請保存在個人旅程專案或資料庫，避免提交至公開儲存庫。
 
-GitHub 上的原始碼不等於已部署的共用網站：本機試用不需帳號或 API key，同行同步要設定自己那份後端。完整說明見下方。
+GitHub 上的原始碼不等於已部署的共用網站：本機試用不需帳號或 API key，跨裝置共用需另外設定後端。完整說明見下方。
 
 ## 開始使用
 
 1. 先讀 `START-HERE.txt`。
-2. 把 `docs/AI-START-PROMPT.txt` 貼給 AI，附上整包範本和旅行資料。
+2. 把 `docs/AI-START-PROMPT.txt` 貼給 AI，附上完整範本和旅行資料。
 3. 只想先看畫面：開 `旅行口袋-單檔預覽.html` 或 `web/index.html`。單檔版已內含 CSS、程式與資料，適合先試用或交給聊天 AI；正式共用請使用完整原始碼。瀏覽器若限制本機儲存／定位，改用以下預覽。
 
 ```sh
@@ -43,19 +43,19 @@ node scripts/build.mjs
 
 修改原始碼後可執行 `node scripts/single-file.mjs` 重新產生單檔版；單檔不是另一份需要手工維護的程式。
 
-把 `dist/` 發布到你自己可用的靜態網站空間。資料仍在各人的瀏覽器，**不會跨裝置同步**。瀏覽器換裝置、清資料或換網址後，需匯入備份。
+將 `dist/` 發布到靜態網站空間。資料儲存在使用者的瀏覽器，**不會跨裝置同步**。瀏覽器換裝置、清資料或換網址後，需匯入備份。
 
-用 ChatGPT Sites 時請建立**新的** Site 身分。使用其標準註冊、建置、封裝、發布流程，靜態輸出目錄為 `dist`；本包沒有原站 project_id，也不需要覆蓋原站。Cloudflare 的 `wrangler.jsonc` 不會自動套用到 ChatGPT Sites。
+用 ChatGPT Sites 時請建立**新的** Site 身分。使用其標準註冊、建置、封裝、發布流程，靜態輸出目錄為 `dist`；每個旅程使用獨立的 Site 專案識別。Cloudflare 的 `wrangler.jsonc` 不會自動套用到 ChatGPT Sites。
 
 ### 同行一起用：Cloudflare Worker＋D1
 
-使用 `worker/index.js`、`migrations/0001_trip.sql`、`wrangler.jsonc`。依 [雲端說明](docs/CLOUD-SETUP.md) 在**朋友自己的帳號**建立獨立資料庫與網站；目前只有預留的本機測試 ID，沒有連上任何人的正式資料。
+使用 `worker/index.js`、`migrations/0001_trip.sql`、`wrangler.jsonc`。依 [雲端說明](docs/CLOUD-SETUP.md) 在**部署者的帳號**建立獨立資料庫與網站；設定檔中的資料庫 ID 為佔位值，正式發布前需替換。
 
-一個部署網址對應一份共用旅程。沿用免登入的模式，持有網址者可查看及編輯。若要改為私人登入版，請讓 AI 另行實作登入授權，不能只加一個前端密碼輸入框。
+一個部署網址對應一份共用旅程。預設採用免登入模式，持有網址者可查看及編輯。若要改為私人登入版，請讓 AI 另行實作登入授權，不能只加一個前端密碼輸入框。
 
-## 給不同 AI
+## 搭配 AI 工具使用
 
-- ChatGPT／Codex：讀 `docs/AI-HANDOFF.md`，在朋友帳號部署獨立網站。
+- ChatGPT／Codex：讀 `docs/AI-HANDOFF.md`，在部署者的帳號建立獨立網站。
 - Claude／Claude Code：可直接接手這份 HTML/CSS/JS。若改成 Claude Artifact，請連同保存、分享及登入限制一併重新驗證，不能假定原後端自動相容。
 - 只有聊天介面、無法解壓 ZIP 時：優先提供 `AI-START-PROMPT.txt`、`AI-HANDOFF.md`，再上傳或貼上 `web/` 和資料檔，依介面檔案限制分批提供。請 AI 保留所有 42 筆優惠及完整水溝蓋資料。
 
@@ -76,8 +76,8 @@ node --test tests/*.test.mjs
 node scripts/build.mjs
 ```
 
-測試範圍與實際結果見 `docs/VALIDATION.md`。正式跨裝置共用仍需部署在朋友自己的帳號後測一次。
+測試範圍與實際結果見 `docs/VALIDATION.md`。正式部署後，仍需以多個裝置確認共用功能。
 
 ## 資料與權利
 
-原始旅行的個人內容及正式網站識別皆未帶入。優惠券來源、角色名稱與寶可夢圖片的權利屬原權利人，圖片只連到官方圖源，原券條碼不重畫、不裁切。請看 [資料來源](docs/DATA-SOURCES.md)。
+範本提供空白旅程，不含個人訂位、帳號憑證或正式服務識別。優惠券來源、角色名稱與寶可夢圖片的權利屬原權利人，圖片只連到官方圖源，原券條碼不重畫、不裁切。請看 [資料來源](docs/DATA-SOURCES.md)。

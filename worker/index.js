@@ -4,13 +4,13 @@ const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:
 export default {async fetch(request,env){
  const url=new URL(request.url);
  if(url.pathname!=='/api/trip')return env.ASSETS.fetch(request);
- if(!env.DB)return json({error:'共用資料庫尚未設定。請部署自己的 D1 並套用 migrations/0001_trip.sql。'},503);
+ if(!env.DB)return json({error:'共用資料庫尚未設定。請部署獨立 D1 資料庫 並套用 migrations/0001_trip.sql。'},503);
  if(request.method==='GET'){
   try{const row=await env.DB.prepare('SELECT data,revision FROM shared_trip WHERE id=?').bind('trip-v1').first();return json({trip:row?JSON.parse(row.data):null,revision:row?.revision||0});}
   catch{return json({error:'資料庫尚未就緒，請確認已套用 migration。'},503);}
  }
  if(request.method!=='PUT')return json({error:'不支援這個方法。'},405);
- if(request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')==='cross-site')return json({error:'請從你們自己的旅程網站操作。'},403);
+ if(request.headers.get('origin')!==url.origin||request.headers.get('sec-fetch-site')==='cross-site')return json({error:'請從目前旅程網站操作。'},403);
  if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return json({error:'請傳送 JSON。'},415);
  if(Number(request.headers.get('content-length')||0)>1000000)return json({error:'內容過大。'},413);
  let input;

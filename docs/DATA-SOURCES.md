@@ -4,8 +4,8 @@
 
 - 15 項沖繩優先＋27 筆其他地區／平台收藏，共 42 筆。
 - 快照整理：2026/12/1；打包日期：2026/12/8。本次保留資料，不聲稱於 12/8 重新確認每張優惠仍可使用。
-- 原收藏來源：[alin_chuang 日本優惠券懶人包](https://alinchuang.my.canva.site/)。每張卡保留原券頁及來源；沖繩優先項目另有原先官方／合作頁。
-- 主來源檔：`coupons-original-primary.json`、`coupons-original-collection.json`；統一給 UI 使用：`coupons.json`、`coupons.js`。原本移除的 UNIQLO 首次會員券沒有重新加入。
+- 原收藏來源：[alin_chuang 日本優惠券懶人包](https://alinchuang.my.canva.site/)。每張卡保留原券頁及來源；沖繩優先項目另附官方／合作頁。
+- 主來源檔：`coupons-original-primary.json`、`coupons-original-collection.json`；統一給 UI 使用：`coupons.json`、`coupons.js`。未收錄 UNIQLO 首次會員限定券。
 - 包含其他地區藥妝、百貨、機場、品牌與平台，並非全日本所有店家的全部優惠。
 - 券面原圖只保留連結，不裁圖、不重畫條碼、不代按「使用」。部分優惠需要原頁或指定付款方式。
 - 日期有明確 YYYY/MM/DD 時顯示是否已過；沒有固定期限、條件尚未確認者仍需開原券核對。折扣是否能與免稅併用以門市條件為準。
