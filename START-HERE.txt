@@ -3,7 +3,13 @@
 三個步驟開始使用
 1. 將完整範本提供給 ChatGPT、Codex 或 Claude，貼上 docs/AI-START-PROMPT.txt。
 2. 提供目的地、日期、同行人數及已訂航班／飯店。還沒決定的先留空。
-3. 告訴 AI 使用「本機保存」或「同網址共用編輯」。共用模式需建立獨立雲端資料庫，範本已附程式及設定說明。
+3. AI 預設使用 ChatGPT Sites 發布，提供 chatgpt.site 網址；有 Sites 工具時不必先選平台。若需同行共用編輯，再說明共用需求；未指定時採本機保存。
+
+預設發布到 chatgpt.site
+GitHub 只用來取得範本，直接下載 ZIP 或提供公開儲存庫連結即可，不必先建立儲存庫或設定 GitHub Pages。
+AI 應先確認可用的 Sites 工具，依當前 Sites 技能建立獨立網站並發布。
+只有指定其他平台，或目前環境沒有 Sites 工具／Sites 發布無法完成時，才詢問替代平台。其他 AI 工具未必能使用 chatgpt.site。
+發布平台不會自動決定公開範圍；新站與既有站的存取方式依 Sites 設定處理。
 
 預覽網站
 直接開啟「旅行口袋-單檔預覽.html」或 web/index.html 可以查看、編輯與下載旅程備份。
@@ -22,13 +28,14 @@ HTTPS 正式網址或 localhost 才能可靠使用定位。
 
 重要差別
 本機模式：只存在同一瀏覽器，不能因為傳了網址就自動同步。
-共用模式：部署 worker/ 與獨立 D1 資料庫後，同一網址的同行者可共用；不需要 AI API key。
+共用模式：預設在 Sites 內適配 worker/ 與獨立 D1 資料庫，確認網站存取權限後，同一網址的同行者可共用；不需要 AI API key 或另開 Cloudflare 帳號。
 不要把記錄只留在瀏覽器，請定期按「下載旅程備份」。
 
 檔案說明
 README.md：完整使用方式。
 docs/AI-HANDOFF.md：給 AI 的開發交接與驗收條件。
-docs/CLOUD-SETUP.md：獨立雲端共用設定。
+docs/SITES-SETUP.md：預設的 chatgpt.site 發布與共用設定。
+docs/CLOUD-SETUP.md：選配的自有 Cloudflare 部署設定。
 docs/DATA-SOURCES.md：優惠券、水溝蓋來源與更新方式。
 docs/TRIP-SCHEMA.md：批次填入行程的 JSON 格式。
 web/：可直接使用的網站。

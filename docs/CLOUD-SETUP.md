@@ -1,6 +1,8 @@
-# 同行免登入共用：獨立 Cloudflare Worker + D1
+# 選配部署：自有 Cloudflare Worker + D1
 
-這是選配。直接開 HTML、純靜態部署都是本機保存；只有完成這裡的後端才會跨裝置共用。請以部署者的帳號建立獨立資料庫。
+**預設發布方式是 ChatGPT Sites（chatgpt.site），請先讀 [Sites 發布指南](SITES-SETUP.md)。** 有 Sites 工具時，不需要另外註冊 Cloudflare，也不要先執行以下登入／部署指令。
+
+本頁僅供使用者選擇自有 Cloudflare 部署後使用。直接開 HTML、純靜態部署都是本機保存；完成後端並驗證後才會跨裝置共用。請以部署者的帳號建立獨立資料庫。
 
 ## 前置
 
@@ -45,9 +47,9 @@ npx wrangler deploy
 
 本機整合測試與正式部署需分別驗證。網站流量、資料庫費用及使用額度以部署帳號的託管方案為準。
 
-## 若改用 ChatGPT Sites / Claude
+## ChatGPT Sites 或其他平台
 
-請讓使用中的 AI 工具讀取 `AI-HANDOFF.md`，把 `/api/trip` 與資料表適配到它支援的後端。這裡的 Cloudflare CLI 設定不會自動在另一個平台生效。無法提供共用後端時，保留本機模式並清楚標示，不以 localStorage 冒充同步。
+ChatGPT Sites 為預設路徑，請依 `SITES-SETUP.md` 與當前 Sites 技能，在平台內適配 `/api/trip`、D1 與 migration。其他平台只在使用者選擇後適配。這裡的 Cloudflare CLI 設定不會自動在另一個平台生效。無法提供共用後端時，保留本機模式並清楚標示，不以 localStorage 冒充同步。
 
 ## 官方文件
 

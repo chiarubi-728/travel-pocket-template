@@ -4,6 +4,14 @@
 
 使用這份範本建立獨立的旅遊網站，每個旅程使用各自的設定與資料庫。範本為一般原始碼專案，可透過 GitHub 複製或下載 ZIP，不依賴特定 AI 的私人 Skill。
 
+## 發布預設
+
+使用者要求建立並發布網站時，預設使用 ChatGPT Sites，提供實際的 `chatgpt.site` 網址。有 Sites 工具時不先詢問主機平台。GitHub 僅是範本來源與選配的原始碼備份，不要要求先登入、建立儲存庫、設定 Pages 或購買網域。
+
+請讀 `AGENTS.md` 與 `docs/SITES-SETUP.md`，並以環境中當前 Sites 技能為準。只有使用者指定其他平台、環境沒有 Sites 工具或 Sites 發布無法完成時，才說明限制並詢問替代方案；不可自動切換平台，也不可讓使用者為這條預設路徑另外註冊 Cloudflare。
+
+新旅程建立新的 Site；修改既有旅程則沿用原專案。網站存取權限遵循 Sites 的新站預設或既有設定，不因選擇發布平台而自行公開私人內容。只編輯範本原始碼或只做本機工作時，不發布示範網站。
+
 ## 實作結構
 
 - `web/index.html`：單頁殼與導覽，hash 為 trip / guide / lids / coupons / setup。
@@ -25,11 +33,11 @@
 
 ## 保存方式
 
-預設靜態／本機，localStorage key 為 `travel-pocket-template-v1`，匯出 JSON 可搬裝置。每個正式部署 origin 有各自儲存；同一 origin 下若建立多個旅程站，請改獨立 key 避免互蓋。
+未指定跨裝置共用時，資料預設本機保存；這與預設發布到 Sites 是不同設定。localStorage key 為 `travel-pocket-template-v1`，匯出 JSON 可搬裝置。每個正式部署 origin 有各自儲存；同一 origin 下若建立多個旅程站，請改獨立 key 避免互蓋。
 
 共用版需要獨立 D1。GET 找不到 API 時仍顯示本機；API 存在但失敗不能宣稱已同步。PUT 版本衝突回 409，前端保留草稿並提示先下載、重新讀取後合併。這份是整份旅程鎖，並非多人即時協作 CRDT。
 
-Cloudflare 範例是可用的通用後端選項，不代表在 ChatGPT Sites／Claude Artifact 的 hosting 上可直接套同一設定。若使用 Sites，遵循當前 Sites skill 建立新的 Site，保留此應用程式；共用 API 要適配該平台 D1 與 migration 機制。每個部署須使用所屬專案的 project_id。
+共用模式預設在 Sites 內適配 `worker/index.js`、`/api/trip`、D1 與 migration。Sites 可管理託管資源，但必須依當前技能完成 Worker 建置與資料庫設定；現有 `wrangler.jsonc` 不會自動成為 Sites 設定。每個部署須使用所屬專案的 project_id。自有 Cloudflare 是使用者另行選擇時的備用路徑；Claude Artifact 等平台亦需個別適配。
 
 ## 驗收
 

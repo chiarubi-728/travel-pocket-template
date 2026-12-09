@@ -14,5 +14,6 @@
     "snapshotOn": "2026-12-08"
   },
   "personalData": "行程、航班、住宿、訂位、電子郵件、旅行紀錄、私人試算表及原站雲端識別均未收錄",
-  "storage": "預設僅本機；附獨立 Cloudflare Worker + D1 共用後端"
+  "storage": "預設本機保存；跨裝置共用優先在 Sites 內適配 D1；附自有 Cloudflare 選配後端",
+  "preferredHosting": "ChatGPT Sites（chatgpt.site）；有 Sites 工具時直接使用，否則詢問替代平台"
 }

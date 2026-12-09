@@ -2,13 +2,17 @@
 
 使用 ChatGPT、Codex、Claude 或 Claude Code，從這份範本建立獨立的旅遊網站。內含旅行時間軸、Google 地圖、可編輯清單與旅行心得，並附日本優惠券與寶可夢水溝蓋資料。
 
-## 用 GitHub 開始下一趟旅行
+## 最簡單的開始方式
 
-在這個儲存庫按 **Use this template → Create a new repository**，或先下載 **Code → Download ZIP**。每一趟旅行建立一個新專案，例如 `tokyo-2027`、`kyoto-2027`；這份範本保持空白，旅程結束後保留各自的旅行網站與備份。
+將公開儲存庫連結提供給 AI，或透過 **Code → Download ZIP** 下載完整範本，再貼上 [啟動提示詞](docs/AI-START-PROMPT.txt) 並提供旅行資料。**預設使用 ChatGPT Sites 發布到 `chatgpt.site`，不必先登入 GitHub、建立儲存庫或設定 GitHub Pages。**
+
+有 Sites 工具時，AI 會依當前 Sites 技能建立獨立旅程網站並回傳實際網址，不需先詢問發布平台。若使用者指定其他平台，或環境沒有 Sites 工具／Sites 發布無法完成，再詢問替代方案。其他 AI 工具未必能使用 `chatgpt.site`。
+
+每趟旅行建立獨立專案，結束後保留網站與備份。需要自行維護原始碼時，也可以選用 **Use this template → Create a new repository**；這是選配步驟。
 
 將新專案提供給使用中的 AI 工具，貼上 [啟動提示詞](docs/AI-START-PROMPT.txt)，再提供日期、住宿、航班與想去的地方。個人訂位、聯絡方式及私人心得請保存在個人旅程專案或資料庫，避免提交至公開儲存庫。
 
-GitHub 上的原始碼不等於已部署的共用網站：本機試用不需帳號或 API key，跨裝置共用需另外設定後端。完整說明見下方。
+GitHub 用來提供範本原始碼；網站發布預設使用 ChatGPT Sites。發布後的存取權限依 Sites 設定處理，跨裝置共用則需完成後端。完整說明見 [Sites 發布指南](docs/SITES-SETUP.md)。
 
 ## 開始使用
 
@@ -33,9 +37,15 @@ node scripts/serve.mjs
 - JSON 下載／匯入及列印。本機模式與共用模式顯示不同狀態。
 - 共用後端使用版本號防止兩人同時編輯互相蓋掉，衝突時保留未送出草稿供下載。
 
-## 兩種部署
+## 發布網站
 
-### 單人／先規劃：靜態網站
+### 預設：ChatGPT Sites（chatgpt.site）
+
+將 [啟動提示詞](docs/AI-START-PROMPT.txt) 與完整範本交給具有 Sites 工具的 AI。依 [Sites 發布指南](docs/SITES-SETUP.md)，每趟旅程建立新的 Site 並提供發布網址。原始碼備份、GitHub Pages、自有 Cloudflare 帳號與網域都不是必要的前置步驟。
+
+預設本機保存；需要同行跨裝置共用時，讓 AI 在 Sites 內適配既有 API、資料庫與 migration。範本目前附有通用 Worker 程式，**仍需依當前 Sites 工具與建置格式完成適配及驗證**，不能只發布靜態檔就宣稱能同步。
+
+### 靜態輸出／本機預覽
 
 ```sh
 node scripts/build.mjs
@@ -47,16 +57,16 @@ node scripts/build.mjs
 
 用 ChatGPT Sites 時請建立**新的** Site 身分。使用其標準註冊、建置、封裝、發布流程，靜態輸出目錄為 `dist`；每個旅程使用獨立的 Site 專案識別。Cloudflare 的 `wrangler.jsonc` 不會自動套用到 ChatGPT Sites。
 
-### 同行一起用：Cloudflare Worker＋D1
+### 選配：自有 Cloudflare Worker＋D1
 
-使用 `worker/index.js`、`migrations/0001_trip.sql`、`wrangler.jsonc`。依 [雲端說明](docs/CLOUD-SETUP.md) 在**部署者的帳號**建立獨立資料庫與網站；設定檔中的資料庫 ID 為佔位值，正式發布前需替換。
+僅在使用者選擇自有 Cloudflare 部署時使用這條路徑。使用 `worker/index.js`、`migrations/0001_trip.sql`、`wrangler.jsonc`，依 [Cloudflare 指南](docs/CLOUD-SETUP.md) 在部署者的帳號建立獨立資料庫與網站；設定檔中的資料庫 ID 為佔位值，正式發布前需替換。
 
 一個部署網址對應一份共用旅程。預設採用免登入模式，持有網址者可查看及編輯。若要改為私人登入版，請讓 AI 另行實作登入授權，不能只加一個前端密碼輸入框。
 
 ## 搭配 AI 工具使用
 
-- ChatGPT／Codex：讀 `docs/AI-HANDOFF.md`，在部署者的帳號建立獨立網站。
-- Claude／Claude Code：可直接接手這份 HTML/CSS/JS。若改成 Claude Artifact，請連同保存、分享及登入限制一併重新驗證，不能假定原後端自動相容。
+- ChatGPT／Codex：讀 `AGENTS.md`、`docs/AI-HANDOFF.md` 及 `docs/SITES-SETUP.md`，有 Sites 工具就預設發布到 `chatgpt.site`。
+- Claude／Claude Code 或其他環境：可接手這份 HTML/CSS/JS；先確認有無 Sites 工具，沒有時才詢問可用的發布方式。若選擇 Claude Artifact，需重新驗證保存、分享及登入限制，不能假定原後端自動相容。
 - 只有聊天介面、無法解壓 ZIP 時：優先提供 `AI-START-PROMPT.txt`、`AI-HANDOFF.md`，再上傳或貼上 `web/` 和資料檔，依介面檔案限制分批提供。請 AI 保留所有 42 筆優惠及完整水溝蓋資料。
 
 ## 更新資料
