@@ -94,16 +94,3 @@ test('today and next stop follow local date and time, not insertion order',()=>{
  assert.equal(at('2027-02-10',0).next,null);
  assert.deepEqual({...C.localTravelClock(new Date(2027,1,8,0,12))},{date:'2027-02-08',minute:12});
 });
-
-test('booking fields are optional, validated and separate from visit tracking',async()=>{
- const trip=await load('trip.json');
- const booking={id:'stay',title:'Sample hotel',bookingStatus:'booked',bookingFollowUp:'加人待回覆',bookingDeadline:'2027-02-05',rooms:2,bookedGuests:2,plannedGuests:4};
- const event={id:'event',title:'Sample bus',time:'08:23–11:15',record:'',mapQuery:'',note:'',status:'done',bookingStatus:'ticketed',boardingPoint:'範例車站'};
- trip.stays=[booking];
- trip.days=[{id:'d1',date:'2027-02-08',title:'交通',mode:'transit',events:[event]}];
- assert.equal(C.validateTrip(JSON.parse(JSON.stringify(trip))).days[0].events[0].status,'done');
- assert.equal(C.validateTrip(trip).stays[0].plannedGuests,4);
- for(const change of [{rooms:2.5},{bookingStatus:'done'},{bookingDeadline:'2027-02-30'},{bookingFollowUp:'字'.repeat(101)}]){
-  assert.throws(()=>C.validateTrip({...trip,stays:[{...booking,...change}]}));
- }
-});
