@@ -40,6 +40,9 @@
 
 - `days[].mode`：`walking` / `driving` / `transit`。
 - `events[].status`：`planned` / `done` / `skipped`。略過不刪除紀錄，會移出每日路線。
+- 行程、航班與住宿都可選填 **訂位狀態** `bookingStatus`（`candidate`, `pending`, `booked`, `ticketed`）、`bookingFollowUp`（100 字以內，如「加人待回覆」）及 `bookingDeadline`（YYYY-MM-DD）。這些欄位不影響遊玩紀錄。
+- 行程可選填 `boardingPoint`（200 字以內）；可用上車點地圖與地點地圖區分起訖位置。
+- 住宿可選填 `rooms`, `bookedGuests`, `plannedGuests`（正整數），依序為房間數、訂單登記人數、實際預計入住人數。舊備份不需要新增欄位。
 - `flights` / `stays` 元素：`id`、`title`、`date`、`time`、`note`、`url`、`mapQuery`。日期與時間用字串表示，可寫住宿區間。
 - `food` / `gifts` / `bookmarks` 元素：`id`、`title`、`area`、`note`、`url`、`mapQuery`。
 - 美食可選 `latitude`、`longitude`，必須一起填有效數字；無座標時不估距離。

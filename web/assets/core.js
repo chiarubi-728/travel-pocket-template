@@ -10,9 +10,39 @@ const mapsDirections=(destination,mode='walking')=>'https://www.google.com/maps/
 function routeSegments(events,mode='driving'){const stops=events.filter(e=>e.status!=='skipped'&&(e.mapQuery||e.title));const out=[];for(let i=0;i<stops.length-1;i+=4){const part=stops.slice(i,i+5),q=new URLSearchParams({api:'1',origin:part[0].mapQuery||part[0].title,destination:part.at(-1).mapQuery||part.at(-1).title,travelmode:mode});if(part.length>2)q.set('waypoints',part.slice(1,-1).map(s=>s.mapQuery||s.title).join('|'));out.push({url:'https://www.google.com/maps/dir/?'+q,labels:part.map(s=>s.title)});}return out;}
 const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 function dateRange(start,end){if(!isoDate(start)||!isoDate(end)||start>end)throw new Error('請填正確的起訖日期');const out=[];for(let t=Date.parse(start+'T12:00:00Z'),last=Date.parse(end+'T12:00:00Z');t<=last;t+=86400000){if(out.length>=60)throw new Error('單一旅程最多 60 天');out.push(new Date(t).toISOString().slice(0,10));}return out;}
-function validateTrip(t){if(!t||t.schemaVersion!==1||typeof t.id!=='string'||!t.id||t.id.length>100||typeof t.title!=='string'||!t.title.trim()||t.title.length>200)throw new Error('不是支援的旅程備份格式');for(const key of ['subtitle','destination','startDate','endDate','notes'])if(typeof t[key]!=='string'||t[key].length>10000)throw new Error('旅程欄位格式不正確：'+key);if(t.startDate||t.endDate)dateRange(t.startDate,t.endDate);for(const key of ['days','flights','stays','food','gifts','bookmarks'])if(!Array.isArray(t[key])||t[key].length>1500)throw new Error('清單格式或筆數不正確：'+key);if(t.days.length>60)throw new Error('最多 60 天');const ids=new Set();for(const d of t.days){if(!d||typeof d.id!=='string'||!d.id||ids.has(d.id)||!isoDate(d.date)||typeof d.title!=='string'||!Array.isArray(d.events)||d.events.length>100||!['driving','walking','transit'].includes(d.mode))throw new Error('每日行程格式不正確');ids.add(d.id);const eventIds=new Set();for(const e of d.events){if(!e||typeof e.id!=='string'||!e.id||eventIds.has(e.id)||!['planned','done','skipped'].includes(e.status))throw new Error('行程狀態或識別碼格式錯誤');eventIds.add(e.id);for(const key of ['title','time','note','record','mapQuery'])if(typeof e[key]!=='string'||e[key].length>10000)throw new Error('行程欄位格式錯誤：'+key);if(!e.title.trim())throw new Error('行程名稱不能空白');}}for(const key of ['food','gifts','bookmarks','flights','stays'])for(const x of t[key]){if(!x||typeof x.id!=='string'||typeof x.title!=='string'||!x.title.trim())throw new Error('清單內容格式錯誤');for(const f of ['note','area','url','mapQuery','date','time','address'])if(x[f]!==undefined&&typeof x[f]!=='string')throw new Error('清單欄位格式錯誤');if((x.latitude!==undefined||x.longitude!==undefined)&&!isPoint(x))throw new Error('清單座標格式錯誤');}if(!t.visits||typeof t.visits!=='object'||Array.isArray(t.visits)||Object.values(t.visits).some(v=>typeof v!=='boolean'))throw new Error('巡禮紀錄格式不正確');if(JSON.stringify(t).length>500000)throw new Error('旅程資料過大，請精簡內容');return t;}
+const bookingStates=['candidate','pending','booked','ticketed'];
+function validateBooking(item,stay=false){
+ if(item.bookingStatus!==undefined&&!bookingStates.includes(item.bookingStatus))throw new Error('訂位狀態不正確');
+ if(item.bookingFollowUp!==undefined&&(typeof item.bookingFollowUp!=='string'||item.bookingFollowUp.length>100))throw new Error('待處理事項最多 100 字');
+ if(item.bookingDeadline!==undefined&&!isoDate(item.bookingDeadline))throw new Error('截止日格式不正確');
+ if(item.boardingPoint!==undefined&&(typeof item.boardingPoint!=='string'||item.boardingPoint.length>200))throw new Error('上車點最多 200 字');
+ if(stay)for(const key of ['rooms','bookedGuests','plannedGuests'])if(item[key]!==undefined&&(!Number.isSafeInteger(item[key])||item[key]<1||item[key]>999))throw new Error('房間及人數需為 1 至 999 的整數');
+}
+function localTravelClock(now=new Date()){
+ const pad=n=>String(n).padStart(2,'0');
+ return {date:[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-'),minute:now.getHours()*60+now.getMinutes()};
+}
+function timeWindow(value){
+ const parsed=String(value??'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—－〜～~至]\s*([01]?\d|2[0-3]):([0-5]\d))?(?!\d)/);
+ if(!parsed)return null;
+ const start=Number(parsed[1])*60+Number(parsed[2]);
+ const end=parsed[3]===undefined?start:Number(parsed[3])*60+Number(parsed[4]);
+ return {start,end:Math.max(start,end)};
+}
+function tripOverview(days,clock=localTravelClock()){
+ const sorted=[...days].sort((a,b)=>a.date.localeCompare(b.date));
+ const today=sorted.find(d=>d.date===clock.date);
+ const defaultDay=today||sorted.find(d=>d.date>clock.date)||sorted[0];
+ for(const day of sorted.filter(d=>d.date>=clock.date)){
+  const choices=day.events.filter(e=>e.status==='planned').map(event=>({event,window:timeWindow(event.time)}));
+  const next=choices.filter(x=>x.window&&(day!==today||x.window.end>=clock.minute)).sort((a,b)=>a.window.start-b.window.start)[0]||choices.find(x=>!x.window);
+  if(next)return {today,defaultDay,next:{day,event:next.event}};
+ }
+ return {today,defaultDay,next:null};
+}
+function validateTrip(t){if(!t||t.schemaVersion!==1||typeof t.id!=='string'||!t.id||t.id.length>100||typeof t.title!=='string'||!t.title.trim()||t.title.length>200)throw new Error('不是支援的旅程備份格式');for(const key of ['subtitle','destination','startDate','endDate','notes'])if(typeof t[key]!=='string'||t[key].length>10000)throw new Error('旅程欄位格式不正確：'+key);if(t.startDate||t.endDate)dateRange(t.startDate,t.endDate);for(const key of ['days','flights','stays','food','gifts','bookmarks'])if(!Array.isArray(t[key])||t[key].length>1500)throw new Error('清單格式或筆數不正確：'+key);if(t.days.length>60)throw new Error('最多 60 天');const ids=new Set();for(const d of t.days){if(!d||typeof d.id!=='string'||!d.id||ids.has(d.id)||!isoDate(d.date)||typeof d.title!=='string'||!Array.isArray(d.events)||d.events.length>100||!['driving','walking','transit'].includes(d.mode))throw new Error('每日行程格式不正確');ids.add(d.id);const eventIds=new Set();for(const e of d.events){if(!e||typeof e.id!=='string'||!e.id||eventIds.has(e.id)||!['planned','done','skipped'].includes(e.status))throw new Error('行程狀態或識別碼格式錯誤');eventIds.add(e.id);for(const key of ['title','time','note','record','mapQuery'])if(typeof e[key]!=='string'||e[key].length>10000)throw new Error('行程欄位格式錯誤：'+key);if(!e.title.trim())throw new Error('行程名稱不能空白');validateBooking(e);}}for(const key of ['food','gifts','bookmarks','flights','stays'])for(const x of t[key]){if(!x||typeof x.id!=='string'||typeof x.title!=='string'||!x.title.trim())throw new Error('清單內容格式錯誤');for(const f of ['note','area','url','mapQuery','date','time','address'])if(x[f]!==undefined&&typeof x[f]!=='string')throw new Error('清單欄位格式錯誤');if((x.latitude!==undefined||x.longitude!==undefined)&&!isPoint(x))throw new Error('清單座標格式錯誤');if(key==='flights'||key==='stays')validateBooking(x,key==='stays');}if(!t.visits||typeof t.visits!=='object'||Array.isArray(t.visits)||Object.values(t.visits).some(v=>typeof v!=='boolean'))throw new Error('巡禮紀錄格式不正確');if(JSON.stringify(t).length>500000)throw new Error('旅程資料過大，請精簡內容');return t;}
 function couponExpiry(validity,today){const all=[...String(validity).matchAll(/(20\d{2})[\/.-](\d{1,2})[\/.-](\d{1,2})/g)];if(!all.length)return 'unknown';const m=all.at(-1),date=[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-');return isoDate(date)?(date<today?'expired':'dated'):'unknown';}
 const aliases={'卡蒂狗':'ガーディ','風速狗':'ウインディ','皮卡丘':'ピカチュウ','伊布':'イーブイ','百變怪':'メタモン','小火龍':'ヒトカゲ','妙蛙種子':'フシギダネ','傑尼龜':'ゼニガメ','拉普拉斯':'ラプラス','吉利蛋':'ラッキー','呆呆獸':'ヤドン','快龍':'カイリュー','可達鴨':'コダック','胖丁':'プリン','波加曼':'ポッチャマ','六尾':'ロコン','木木梟':'モクロー','椰蛋樹':'ナッシー','水躍魚':'ミズゴロウ','路卡利歐':'ルカリオ','謎擬Ｑ':'ミミッキュ','謎擬q':'ミミッキュ','可可多拉':'ココドラ'};
 function lidMatch(item,q){q=String(q).trim().toLowerCase();const japanese=aliases[q]||q;return [item.title,item.address,...item.pokemon].join(' ').toLowerCase().includes(japanese.toLowerCase());}
-root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dateRange,validateTrip,couponExpiry,lidMatch,aliases};
+root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dateRange,validateTrip,localTravelClock,tripOverview,couponExpiry,lidMatch,aliases};
 })(globalThis);
