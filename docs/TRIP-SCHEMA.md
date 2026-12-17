@@ -46,3 +46,11 @@
 - `visits`：水溝蓋官方 ID 對應布林，例如 `{"174": true}`。純巡禮標記，不存 GPS。
 - 網頁互動會保存到本機或後端；不會覆寫上述 JSON。預載旅程修改 JSON 時，同步 `.js`：`window.TRAVEL_DATA=window.TRAVEL_DATA||{};window.TRAVEL_DATA.trip=<同一份JSON>;`。
 - 從網頁匯出的 JSON 可以直接再匯入，不需手動轉成 `.js`。
+
+## 選用欄位
+
+- `events[].travelMode`：前一站到這一站使用的交通方式。不填沿用當天設定。
+- `events[].optional: true`：保留此站於主路線；另提供略過備選站的路線。
+- 美食與伴手禮可填 `category` 與公開 `image` URL；例如以分類「採買小物」整理雜貨。不要放需登入或敏感照片連結。
+- `couponShortcuts` 可放旅程自己的常逛地名（字串陣列）。公版不預設特定城市的捷徑。
+- 共用旅行紀錄和收藏是獨立資料，不寫回本檔；公開的旅行紀錄表單與個人紀錄分開。

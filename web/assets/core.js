@@ -8,6 +8,33 @@ function safeURL(value){try{const u=new URL(value);return ['https:','http:'].inc
 const mapsSearch=query=>'https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query});
 const mapsDirections=(destination,mode='walking')=>'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',destination,travelmode:mode});
 function routeSegments(events,mode='driving'){const stops=events.filter(e=>e.status!=='skipped'&&(e.mapQuery||e.title));const out=[];for(let i=0;i<stops.length-1;i+=4){const part=stops.slice(i,i+5),q=new URLSearchParams({api:'1',origin:part[0].mapQuery||part[0].title,destination:part.at(-1).mapQuery||part.at(-1).title,travelmode:mode});if(part.length>2)q.set('waypoints',part.slice(1,-1).map(s=>s.mapQuery||s.title).join('|'));out.push({url:'https://www.google.com/maps/dir/?'+q,labels:part.map(s=>s.title)});}return out;}
+// A stop can specify the method of transport used to reach it and omit
+// optional stops from the alternative route without altering the plan.
+function dayRouteSegments(day,withoutOptional=false){
+ const stops=day.events.filter(e=>e.status!=='skipped'&&(!withoutOptional||!e.optional)&&(e.mapQuery||e.title));
+ const batches=[];let active=null;
+ for(let i=1;i<stops.length;i++){
+  const method=['walking','driving','transit'].includes(stops[i].travelMode)?stops[i].travelMode:day.mode;
+  if(!active||active.mode!==method){active={mode:method,events:[stops[i-1]]};batches.push(active);}
+  active.events.push(stops[i]);
+ }
+ return batches.flatMap(({mode,events})=>{
+  if(mode!=='transit')return routeSegments(events,mode).map(x=>({...x,mode}));
+  return events.slice(1).map((e,i)=>({...routeSegments([events[i],e],mode)[0],mode}));
+ });
+}
+function markerExport(days,separator=','){
+ const cell=value=>{
+  const v=String(value??'').replace(/^[\s]*[=+@-]/,m=>"'"+m);
+  return '"'+v.replaceAll('"','""')+'"';
+ };
+ const rows=[['Name','Address','Date','Time','Note']];
+ for(const d of days)for(const e of d.events){
+  if(e.status==='skipped'||!(e.mapQuery||e.title))continue;
+  rows.push([e.title,e.mapQuery||e.title,d.date,e.time,e.note]);
+ }
+ return '\uFEFF'+rows.map(row=>row.map(cell).join(separator)).join('\r\n');
+}
 const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 function dateRange(start,end){if(!isoDate(start)||!isoDate(end)||start>end)throw new Error('請填正確的起訖日期');const out=[];for(let t=Date.parse(start+'T12:00:00Z'),last=Date.parse(end+'T12:00:00Z');t<=last;t+=86400000){if(out.length>=60)throw new Error('單一旅程最多 60 天');out.push(new Date(t).toISOString().slice(0,10));}return out;}
 function localTravelClock(now=new Date()){
@@ -36,5 +63,5 @@ function validateTrip(t){if(!t||t.schemaVersion!==1||typeof t.id!=='string'||!t.
 function couponExpiry(validity,today){const all=[...String(validity).matchAll(/(20\d{2})[\/.-](\d{1,2})[\/.-](\d{1,2})/g)];if(!all.length)return 'unknown';const m=all.at(-1),date=[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-');return isoDate(date)?(date<today?'expired':'dated'):'unknown';}
 const aliases={'卡蒂狗':'ガーディ','風速狗':'ウインディ','皮卡丘':'ピカチュウ','伊布':'イーブイ','百變怪':'メタモン','小火龍':'ヒトカゲ','妙蛙種子':'フシギダネ','傑尼龜':'ゼニガメ','拉普拉斯':'ラプラス','吉利蛋':'ラッキー','呆呆獸':'ヤドン','快龍':'カイリュー','可達鴨':'コダック','胖丁':'プリン','波加曼':'ポッチャマ','六尾':'ロコン','木木梟':'モクロー','椰蛋樹':'ナッシー','水躍魚':'ミズゴロウ','路卡利歐':'ルカリオ','謎擬Ｑ':'ミミッキュ','謎擬q':'ミミッキュ','可可多拉':'ココドラ'};
 function lidMatch(item,q){q=String(q).trim().toLowerCase();const japanese=aliases[q]||q;return [item.title,item.address,...item.pokemon].join(' ').toLowerCase().includes(japanese.toLowerCase());}
-root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dateRange,validateTrip,localTravelClock,tripOverview,couponExpiry,lidMatch,aliases};
+root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dayRouteSegments,markerExport,dateRange,validateTrip,localTravelClock,tripOverview,couponExpiry,lidMatch,aliases};
 })(globalThis);

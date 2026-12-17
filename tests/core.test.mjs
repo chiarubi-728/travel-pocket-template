@@ -94,3 +94,13 @@ test('today and next stop follow local date and time, not insertion order',()=>{
  assert.equal(at('2027-02-10',0).next,null);
  assert.deepEqual({...C.localTravelClock(new Date(2027,1,8,0,12))},{date:'2027-02-08',minute:12});
 });
+
+test('mixed transport changes at the destination stop and skips optional segments when requested',()=>{
+ const stops=['A','B','C','D'].map(title=>({title,mapQuery:title,status:'planned'}));
+ stops[2].travelMode='transit';stops[3].optional=true;
+ const route=C.dayRouteSegments({mode:'walking',events:stops},true);
+ assert.deepEqual(Array.from(route,x=>x.mode),['walking','transit']);
+ assert.deepEqual(Array.from(route[1].labels),['B','C']);
+ const csv=C.markerExport([{date:'2030-01-01',events:[{...stops[0],title:'=formula',note:'"中文"'}]}]);
+ assert.match(csv,/"'=formula"/);assert.match(csv, /"""中文"""/);
+});

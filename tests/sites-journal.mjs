@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import vm from 'node:vm';
+import site from '../dist/server/index.js';
+
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync(new URL('../migrations/0002_pocket_records.sql',import.meta.url),'utf8'));
+const env={DB:{prepare(sql){return{bind(...args){return{async all(){return {results:db.prepare(sql).all(...args)};},async run(){return {meta:db.prepare(sql).run(...args)};}};}};}}};
+const url='https://example.test';
+const send=(path,method='GET',body,origin=url)=>site.fetch(new Request(url+path,{method,headers:{origin,...(body?{'content-type':'application/json'}:{})},body:body&&JSON.stringify(body)}),env);
+const j={id:JSON.stringify(['day-demo','event-demo']),revision:0,data:{dayId:'day-demo',title:'共用景點改名',time:'16:00',mapQuery:'Demo place',note:'共用心得',status:'done',custom:'false'}};
+assert.equal((await send('/api/journal','PUT',j)).status,403);
+env.POCKET_SHARED_WRITES='1';
+assert.equal((await send('/api/journal','PUT',j,'https://another.test')).status,403);
+assert.equal((await send('/api/journal','PUT',{...j,data:{...j.data,privateRecord:'private'}})).status,400);
+assert.equal((await send('/api/journal','PUT',j)).status,200);
+assert.equal((await send('/api/journal','PUT',j)).status,409);
+const c=await (await send('/api/journal')).json();
+assert.equal(c.entries[0].data.title,'共用景點改名');
+const b={id:'bookmark-demo',revision:0,data:{title:'示範連結',url:'https://example.com/test#label',category:'美食',area:'市中心',dayId:'day-demo',status:'saved',mapQuery:'',excerpt:'說明',note:''}};
+assert.equal((await send('/api/bookmarks','PUT',b)).status,200);
+assert.equal((await send('/api/bookmarks','PUT',{...b,id:'duplicate'})).status,409);
+assert.equal((await send('/api/bookmarks','DELETE',{id:b.id,revision:1})).status,200);
+assert.deepEqual((await (await send('/api/bookmarks')).json()).entries,[]);
+const html=await (await send('/')).text();
+const files=Array.from(html.matchAll(/<script src="([^"]+)"><\/script>/g),x=>x[1]);
+assert.ok(files.length>=5&&files.every(x=>x.includes('?v=')));
+const elements=new Map();
+const get=k=>{if(!elements.has(k))elements.set(k,{innerHTML:'',handlers:{},addEventListener(t,h){this.handlers[t]=h;},querySelector(){return null;},querySelectorAll(){return[];}});return elements.get(k);};
+const original=JSON.parse(readFileSync(new URL('../web/data/trip.json',import.meta.url),'utf8'));
+const seeded={...original,startDate:'2030-01-01',endDate:'2030-01-01',days:[{id:'day-demo',date:'2030-01-01',title:'測試日期',mode:'walking',events:[{id:'event-demo',title:'原定景點',time:'12:00',mapQuery:'Demo place',note:'',record:'',status:'planned'}]}]};
+const local=structuredClone(seeded);local.days[0].events[0].record='私人紀錄';
+const storage=new Map([['travel-pocket-template-v1',JSON.stringify(local)]]);
+const context={URL,URLSearchParams,console,location:{hash:'#trip',protocol:'https:'},document:{querySelector:get,querySelectorAll:()=>[]},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},addEventListener(){},fetch:path=>send(path)};
+context.window=context;vm.createContext(context);
+for(const file of files){
+ vm.runInContext(await(await send('/'+file)).text(),context);
+ if(file.startsWith('data/trip.js'))context.TRAVEL_DATA.trip=seeded;
+}
+await new Promise(resolve=>setImmediate(resolve));
+const main=get('#main');
+assert.match(main.innerHTML,/共用景點改名/);
+assert.doesNotMatch(main.innerHTML,/私人紀錄/);
+const view=async mode=>main.handlers.click({target:{closest:()=>({dataset:{action:'timeline-mode',viewMode:mode}})}});
+await view('plan');assert.match(main.innerHTML,/原定景點/);assert.doesNotMatch(main.innerHTML,/共用景點改名/);
+await view('personal');assert.match(main.innerHTML,/私人紀錄/);
+console.log('Cloud round-trip, duplicate links, conflict protection, plan and local privacy passed.');

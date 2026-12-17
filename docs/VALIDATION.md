@@ -29,8 +29,12 @@
 
 ```sh
 npx wrangler d1 migrations apply my-travel-pocket-db --local
-npx wrangler dev --port 49322
+npx wrangler dev --port 49322 --var POCKET_LEGACY_WRITES:1
 node tests/cloud-integration.mjs http://127.0.0.1:49322
 ```
 
 該測試會寫入可丟棄的 Integration Test Trip，只接受 localhost URL。不要對已有資料的測試資料庫直接重跑；它要求初始 revision 為 0，不會自行清空資料庫。打包時排除 `.wrangler/`，沒有將測試資料或資料庫帶入 ZIP。
+
+## 沖繩工作流補回公版（2026/12/17）
+
+`node scripts/build-sites.mjs && node tests/sites-journal.mjs` 使用一次性 SQLite 模擬 D1 與兩個獨立 HTTP 讀寫路徑，驗證共用紀錄、衝突保護、收藏去重、原定行程與個人紀錄隔離。核心測試另驗證混合交通和安全的地圖標記匯出。此處是範本測試，正式旅程 Site 還須依發布指南逐站驗收。

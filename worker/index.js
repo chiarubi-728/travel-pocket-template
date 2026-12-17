@@ -1,9 +1,12 @@
 import '../web/assets/core.js';
+import {pocket} from './pocket.js';
 const C=globalThis.TravelCore;
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 export default {async fetch(request,env){
+ const handled=await pocket(request,env);if(handled)return handled;
  const url=new URL(request.url);
  if(url.pathname!=='/api/trip')return env.ASSETS.fetch(request);
+ if(env.POCKET_LEGACY_WRITES!=='1')return json({error:'舊的整份旅程 API 未啟用。'},404);
  if(!env.DB)return json({error:'共用資料庫尚未設定。請部署獨立 D1 資料庫 並套用 migrations/0001_trip.sql。'},503);
  if(request.method==='GET'){
   try{const row=await env.DB.prepare('SELECT data,revision FROM shared_trip WHERE id=?').bind('trip-v1').first();return json({trip:row?JSON.parse(row.data):null,revision:row?.revision||0});}

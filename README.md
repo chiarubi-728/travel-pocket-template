@@ -2,6 +2,15 @@
 
 使用 ChatGPT、Codex、Claude 或 Claude Code，從這份範本建立獨立的旅遊網站。內含旅行時間軸、Google 地圖、可編輯清單與旅行心得，並附日本優惠券與寶可夢水溝蓋資料。
 
+## 沖繩原版的旅行工作流
+
+- **原定行程**保留發布的安排。**旅行紀錄**可逐站改時間、地點、已去過／略過及共用心得；有共用後端才可儲存到雲端。
+- **個人紀錄**與舊本機備份不會被上傳，也不會再取代原定行程。
+- **共用連結收藏**可按地區、分類、狀態和日期搜尋與篩選，保留未送出的草稿並防止同網址重複收藏。
+- **每日路線**可匯出全程或單日地圖標記；混合交通依每站 `travelMode` 分段，也可查看略過備選站的路線。
+- 美食支援搜尋分類、伴手禮與採買可加公開照片、優惠券捷徑依旅程自訂；不包含原旅程的照片或私人行程。
+
+
 ## 最簡單的開始方式
 
 將公開儲存庫連結提供給 AI，或透過 **Code → Download ZIP** 下載完整範本，再貼上 [啟動提示詞](docs/AI-START-PROMPT.txt) 並提供旅行資料。**預設使用 ChatGPT Sites 發布到 `chatgpt.site`，不必先登入 GitHub、建立儲存庫或設定 GitHub Pages。**
@@ -45,7 +54,7 @@ node scripts/serve.mjs
 
 將 [啟動提示詞](docs/AI-START-PROMPT.txt) 與完整範本交給具有 Sites 工具的 AI。依 [Sites 發布指南](docs/SITES-SETUP.md)，每趟旅程建立新的 Site 並提供發布網址。原始碼備份、GitHub Pages、自有 Cloudflare 帳號與網域都不是必要的前置步驟。
 
-預設本機保存；需要同行跨裝置共用時，讓 AI 在 Sites 內適配既有 API、資料庫與 migration。範本目前附有通用 Worker 程式，**仍需依當前 Sites 工具與建置格式完成適配及驗證**，不能只發布靜態檔就宣稱能同步。
+預設本機保存；需要同行跨裝置共用時，使用 `node scripts/build-sites.mjs`、獨立 D1 與 [Sites 共用驗收](docs/SITES-SETUP.md)。不能只發布靜態檔就宣稱能同步。
 
 ### 靜態輸出／本機預覽
 
@@ -63,7 +72,7 @@ node scripts/build.mjs
 
 僅在使用者選擇自有 Cloudflare 部署時使用這條路徑。使用 `worker/index.js`、`migrations/0001_trip.sql`、`wrangler.jsonc`，依 [Cloudflare 指南](docs/CLOUD-SETUP.md) 在部署者的帳號建立獨立資料庫與網站；設定檔中的資料庫 ID 為佔位值，正式發布前需替換。
 
-一個部署網址對應一份共用旅程。預設採用免登入模式，持有網址者可查看及編輯。若要改為私人登入版，請讓 AI 另行實作登入授權，不能只加一個前端密碼輸入框。
+一個部署網址對應一份共用旅程。只有旅程擁有者同意「持有網址者可以編輯」時，才啟用免登入共用寫入。
 
 ## 搭配 AI 工具使用
 
