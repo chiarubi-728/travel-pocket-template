@@ -15,7 +15,7 @@
 @media(max-width:560px){.trip-quick{padding:16px;margin-top:16px}.next-stop{padding:12px}.day-jumps{gap:6px}}
 @media print{.trip-quick{display:none}}
 
-/* Okinawa V7: reuse the original ocean-and-sand overview and timeline. */
+/* Ocean-and-sand trip overview and timeline. */
 :root{--ink:#17333b;--muted:#61777b;--ocean:#123b48;--ocean-soft:#e6f0ed;--sand:#f6f3eb;--paper:#fffefa;--line:#dce4df;--coral:#a9523d;--gold:#e3b568;--shadow:0 16px 40px rgba(25,54,60,.08)}
 body{background:var(--sand);color:var(--ink)}
 html{scroll-padding-top:0}
@@ -32,89 +32,89 @@ html{scroll-padding-top:0}
 .topbar .nav a:hover,.topbar .nav a[aria-current=page],.topbar .pocket-jump:hover{color:white;background:var(--ocean);border-color:var(--ocean)}
 .toolbar{grid-column:2;grid-row:1}
 .print-btn{border:1px solid #b7cbc5;color:var(--ocean);background:transparent;min-height:40px;padding:7px 14px;border-radius:99px;white-space:nowrap}
-.okinawa-layout .hero{background:var(--ocean);padding:clamp(26px,6vw,58px);box-shadow:var(--shadow)}
-.okinawa-layout .hero::before,.okinawa-layout .hero::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
-.okinawa-layout .hero::before{width:480px;height:480px;right:-120px;top:-270px}
-.okinawa-layout .hero::after{width:320px;height:320px;right:-40px;top:-180px}
-.okinawa-layout .hero-content{position:relative;z-index:1;max-width:700px}
-.okinawa-layout .hero .eyebrow{display:flex;align-items:center;gap:10px;color:#b6d4cf}
-.okinawa-layout .hero .eyebrow::before{content:"";width:24px;height:2px;background:var(--gold)}
-.okinawa-layout .hero h1{margin:16px 0 8px;font-size:clamp(32px,6vw,56px);letter-spacing:-.04em}
-.okinawa-layout .hero .hero-tagline{margin:12px 0 16px;color:#f1c980;font-size:clamp(15px,2vw,19px);font-weight:600}
-.okinawa-layout .hero .hero-subtitle{margin:0;color:#d6e3df}
-.okinawa-layout .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 38px}
-.okinawa-layout .quick,.okinawa-layout .hotel,.okinawa-layout .callout{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0;overflow-wrap:anywhere}
-.okinawa-layout .quick{min-height:90px}
-.okinawa-layout .quick span,.okinawa-layout .quick strong{display:block}
-.okinawa-layout .quick span{color:var(--muted);font-size:14px}
-.okinawa-layout .quick strong{margin-top:3px;color:var(--ocean)}
-.okinawa-layout .section{margin-top:44px}
-.okinawa-layout .section-head{align-items:end;margin:0 0 16px}
-.okinawa-layout .section-head h2{font-size:clamp(23px,3vw,30px);line-height:1.2}
-.okinawa-layout .section-kicker{color:var(--coral);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900;margin:0 0 3px}
-.okinawa-layout .route-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.okinawa-layout .route-stop{display:block;min-width:0;min-height:102px;padding:16px 12px;border:0;border-radius:0;background:var(--paper);color:var(--ink);text-align:left;overflow-wrap:anywhere}
-.okinawa-layout .route-stop:hover,.okinawa-layout .route-stop:focus-visible{background:var(--ocean-soft)}
-.okinawa-layout .route-stop:focus-visible{outline-offset:-4px}
-.okinawa-layout .route-day,.okinawa-layout .route-title,.okinawa-layout .route-sub{display:block}
-.okinawa-layout .route-day{color:var(--coral);font-size:12px;font-weight:900;letter-spacing:.06em}
-.okinawa-layout .route-title{margin-top:5px;font-weight:800;line-height:1.4}
-.okinawa-layout .route-sub{margin-top:4px;color:var(--muted);font-size:13px}
-.okinawa-layout .hotel-grid,.okinawa-layout .flight-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.okinawa-layout .flight-box{grid-template-columns:repeat(2,minmax(0,1fr))}
-.okinawa-layout .flight{padding:17px 19px;background:var(--ocean-soft);border-radius:15px;min-width:0;overflow-wrap:anywhere}
-.okinawa-layout .hotel-date,.okinawa-layout .flight-time{color:var(--coral);font-size:14px;font-weight:900}
-.okinawa-layout .pocket-reference h3{margin:7px 0 4px;font-size:17px;line-height:1.4}
-.okinawa-layout .pocket-reference p{margin:0;color:var(--muted);white-space:pre-wrap}
-.okinawa-layout .pocket-reference .actions{margin-top:10px}
-.okinawa-layout .day-list{display:grid;gap:18px}
-.okinawa-layout .day-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 18px rgba(25,54,60,.035)}
-.okinawa-layout .day-head{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#fbfaf5;border-bottom:1px solid var(--line)}
-.okinawa-layout .day-number{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:white;background:var(--ocean);font-weight:900;line-height:1.15;text-align:center}
-.okinawa-layout .day-number small{display:block;color:#bfd6d1;font-size:10px;letter-spacing:.08em}
-.okinawa-layout .day-title{flex:1;min-width:0}
-.okinawa-layout .day-title strong{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
-.okinawa-layout .day-tag{flex:none;padding:5px 10px;border-radius:99px;color:var(--ocean);background:var(--ocean-soft);font-size:12px;font-weight:800}
-.okinawa-layout .day-body{padding:20px 24px 22px}
-.okinawa-layout .timeline{position:relative;padding:0 0 0 144px;margin:0}
-.okinawa-layout .timeline::before{content:"";position:absolute;top:6px;bottom:8px;left:124px;width:1px;background:var(--line)}
-.okinawa-layout .event{position:relative;display:block;border:0;padding:0 0 20px;min-width:0;overflow-wrap:anywhere}
-.okinawa-layout .event::before{content:"";position:absolute;top:7px;left:-25px;width:9px;height:9px;border:2px solid var(--paper);border-radius:50%;background:#55a89b;box-shadow:0 0 0 1px #55a89b}
-.okinawa-layout .event time{position:absolute;left:-144px;top:0;width:108px;text-align:right;color:var(--ocean);background:transparent;padding:0;white-space:normal;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
-.okinawa-layout .event h4{margin:0;font-size:16px;line-height:1.45}
-.okinawa-layout .map-link{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border:1px solid #c6d8d2;border-radius:99px;color:var(--ocean);background:#f4f8f5;font-size:13px;font-weight:700;text-decoration:none}
-.okinawa-layout .map-link:hover,.okinawa-layout .map-link:focus-visible{color:white;background:var(--ocean)}
-.okinawa-layout .event-note{white-space:pre-wrap;overflow-wrap:anywhere}
-.okinawa-layout .event p,.okinawa-layout .callout p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
-.okinawa-layout .chips,.okinawa-layout .event-actions,.okinawa-layout .day-editor{margin-top:8px}
-.okinawa-layout .day-foot{margin:20px 0 0 144px;padding:12px 14px;border-radius:12px;background:#f2f5f0}
-.okinawa-layout .route-links li+li{margin-top:8px}
-.okinawa-layout .trip-quick{background:var(--ocean-soft)}
+.trip-layout .hero{background:var(--ocean);padding:clamp(26px,6vw,58px);box-shadow:var(--shadow)}
+.trip-layout .hero::before,.trip-layout .hero::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.trip-layout .hero::before{width:480px;height:480px;right:-120px;top:-270px}
+.trip-layout .hero::after{width:320px;height:320px;right:-40px;top:-180px}
+.trip-layout .hero-content{position:relative;z-index:1;max-width:700px}
+.trip-layout .hero .eyebrow{display:flex;align-items:center;gap:10px;color:#b6d4cf}
+.trip-layout .hero .eyebrow::before{content:"";width:24px;height:2px;background:var(--gold)}
+.trip-layout .hero h1{margin:16px 0 8px;font-size:clamp(32px,6vw,56px);letter-spacing:-.04em}
+.trip-layout .hero .hero-tagline{margin:12px 0 16px;color:#f1c980;font-size:clamp(15px,2vw,19px);font-weight:600}
+.trip-layout .hero .hero-subtitle{margin:0;color:#d6e3df}
+.trip-layout .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 38px}
+.trip-layout .quick,.trip-layout .hotel,.trip-layout .callout{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0;overflow-wrap:anywhere}
+.trip-layout .quick{min-height:90px}
+.trip-layout .quick span,.trip-layout .quick strong{display:block}
+.trip-layout .quick span{color:var(--muted);font-size:14px}
+.trip-layout .quick strong{margin-top:3px;color:var(--ocean)}
+.trip-layout .section{margin-top:44px}
+.trip-layout .section-head{align-items:end;margin:0 0 16px}
+.trip-layout .section-head h2{font-size:clamp(23px,3vw,30px);line-height:1.2}
+.trip-layout .section-kicker{color:var(--coral);text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900;margin:0 0 3px}
+.trip-layout .route-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.trip-layout .route-stop{display:block;min-width:0;min-height:102px;padding:16px 12px;border:0;border-radius:0;background:var(--paper);color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.trip-layout .route-stop:hover,.trip-layout .route-stop:focus-visible{background:var(--ocean-soft)}
+.trip-layout .route-stop:focus-visible{outline-offset:-4px}
+.trip-layout .route-day,.trip-layout .route-title,.trip-layout .route-sub{display:block}
+.trip-layout .route-day{color:var(--coral);font-size:12px;font-weight:900;letter-spacing:.06em}
+.trip-layout .route-title{margin-top:5px;font-weight:800;line-height:1.4}
+.trip-layout .route-sub{margin-top:4px;color:var(--muted);font-size:13px}
+.trip-layout .hotel-grid,.trip-layout .flight-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trip-layout .flight-box{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trip-layout .flight{padding:17px 19px;background:var(--ocean-soft);border-radius:15px;min-width:0;overflow-wrap:anywhere}
+.trip-layout .hotel-date,.trip-layout .flight-time{color:var(--coral);font-size:14px;font-weight:900}
+.trip-layout .pocket-reference h3{margin:7px 0 4px;font-size:17px;line-height:1.4}
+.trip-layout .pocket-reference p{margin:0;color:var(--muted);white-space:pre-wrap}
+.trip-layout .pocket-reference .actions{margin-top:10px}
+.trip-layout .day-list{display:grid;gap:18px}
+.trip-layout .day-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 18px rgba(25,54,60,.035)}
+.trip-layout .day-head{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#fbfaf5;border-bottom:1px solid var(--line)}
+.trip-layout .day-number{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:white;background:var(--ocean);font-weight:900;line-height:1.15;text-align:center}
+.trip-layout .day-number small{display:block;color:#bfd6d1;font-size:10px;letter-spacing:.08em}
+.trip-layout .day-title{flex:1;min-width:0}
+.trip-layout .day-title strong{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.trip-layout .day-tag{flex:none;padding:5px 10px;border-radius:99px;color:var(--ocean);background:var(--ocean-soft);font-size:12px;font-weight:800}
+.trip-layout .day-body{padding:20px 24px 22px}
+.trip-layout .timeline{position:relative;padding:0 0 0 144px;margin:0}
+.trip-layout .timeline::before{content:"";position:absolute;top:6px;bottom:8px;left:124px;width:1px;background:var(--line)}
+.trip-layout .event{position:relative;display:block;border:0;padding:0 0 20px;min-width:0;overflow-wrap:anywhere}
+.trip-layout .event::before{content:"";position:absolute;top:7px;left:-25px;width:9px;height:9px;border:2px solid var(--paper);border-radius:50%;background:#55a89b;box-shadow:0 0 0 1px #55a89b}
+.trip-layout .event time{position:absolute;left:-144px;top:0;width:108px;text-align:right;color:var(--ocean);background:transparent;padding:0;white-space:normal;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
+.trip-layout .event h4{margin:0;font-size:16px;line-height:1.45}
+.trip-layout .map-link{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border:1px solid #c6d8d2;border-radius:99px;color:var(--ocean);background:#f4f8f5;font-size:13px;font-weight:700;text-decoration:none}
+.trip-layout .map-link:hover,.trip-layout .map-link:focus-visible{color:white;background:var(--ocean)}
+.trip-layout .event-note{white-space:pre-wrap;overflow-wrap:anywhere}
+.trip-layout .event p,.trip-layout .callout p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.trip-layout .chips,.trip-layout .event-actions,.trip-layout .day-editor{margin-top:8px}
+.trip-layout .day-foot{margin:20px 0 0 144px;padding:12px 14px;border-radius:12px;background:#f2f5f0}
+.trip-layout .route-links li+li{margin-top:8px}
+.trip-layout .trip-quick{background:var(--ocean-soft)}
 @media(max-width:760px){
  #main{padding:16px 13px 50px}.topbar-inner{padding:9px 14px 10px;gap:6px 12px}.topbar .brand span{display:none}
- .okinawa-layout .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:30px}
- .okinawa-layout .quick{min-height:76px;padding:12px 14px}
- .okinawa-layout .route-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
- .okinawa-layout .route-stop{min-height:84px;padding:12px 10px}
- .okinawa-layout .hotel-grid,.okinawa-layout .flight-box{grid-template-columns:1fr}
- .okinawa-layout .section-head{align-items:start}
- .okinawa-layout .day-head{padding:16px;gap:11px}.okinawa-layout .day-number{width:42px;height:42px;border-radius:13px}
- .okinawa-layout .day-title strong{font-size:16px}
- .okinawa-layout .day-body{padding:18px 14px}.okinawa-layout .timeline{padding-left:24px}.okinawa-layout .timeline::before{left:6px}
- .okinawa-layout .event::before{left:-22px}
- .okinawa-layout .event time{position:static;display:inline-block;width:auto;margin-bottom:7px;padding:3px 9px;border-radius:7px;background:var(--ocean-soft);text-align:left}
- .okinawa-layout .day-foot{margin-left:0}
+ .trip-layout .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:30px}
+ .trip-layout .quick{min-height:76px;padding:12px 14px}
+ .trip-layout .route-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .trip-layout .route-stop{min-height:84px;padding:12px 10px}
+ .trip-layout .hotel-grid,.trip-layout .flight-box{grid-template-columns:1fr}
+ .trip-layout .section-head{align-items:start}
+ .trip-layout .day-head{padding:16px;gap:11px}.trip-layout .day-number{width:42px;height:42px;border-radius:13px}
+ .trip-layout .day-title strong{font-size:16px}
+ .trip-layout .day-body{padding:18px 14px}.trip-layout .timeline{padding-left:24px}.trip-layout .timeline::before{left:6px}
+ .trip-layout .event::before{left:-22px}
+ .trip-layout .event time{position:static;display:inline-block;width:auto;margin-bottom:7px;padding:3px 9px;border-radius:7px;background:var(--ocean-soft);text-align:left}
+ .trip-layout .day-foot{margin-left:0}
 }
 @media print{
- .okinawa-layout .hero{background:white;color:var(--ink);box-shadow:none}
- .okinawa-layout .hero .hero-subtitle,.okinawa-layout .hero .hero-tagline{color:var(--ink)}
- .okinawa-layout .hero::before,.okinawa-layout .hero::after,.okinawa-layout #day-overview{display:none}
- .okinawa-layout .day-card{box-shadow:none;break-inside:auto}
- .okinawa-layout .event{break-inside:avoid}
+ .trip-layout .hero{background:white;color:var(--ink);box-shadow:none}
+ .trip-layout .hero .hero-subtitle,.trip-layout .hero .hero-tagline{color:var(--ink)}
+ .trip-layout .hero::before,.trip-layout .hero::after,.trip-layout #day-overview{display:none}
+ .trip-layout .day-card{box-shadow:none;break-inside:auto}
+ .trip-layout .event{break-inside:avoid}
 }
-.okinawa-layout .event::after{content:none}
-.okinawa-layout .event time{margin:0}
-@media(max-width:760px){.okinawa-layout .event time{margin-bottom:7px}}
+.trip-layout .event::after{content:none}
+.trip-layout .event time{margin:0}
+@media(max-width:760px){.trip-layout .event time{margin-bottom:7px}}
 
 .guide-image{width:100%;max-height:14rem;object-fit:cover;border-radius:.6rem;margin-bottom:.6rem}
 </style></head>
@@ -360,7 +360,7 @@ function renderTrip(){
  const days=daysForView();
  const clock=C.localTravelClock(),overview=C.tripOverview(days,clock);
  if(openForDate!==clock.date||!days.some(d=>d.id===openDayId)){openDayId=overview.defaultDay?.id??null;openForDate=clock.date;}
- let html='<div class="okinawa-layout">'+tripHero();
+ let html='<div class="trip-layout">'+tripHero();
  if(!days.length)return html+storageBar(true)+empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。')+'<p>'+action('edit-trip','建立我的旅程','','')+'</p></div>';
  const highlights=[['目的地',trip.destination],['出發',shortDate(trip.startDate||days[0].date)],['回程',shortDate(trip.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
  html+=tripQuickView(overview)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
@@ -372,7 +372,7 @@ function renderTrip(){
  return html+'</div>';
 }
 function renderRoutes(){
- return '<div class="okinawa-layout">'+hero('ROUTES','每日路線圖','按天開啟 Google 地圖，也可以單獨導航到每一站。')+'<div class="actions">'+action('export-map','下載全程 CSV')+action('export-map','下載全程 TSV','data-tsv="1"')+'</div>'+
+ return '<div class="trip-layout">'+hero('ROUTES','每日路線圖','按天開啟 Google 地圖，也可以單獨導航到每一站。')+'<div class="actions">'+action('export-map','下載全程 CSV')+action('export-map','下載全程 TSV','data-tsv="1"')+'</div>'+
   (daysForView().length?daysForView().map((day,i)=>{
    const routes=C.dayRouteSegments(day),alternate=day.events.some(e=>e.optional&&e.status!=='skipped')?C.dayRouteSegments(day,true):[];
    const stops=day.events.filter(e=>e.status!=='skipped');
@@ -400,9 +400,10 @@ function renderGuide(){
 }
 function selectOptions(values,selected){return values.map(v=>'<option '+(v===selected?'selected':'')+' value="'+esc(v)+'">'+esc(v)+'</option>').join('');}
 function lidsFiltered(){let items=D.pokefuta.items.filter(p=>(filters.pref==='全部地區'||p.prefecture===filters.pref)&&(filters.species==='全部寶可夢'||p.pokemon.includes(filters.species))&&C.lidMatch(p,filters.lidQ)&&(filters.lidVisited==='全部'||(filters.lidVisited==='已去過')===!!trip.visits[p.id]));return origin?C.nearest(items,origin):items;}
-function renderLids(){const data=D.pokefuta,items=lidsFiltered(),prefs=['全部地區',...new Set(data.items.map(x=>x.prefecture))],species=['全部寶可夢',...new Set(data.items.flatMap(x=>x.pokemon))].sort((a,b)=>a==='全部寶可夢'?-1:b==='全部寶可夢'?1:a.localeCompare(b,'ja'));let html=hero('POKÉ LIDS · JAPAN','下一個水溝蓋，在哪裡？','不限角色、不限沖繩。從目前位置找最近的寶可夢水溝蓋，把沿途的小風景一起收好。',data.prefectures+' 個都道府縣 · '+data.items.length+' 個官方地點 · 快照 '+data.updatedOn)+geoTools();html+='<div class="filters"><label>搜尋地區或寶可夢<input data-filter="lidQ" value="'+esc(filters.lidQ)+'" placeholder="例如 卡蒂狗、皮卡丘、京都、ガーディ"></label><label>都道府縣<select data-filter="pref">'+selectOptions(prefs,filters.pref)+'</select></label><label>寶可夢（官方日文名）<select data-filter="species">'+selectOptions(species,filters.species)+'</select></label></div><div class="actions"><label>巡禮紀錄<select data-filter="lidVisited">'+selectOptions(['全部','未去過','已去過'],filters.lidVisited)+'</select></label>'+action('reset-lids','清除篩選')+'</div>';if(origin&&items.length)html+='<div class="lid-summary"><span>依目前篩選，最近的是</span><h2>'+esc(items[0].title)+'</h2><strong>'+C.formatDistance(C.distanceKm(origin,items[0]))+'（直線距離）</strong><p>'+esc(items[0].pokemon.join('・'))+'</p>'+link(C.mapsDirections(items[0].latitude+','+items[0].longitude),'開啟步行導航')+'</div>';html+='<p class="result" aria-live="polite">符合 '+items.length+' 個，顯示前 '+Math.min(lidLimit,items.length)+' 個'+(origin?' · 近的排前面':' · 尚未設定起點，不顯示距離')+'</p><div class="grid">'+items.slice(0,lidLimit).map(p=>'<article class="card lid-card"><div class="lid-photo"><img src="'+esc(p.image)+'" alt="'+esc(p.title+' '+p.pokemon.join('・'))+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-image></div><div class="lid-body"><span class="tag">'+esc(p.prefecture)+' · '+esc(p.city)+'</span><h3>'+esc(p.pokemon.join('・'))+'</h3>'+(origin?'<p class="distance">'+C.formatDistance(C.distanceKm(origin,p))+'<small>直線距離 · '+esc(origin.label)+'</small></p>':'')+'<p class="small">'+esc(p.address)+'</p><div class="links">'+link(C.mapsSearch(p.latitude+','+p.longitude),'Google 地圖')+link(C.mapsDirections(p.latitude+','+p.longitude),'步行導航')+link(C.mapsDirections(p.latitude+','+p.longitude,'driving'),'開車導航')+link(p.source,'官方介紹')+'</div><div class="actions">'+action('lid-origin','以此為起點','data-id="'+esc(p.id)+'"')+action('lid-visit',trip.visits[p.id]?'已去過 · 取消標記':'標記去過','data-id="'+esc(p.id)+'"',trip.visits[p.id]?'':'secondary')+'</div></div></article>').join('')+'</div>';if(!items.length)html+=empty('沒有符合的地點','試試清除地區或角色篩選，也可使用官方日文名稱搜尋。');if(items.length>lidLimit)html+=action('more-lids','再顯示 36 個','','load-more secondary');html+='<div class="notice"><strong>跨海也可能看起來很近。</strong><p>距離是直線估算，不代表能直接步行或開車抵達；離島、施工、搬遷及開放情況請先看官方介紹。圖片由官方網站載入，沒有網路時可能不顯示。</p><p>'+link(data.source,'寶可夢官方水溝蓋網站')+' · ©Pokémon. ©Nintendo/Creatures Inc./GAME FREAK inc.</p><p>中文搜尋提供部分常見別名，其餘請用上方官方日文選單。資料是 '+esc(data.updatedOn)+' 快照，並非即時更新。</p></div>';return html;}
-function couponMatches(){const q=filters.couponQ.toLowerCase().trim();return D.coupons.items.filter(c=>(filters.couponGroup==='全部'||c.group===filters.couponGroup)&&(filters.couponCategory==='全部'||c.category===filters.couponCategory)&&[c.title,c.area,c.offer,c.note,c.code].join(' ').toLowerCase().includes(q));}
-function renderCoupons(){const data=D.coupons,items=couponMatches(),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date()),categories=['全部',...new Set(data.items.map(c=>c.category))];let html=hero('JAPAN · SHOPPING COUPONS','日本是免稅，不是免費','沖繩以外的收藏也一起帶著。找店名、看門檻，付款前開原券。','42 筆收藏 · 整理快照 '+data.snapshotOn)+ '<div class="notice"><strong>優惠券收藏，使用前請核對。</strong><p>這是 2026/12/1 整理的 15 項沖繩優先＋27 筆其他地區收藏，不代表日本所有店家的優惠。期限、門市、付款方式及免稅規則以當次原券為準。原券圖片與條碼未重新製作。</p></div><div class="filters"><label>搜尋店名／地區／優惠碼<input data-filter="couponQ" value="'+esc(filters.couponQ)+'" placeholder="例如 藥妝、東京、機場、Bic"></label><label>收藏範圍<select data-filter="couponGroup">'+selectOptions(['全部','沖繩優先','其他地區／收藏'],filters.couponGroup)+'</select></label><label>分類<select data-filter="couponCategory">'+selectOptions(categories,filters.couponCategory)+'</select></label></div><p class="result" aria-live="polite">顯示 '+items.length+'／'+data.items.length+' 筆</p><div class="grid">';if(Array.isArray(trip.couponShortcuts))html+='<div class="actions">'+trip.couponShortcuts.filter(x=>typeof x==='string'&&x.trim()).slice(0,12).map(x=>action('coupon-shortcut',esc(x),'data-needle="'+esc(x)+'"')).join('')+'</div>';html+=items.map(c=>{const expired=C.couponExpiry(c.validity,today)==='expired';return '<article class="card coupon-card"><span class="tag">'+esc(c.category)+' · '+esc(c.group)+'</span><h3>'+esc(c.title)+'</h3><p class="small">'+esc(c.area)+'</p><p class="offer">'+esc(c.offer)+'</p>'+(expired?'<span class="tag expired">原券期限已過，請查看是否有新版</span>':'')+'<dl><div><dt>門檻</dt><dd>'+esc(c.threshold)+'</dd></div><div><dt>期限</dt><dd>'+esc(c.validity)+'</dd></div></dl><details><summary>使用方式與限制</summary><p class="coupon-note">'+esc(c.note)+'</p></details>'+(c.code?'<p><code class="code">'+esc(c.code)+'</code> '+action('copy-code','複製代碼','data-id="'+esc(c.id)+'"')+'</p>':'')+'<div class="actions">'+link(c.url,'開啟原券／原頁','button')+'</div><div class="links">'+link(c.source,'收藏來源')+link(c.maps,'Google 地圖')+'</div><p class="small">原整理日期 '+esc(c.checkedOn||data.snapshotOn)+'</p></article>';}).join('')+'</div>';if(!items.length)html+=empty('沒有符合的優惠券','請換關鍵字，或把範圍改回全部。');html+='<details class="more"><summary>尚待確認優惠的店家</summary>'+data.pending.map(p=>'<p><strong>'+esc(p.store)+'</strong> · '+esc(p.note)+' '+link(p.url,p.label||'查看原頁')+'</p>').join('')+'</details><p class="hint">收藏線索來源：'+link(data.source.url,data.source.title)+'。優惠碼為原收藏內容，效力與合作關係請由原頁核對。</p>';return html;}
+function renderLids(){const data=D.pokefuta,items=lidsFiltered(),prefs=['全部地區',...new Set(data.items.map(x=>x.prefecture))],species=['全部寶可夢',...new Set(data.items.flatMap(x=>x.pokemon))].sort((a,b)=>a==='全部寶可夢'?-1:b==='全部寶可夢'?1:a.localeCompare(b,'ja'));let html=hero('POKÉ LIDS · JAPAN','下一個水溝蓋，在哪裡？','可依地區或角色篩選，也能從目前位置找最近的寶可夢水溝蓋。',data.prefectures+' 個都道府縣 · '+data.items.length+' 個官方地點 · 快照 '+data.updatedOn)+geoTools();html+='<div class="filters"><label>搜尋地區或寶可夢<input data-filter="lidQ" value="'+esc(filters.lidQ)+'" placeholder="例如 卡蒂狗、皮卡丘、京都、ガーディ"></label><label>都道府縣<select data-filter="pref">'+selectOptions(prefs,filters.pref)+'</select></label><label>寶可夢（官方日文名）<select data-filter="species">'+selectOptions(species,filters.species)+'</select></label></div><div class="actions"><label>巡禮紀錄<select data-filter="lidVisited">'+selectOptions(['全部','未去過','已去過'],filters.lidVisited)+'</select></label>'+action('reset-lids','清除篩選')+'</div>';if(origin&&items.length)html+='<div class="lid-summary"><span>依目前篩選，最近的是</span><h2>'+esc(items[0].title)+'</h2><strong>'+C.formatDistance(C.distanceKm(origin,items[0]))+'（直線距離）</strong><p>'+esc(items[0].pokemon.join('・'))+'</p>'+link(C.mapsDirections(items[0].latitude+','+items[0].longitude),'開啟步行導航')+'</div>';html+='<p class="result" aria-live="polite">符合 '+items.length+' 個，顯示前 '+Math.min(lidLimit,items.length)+' 個'+(origin?' · 近的排前面':' · 尚未設定起點，不顯示距離')+'</p><div class="grid">'+items.slice(0,lidLimit).map(p=>'<article class="card lid-card"><div class="lid-photo"><img src="'+esc(p.image)+'" alt="'+esc(p.title+' '+p.pokemon.join('・'))+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-image></div><div class="lid-body"><span class="tag">'+esc(p.prefecture)+' · '+esc(p.city)+'</span><h3>'+esc(p.pokemon.join('・'))+'</h3>'+(origin?'<p class="distance">'+C.formatDistance(C.distanceKm(origin,p))+'<small>直線距離 · '+esc(origin.label)+'</small></p>':'')+'<p class="small">'+esc(p.address)+'</p><div class="links">'+link(C.mapsSearch(p.latitude+','+p.longitude),'Google 地圖')+link(C.mapsDirections(p.latitude+','+p.longitude),'步行導航')+link(C.mapsDirections(p.latitude+','+p.longitude,'driving'),'開車導航')+link(p.source,'官方介紹')+'</div><div class="actions">'+action('lid-origin','以此為起點','data-id="'+esc(p.id)+'"')+action('lid-visit',trip.visits[p.id]?'已去過 · 取消標記':'標記去過','data-id="'+esc(p.id)+'"',trip.visits[p.id]?'':'secondary')+'</div></div></article>').join('')+'</div>';if(!items.length)html+=empty('沒有符合的地點','試試清除地區或角色篩選，也可使用官方日文名稱搜尋。');if(items.length>lidLimit)html+=action('more-lids','再顯示 36 個','','load-more secondary');html+='<div class="notice"><strong>跨海也可能看起來很近。</strong><p>距離是直線估算，不代表能直接步行或開車抵達；離島、施工、搬遷及開放情況請先看官方介紹。圖片由官方網站載入，沒有網路時可能不顯示。</p><p>'+link(data.source,'寶可夢官方水溝蓋網站')+' · ©Pokémon. ©Nintendo/Creatures Inc./GAME FREAK inc.</p><p>中文搜尋提供部分常見別名，其餘請用上方官方日文選單。資料是 '+esc(data.updatedOn)+' 快照，並非即時更新。</p></div>';return html;}
+const couponGroupLabel=group=>group==='沖繩優先'?'主要收藏':group==='其他地區／收藏'?'延伸收藏':group;
+function couponMatches(){const q=filters.couponQ.toLowerCase().trim();return D.coupons.items.filter(c=>(filters.couponGroup==='全部'||couponGroupLabel(c.group)===filters.couponGroup)&&(filters.couponCategory==='全部'||c.category===filters.couponCategory)&&[c.title,c.area,c.offer,c.note,c.code].join(' ').toLowerCase().includes(q));}
+function renderCoupons(){const data=D.coupons,items=couponMatches(),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date()),categories=['全部',...new Set(data.items.map(c=>c.category))];let html=hero('JAPAN · SHOPPING COUPONS','日本是免稅，不是免費','依旅程找店家與優惠，確認適用門市及門檻後再開原券。',data.items.length+' 筆收藏 · 整理快照 '+data.snapshotOn)+ '<div class="notice"><strong>優惠券收藏，使用前請核對。</strong><p>這些是 '+esc(data.snapshotOn)+' 整理的日本優惠，不代表所有門市都適用。期限、門市、付款方式及免稅規則以當次原券為準。原券圖片與條碼未重新製作。</p></div><div class="filters"><label>搜尋店名／地區／優惠碼<input data-filter="couponQ" value="'+esc(filters.couponQ)+'" placeholder="例如 藥妝、東京、機場、Bic"></label><label>收藏範圍<select data-filter="couponGroup">'+selectOptions(['全部',...new Set(data.items.map(c=>couponGroupLabel(c.group)).filter(Boolean))],filters.couponGroup)+'</select></label><label>分類<select data-filter="couponCategory">'+selectOptions(categories,filters.couponCategory)+'</select></label></div><p class="result" aria-live="polite">顯示 '+items.length+'／'+data.items.length+' 筆</p><div class="grid">';if(Array.isArray(trip.couponShortcuts))html+='<div class="actions">'+trip.couponShortcuts.filter(x=>typeof x==='string'&&x.trim()).slice(0,12).map(x=>action('coupon-shortcut',esc(x),'data-needle="'+esc(x)+'"')).join('')+'</div>';html+=items.map(c=>{const expired=C.couponExpiry(c.validity,today)==='expired';return '<article class="card coupon-card"><span class="tag">'+esc(c.category)+' · '+esc(couponGroupLabel(c.group))+'</span><h3>'+esc(c.title)+'</h3><p class="small">'+esc(c.area)+'</p><p class="offer">'+esc(c.offer)+'</p>'+(expired?'<span class="tag expired">原券期限已過，請查看是否有新版</span>':'')+'<dl><div><dt>門檻</dt><dd>'+esc(c.threshold)+'</dd></div><div><dt>期限</dt><dd>'+esc(c.validity)+'</dd></div></dl><details><summary>使用方式與限制</summary><p class="coupon-note">'+esc(c.note)+'</p></details>'+(c.code?'<p><code class="code">'+esc(c.code)+'</code> '+action('copy-code','複製代碼','data-id="'+esc(c.id)+'"')+'</p>':'')+'<div class="actions">'+link(c.url,'開啟原券／原頁','button')+'</div><div class="links">'+link(c.source,'收藏來源')+link(c.maps,'Google 地圖')+'</div><p class="small">原整理日期 '+esc(c.checkedOn||data.snapshotOn)+'</p></article>';}).join('')+'</div>';if(!items.length)html+=empty('沒有符合的優惠券','請換關鍵字，或把範圍改回全部。');html+='<details class="more"><summary>尚待確認優惠的店家</summary>'+data.pending.map(p=>'<p><strong>'+esc(p.store)+'</strong> · '+esc(p.note)+' '+link(p.url,p.label||'查看原頁')+'</p>').join('')+'</details><p class="hint">收藏線索來源：'+link(data.source.url,data.source.title)+'。優惠碼為原收藏內容，效力與合作關係請由原頁核對。</p>';return html;}
 function downloadMap(days,tsv){
  const extension=tsv?'tsv':'csv',blob=new Blob([C.markerExport(days,tsv?'\t':',')],{type:tsv?'text/tab-separated-values;charset=utf-8':'text/csv;charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='travel-pins.'+extension;
