@@ -20,7 +20,7 @@ async function save(next){
  C.validateTrip(next);
  if(saving)throw Error('上一筆仍在儲存，請稍候');
  saving=true;try{
-  syncText=cache(next)?'本機保存 · 已儲存':'僅目前分頁 · 請下載備份';trip=next;render();return true;
+  syncText=cache(next)?'本機保存 · 已儲存':'僅目前分頁 · 請下載備份';trip=next;if(view==='trip'){timelineMode='personal';timelineTouched=true;}render();return true;
  }finally{saving=false;}
 }
 async function cloudApi(kind,method='GET',body){
