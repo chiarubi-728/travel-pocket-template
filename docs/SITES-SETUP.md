@@ -20,7 +20,7 @@
 
 ## 同行跨裝置共用
 
-需要像沖繩原版一樣共同編輯時，使用 Sites 的託管資料庫，不需另登入 Cloudflare。不要把已要求的共用功能當成可跳過的附加項目。
+需要讓同行者跨裝置共同編輯時，使用 Sites 的託管資料庫，不需另登入 Cloudflare。不要把已要求的共用功能當成可跳過的附加項目。
 
 1. 先依 Sites 技能註冊新的旅程 Site（或沿用本來的 Site ID），在該旅程的 `.openai/hosting.json` 保留正確的 `project_id`，移除 `static`，加上 `"d1":"DB"`。公版不包含實際專案 ID。
 2. 以 `node scripts/build-sites.mjs` 產生 `dist/server/index.js`。部署工具封裝 `drizzle/` 並套用 migration；請確認 Site 已有 DB 與 `pocket_records` 表。不要在 API 請求內建立表。
