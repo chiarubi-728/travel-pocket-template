@@ -24,7 +24,7 @@ npx wrangler d1 migrations apply my-travel-pocket-db --local
 npx wrangler dev
 ```
 
-開 Wrangler 印出的本機網址，頁面應顯示「共用雲端已連線」。此時是本機 D1 模擬，不是正式網路共用。
+開 Wrangler 印出的本機網址，頁面應可讀取「旅行紀錄」及「共用收藏」。此時是本機 D1 模擬，不是正式網路共用。
 
 ## 發布
 
@@ -33,9 +33,9 @@ npx wrangler d1 migrations apply my-travel-pocket-db --remote
 npx wrangler deploy
 ```
 
-將回傳 HTTPS 網址傳給同行者。在「設定／備份」確認是共用雲端模式，再建立旅程或匯入 JSON。後端初始為空，靜態 data/trip.js 是預載範本，不會自動變成資料庫紀錄。
+將回傳 HTTPS 網址傳給同行者。原定行程須先放在發布的 web/data/trip.json 與 trip.js。若旅程擁有者已同意有網址者可編輯，設定執行期變數 `POCKET_SHARED_WRITES=1` 後重新發布；否則只有共用瀏覽。
 
-若已在本機規劃，先下載 JSON，開正式網址再匯入，便會寫進正式共用資料庫。
+本機匯入永遠留在個人紀錄，不會上傳。請從共用旅行紀錄表單逐筆選擇要分享的內容。
 
 ## 正式驗證
 
@@ -49,7 +49,7 @@ npx wrangler deploy
 
 ## ChatGPT Sites 或其他平台
 
-ChatGPT Sites 為預設路徑，請依 `SITES-SETUP.md` 與當前 Sites 技能，在平台內適配 `/api/trip`、D1 與 migration。其他平台只在使用者選擇後適配。這裡的 Cloudflare CLI 設定不會自動在另一個平台生效。無法提供共用後端時，保留本機模式並清楚標示，不以 localStorage 冒充同步。
+ChatGPT Sites 為預設路徑，請依 `SITES-SETUP.md` 與當前 Sites 技能，在平台內用 `node scripts/build-sites.mjs`、獨立 D1 與 migration 部署共用 API。其他平台只在使用者選擇後適配。這裡的 Cloudflare CLI 設定不會自動在另一個平台生效。無法提供共用後端時，保留本機模式並清楚標示，不以 localStorage 冒充同步。
 
 ## 官方文件
 

@@ -19,8 +19,8 @@
 - `web/assets/app.js`：表單編輯、保存、定位、清單及渲染；外部內容經 escape，URL 限 http(s)。
 - `web/assets/core.js`：前後端共用驗證、Haversine 距離、路線分段、JSON 格式；不依賴套件。
 - `web/data/*.json`：可讀資料；同名 `.js` 提供直接開 HTML 的相容載入。
-- `worker/index.js`：`GET/PUT /api/trip`，使用 D1 的單一旅程、revision 樂觀鎖。
-- `migrations/0001_trip.sql`：唯一必要資料表。
+- `worker/pocket.js`：逐筆保存共用旅行紀錄、收藏與版本；`scripts/build-sites.mjs` 可直接組成 Sites Worker。
+- `drizzle/` 供 Sites 部署；`migrations/` 供自有 Cloudflare。各旅程用獨立 D1。
 
 ## 保留與清理規則
 
@@ -35,9 +35,9 @@
 
 未指定跨裝置共用時，資料預設本機保存；這與預設發布到 Sites 是不同設定。localStorage key 為 `travel-pocket-template-v1`，匯出 JSON 可搬裝置。每個正式部署 origin 有各自儲存；同一 origin 下若建立多個旅程站，請改獨立 key 避免互蓋。
 
-共用版需要獨立 D1。GET 找不到 API 時仍顯示本機；API 存在但失敗不能宣稱已同步。PUT 版本衝突回 409，前端保留草稿並提示先下載、重新讀取後合併。這份是整份旅程鎖，並非多人即時協作 CRDT。
+原定行程來自發布的資料。旅行紀錄與共用收藏逐筆保存至獨立 D1，不覆寫原定行程，也不會把「個人紀錄」或完整備份從瀏覽器自動上傳。舊版整份旅程 API 不當成新版共用資料；必要時先由擁有者下載備份，再挑選要公開的內容。
 
-共用模式預設在 Sites 內適配 `worker/index.js`、`/api/trip`、D1 與 migration。Sites 可管理託管資源，但必須依當前技能完成 Worker 建置與資料庫設定；現有 `wrangler.jsonc` 不會自動成為 Sites 設定。每個部署須使用所屬專案的 project_id。自有 Cloudflare 是使用者另行選擇時的備用路徑；Claude Artifact 等平台亦需個別適配。
+使用 [Sites 共用建置](SITES-SETUP.md)，只有使用者同意有網址即可編輯才啟用寫入。檢查 A 儲存後 B 可讀取、原定行程不變、個人紀錄在 B 不可見；若 API 不可用，不宣稱跨裝置同步。
 
 ## 驗收
 

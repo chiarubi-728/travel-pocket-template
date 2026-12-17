@@ -20,13 +20,13 @@
 
 ## 同行跨裝置共用
 
-需要共用時，在 Sites 內完成後端，使用其託管的資料庫資源，不要求另外登入 Cloudflare。
+需要像沖繩原版一樣共同編輯時，使用 Sites 的託管資料庫，不需另登入 Cloudflare。不要把已要求的共用功能當成可跳過的附加項目。
 
-1. 保留 `worker/index.js` 的 `GET/PUT /api/trip`、版本衝突檢查與資料驗證；依當前 Sites 技能適配 Worker 輸出、靜態資源與 D1 binding。
-2. 讀取技能中的資料儲存指南，在該 Site 的 hosting manifest 宣告獨立 D1，並依支援的 migration 流程套用 `migrations/0001_trip.sql`。不要在請求處理中建立資料表。
-3. 通用 `wrangler.jsonc` 是自有 Cloudflare 範例，不會自動設定 Sites。不可把單純複製此檔視為已完成共用後端。
-4. 正式部署後，以兩個獨立裝置／瀏覽器確認：A 儲存，B 重新讀取能看到同一份；舊版本寫入應被拒絕且不覆蓋資料；備份可下載與匯入。
-5. 未完成或未驗證的部分需明確說明。沒有共用 API 時保持本機模式，不宣稱已同步。
+1. 先依 Sites 技能註冊新的旅程 Site（或沿用本來的 Site ID），在該旅程的 `.openai/hosting.json` 保留正確的 `project_id`，移除 `static`，加上 `"d1":"DB"`。公版不包含實際專案 ID。
+2. 以 `node scripts/build-sites.mjs` 產生 `dist/server/index.js`。部署工具封裝 `drizzle/` 並套用 migration；請確認 Site 已有 DB 與 `pocket_records` 表。不要在 API 請求內建立表。
+3. 預設可讀、不接受寫入。只有使用者同意「能開啟網址的人即可編輯」時，才在該 Site 設定執行期變數 `POCKET_SHARED_WRITES=1`。這個開關不會自行改變 Site 的瀏覽權限。若需具名編輯者，另行設定伺服器端授權，不要用前端按鈕當權限。
+4. 依 Sites 技能發布並用獨立瀏覽器驗證：A 在「旅行紀錄」改一站，B 重新讀取後看得到；「原定行程」仍是原始發布內容，「個人紀錄」不會出現在 B；共用收藏可新增及查詢；舊版本修改不可覆蓋別人的資料。
+5. 靜態模式仍可使用原定行程、個人紀錄、地圖匯出；看不到共用服務時不可宣稱成功同步。不要把整份舊版雲端備份或私人備註自動寫進共用紀錄。
 
 ## 選配平台
 
