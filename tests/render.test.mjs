@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createContext,runInContext} from 'node:vm';
+
+const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const sourcePaths=['data/trip.js','data/coupons.js','data/pokefuta.js','assets/core.js','assets/app.js'];
+const blank=JSON.parse(read('web/data/trip.json'));
+const event={id:'bus',title:'測試巴士',time:'09:00–09:40',mapQuery:'測試車站',note:'請先確認月台',record:'',status:'planned',travelMode:'transit'};
+const day={id:'day-test',date:'2090-03-08',title:'市區 → 溫泉',mode:'walking',events:[event]};
+const withTrip=(...events)=>({...blank,id:'qa-trip-seoul',title:'假行程',destination:'測試市',startDate:day.date,endDate:day.date,days:[{...day,events}],stays:[{id:'stay',title:'測試旅館',date:day.date,time:'15:00',mapQuery:'測試旅館',confirmation:'住宿已確認'}]});
+const fakeTrip=withTrip({...event,confirmation:'已確認',boardingMap:'https://www.google.com/maps/search/?api=1&query=FakeBoard',arrivalMap:'https://www.google.com/maps/search/?api=1&query=FakeArrival',url:'https://example.com/tickets'});
+const single=read('旅行口袋-單檔預覽.html');
+const blocks=[...single.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+
+function render(trip,hash='',standalone=false,record=false,initialStorage={}){
+ const nodes=new Map(),handlers={};
+ const selector=k=>{if(!nodes.has(k))nodes.set(k,{hidden:false,innerHTML:'',children:[],addEventListener:(event,f)=>{handlers[k+event]=f;},querySelectorAll:()=>[],querySelector:()=>null});return nodes.get(k);};
+ const location={hash,protocol:'file:'},document={querySelector:selector,querySelectorAll:()=>[],title:''};
+ const storage=new Map(Object.entries(initialStorage));
+ const context=createContext({document,location,URL,URLSearchParams,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
+ context.window=context;context.addEventListener=()=>{};
+ for(const [i,path] of sourcePaths.entries()){
+  if(i===4&&trip)context.TRAVEL_DATA.trip=trip;
+  runInContext(standalone?blocks[i]:read('web/'+path),context,{filename:path});
+ }
+ if(record)handlers['#mainclick']({target:{closest:()=>({dataset:{action:'timeline-mode',viewMode:'personal'}})}});
+ return {body:selector('#main').innerHTML,tab:selector('.nav a[href="#transport"]').hidden,title:document.title,core:context.TravelCore,storage};
+}
+test('transport retains independent booking status and both original station links',()=>{
+ const {body,tab}=render(fakeTrip);
+ assert.equal(tab,false);
+ assert.match(body,/訂位：已確認/);
+ assert.match(body,/訂位：住宿已確認/);
+ assert.match(body,/FakeBoard[^>]*>上車地圖/);
+ assert.match(body,/FakeArrival[^>]*>下車地圖/);
+ assert.match(body,/travelmode=transit[^>]*>導航到這站/);
+ const records=render(fakeTrip,'',false,true).body;
+ assert.match(records,/訂位：已確認/);
+ assert.match(records,/預定／待走/);
+ const dedicated=render(fakeTrip,'#transport');
+ assert.match(dedicated.title,/交通與訂票/);
+ assert.match(dedicated.body,/測試巴士/);
+ assert.match(dedicated.body,/https:\/\/example.com\/tickets/);
+});
+test('no transport data hides the tab and does not expose an empty direct route',()=>{
+ const trip=withTrip({...event,title:'測試散步',travelMode:'walking',boardingMap:'javascript:bad()'});
+ for(const standalone of [false,true]){
+  const result=render(trip,'#transport',standalone);
+  assert.equal(result.tab,true);
+  assert.equal(result.title,'假行程｜旅行口袋');
+  assert.doesNotMatch(result.body,/javascript:bad/);
+ }
+});
+test('single-file artifact renders the same trip and validates new import fields',()=>{
+ assert.equal(blocks.length,sourcePaths.length);
+ for(const hash of ['', '#transport']){
+  const standalone=render(fakeTrip,hash,true),website=render(fakeTrip,hash);
+  assert.equal(standalone.body,website.body);
+  assert.match(standalone.body,/FakeArrival/);
+ }
+ const {core}=render(blank);
+ assert.doesNotThrow(()=>core.validateTrip(fakeTrip));
+ assert.throws(()=>core.validateTrip(withTrip({...event,confirmation:123})),/訂位或地圖欄位/);
+ assert.throws(()=>core.validateTrip(withTrip({...event,transport:'true'})),/交通標記/);
+});
+
+test('original itinerary never mixes another trip or personal lodging metadata',()=>{
+ const key='travel-pocket-template-v1';
+ const unrelated={...fakeTrip,id:'qa-other',title:'另一趟旅行',stays:[]};
+ const clean=render(fakeTrip,'',false,false,{[key]:JSON.stringify(unrelated)});
+ assert.match(clean.body,/測試旅館/);
+ assert.doesNotMatch(clean.body,/另一趟旅行/);
+ const sameTrip={...fakeTrip,title:'個人旅行標題',stays:[{id:'personal',title:'個人旅館'}]};
+ const legacy={[key]:JSON.stringify(sameTrip)};
+ const original=render(fakeTrip,'',false,false,legacy);
+ assert.match(original.body,/測試旅館/);
+ assert.doesNotMatch(original.body,/個人旅館/);
+ const personal=render(fakeTrip,'',false,true,legacy);
+ assert.match(personal.body,/個人旅館/);
+ assert.ok(personal.storage.has(key+':qa-trip-seoul'));
+});

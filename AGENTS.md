@@ -15,5 +15,5 @@
 
 - 預設本機保存；使用者要求跨裝置共用時，在 Sites 內用 `node scripts/build-sites.mjs` 與獨立 D1 部署 `/api/journal`、`/api/bookmarks`，不要求另開 Cloudflare 帳號。參閱 `docs/SITES-SETUP.md`。
 - 靜態發布不等於共用同步。未完成並驗證後端時，必須保留本機模式的正確提示。
-- 保留優惠券、水溝蓋、編輯、備份及匯入功能；新旅程不複用其他旅程的個人資料或服務識別。
+- 完整範本保留優惠券、水溝蓋、編輯、備份及匯入功能；衍生旅程成品依使用者選項交付，未選資料不打包、唯讀不包含寫入。只要單檔時不部署。新旅程不複用其他旅程的個人資料或服務識別。
 - 本機檢查：`node --test tests/core.test.mjs`、`node scripts/build.mjs`。修改網站原始碼後執行 `node scripts/single-file.mjs` 更新單檔預覽。
