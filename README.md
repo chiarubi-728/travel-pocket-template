@@ -13,6 +13,8 @@
 
 ## 最簡單的開始方式
 
+**[開啟旅行口袋提示詞產生器](https://travel-pocket-prompt-builder.largebag9.chatgpt.site)**：選旅程人數、要顯示的頁面和編輯方式，再複製產生的提示詞貼給 AI。問答不用登入，也不會上傳輸入內容。
+
 將公開儲存庫連結提供給 AI，或透過 **Code → Download ZIP** 下載完整範本，再貼上 [啟動提示詞](docs/AI-START-PROMPT.txt) 並提供旅行資料。**預設使用 ChatGPT Sites 發布到 `chatgpt.site`，不必先登入 GitHub、建立儲存庫或設定 GitHub Pages。**
 
 有 Sites 工具時，AI 會依當前 Sites 技能建立獨立旅程網站並回傳實際網址，不需先詢問發布平台。若使用者指定其他平台，或環境沒有 Sites 工具／Sites 發布無法完成，再詢問替代方案。其他 AI 工具未必能使用 `chatgpt.site`。
