@@ -120,3 +120,23 @@ html{scroll-padding-top:0}
 .booking-status{display:inline-block;margin:.25rem 0 .35rem;background:#e9f2ed;color:#143d31;overflow-wrap:anywhere}
 .event .links:empty,.pocket-reference .links:empty{display:none}
 .nav a[hidden]{display:none}
+
+/* Appearance is separate from trip data. With no active palette the original colors stay intact. */
+.toolbar{display:flex;align-items:center;gap:6px}
+.palette-control{width:auto;min-height:44px;max-width:9rem;border-radius:99px;padding:5px 8px;background:var(--paper);border-color:var(--line);color:var(--ocean);font-size:16px;font-weight:650}
+.palette-control[hidden]{display:none}
+@media(max-width:360px){.toolbar .print-btn{padding-inline:8px}.palette-control{max-width:7.2rem}}
+html[data-pocket-palette=ocean]{--ocean:#17466c;--palette-bg:#ebf5fc;--gold:#88cdeb;--ocean-soft:#d9edf9;--paper:#fbfdff;--line:#b9d3e5;--coral:#245e86;--ink:#16374d;--muted:#426275}
+html[data-pocket-palette=forest]{--ocean:#24533c;--palette-bg:#edf5ed;--gold:#a6ce9b;--ocean-soft:#dcecdc;--paper:#fcfefb;--line:#bcd1be;--coral:#38674a;--ink:#203d2b;--muted:#456150}
+html[data-pocket-palette=tea]{--ocean:#5f432c;--palette-bg:#faf1e6;--gold:#e4b989;--ocean-soft:#f3e2d1;--paper:#fffaf4;--line:#dcc6ad;--coral:#81522e;--ink:#493426;--muted:#6c5648}
+html[data-pocket-palette=rose]{--ocean:#773c55;--palette-bg:#fff1f5;--gold:#edaec2;--ocean-soft:#f8dfe8;--paper:#fffafd;--line:#e7bdcd;--coral:#8c455f;--ink:#562b3d;--muted:#734d5e}
+@media screen{
+ html[data-pocket-palette] body{background:var(--palette-bg,#f6f4eb);color:var(--ink)}
+ html[data-pocket-palette] .topbar,html[data-pocket-palette] .trip-layout .day-head,html[data-pocket-palette] .next-stop,html[data-pocket-palette] .card{background:var(--paper);border-color:var(--line)}
+ html[data-pocket-palette] button:not(.secondary,.danger,.print-btn,.pocket-jump,.route-stop,.tabs button),html[data-pocket-palette] .button,html[data-pocket-palette] .lid-summary{background:var(--ocean);border-color:var(--ocean);color:#fff}
+ html[data-pocket-palette] .trip-layout .hero .hero-tagline,html[data-pocket-palette] .trip-layout .hero .eyebrow{color:var(--gold)}
+ html[data-pocket-palette] .trip-layout .hero .hero-subtitle,html[data-pocket-palette] .trip-layout .day-number small{color:#fff}
+ html[data-pocket-palette] .topbar .nav a:not([aria-current]):not(:hover),html[data-pocket-palette] .topbar .pocket-jump:not(:hover),html[data-pocket-palette] .trip-layout .map-link:not(:hover):not(:focus-visible),html[data-pocket-palette] .trip-layout .day-foot{background:var(--ocean-soft)}
+ html[data-pocket-palette] .secondary{background:var(--paper);color:var(--ocean);border-color:var(--line)}
+ html[data-pocket-palette] .trip-layout .event::before{background:var(--coral);box-shadow:0 0 0 1px var(--coral)}
+}
