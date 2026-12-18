@@ -155,7 +155,8 @@ const shortDate=date=>date.slice(5).replace('-','/');
 const dayNumber=i=>String(i+1).padStart(2,'0');
 const modeLabel={walking:'步行',driving:'自駕',transit:'大眾運輸'};
 const jump=(id,label,cls='pocket-jump')=>action('jump-day',label,'data-day="'+esc(id)+'"',cls);
-function tripQuickView(overview){
+function tripQuickView(overview,daysUntil){
+ if(daysUntil>0)return '<section class="trip-quick" aria-labelledby="trip-quick-title"><div><p class="section-kicker">出發倒數</p><h2 id="trip-quick-title">距離出發還有 '+daysUntil+' 天</h2></div></section>';
  const {today,next}=overview;
  let out='<section class="trip-quick" aria-labelledby="trip-quick-title"><div><p class="section-kicker">'+(today?'今天 · '+esc(shortDate(today.date)):'TRIP AT A GLANCE')+'</p><h2 id="trip-quick-title">'+esc(today?.title||'旅程速覽')+'</h2></div>';
  if(next){
@@ -200,9 +201,11 @@ function renderTimeline(day,index){
 function renderTrip(){
  const days=daysForView(),current=displayedTrip();
  const clock=C.localTravelClock(),overview=C.tripOverview(days,clock);
+ const daysUntil=C.daysUntilDeparture(current.startDate,clock.date);
  if(openForDate!==clock.date||!days.some(d=>d.id===openDayId)){openDayId=overview.defaultDay?.id??null;openForDate=clock.date;}
  let html='<div class="trip-layout">'+tripHero();
  if(!days.length){
+  if(daysUntil>0)html+=tripQuickView(overview,daysUntil);
   const hasReferences=current.flights.length||current.stays.length;
   html+=storageBar(true);
   if(current.flights.length)html+=tripReferences('flights');
@@ -212,7 +215,7 @@ function renderTrip(){
    :empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。'))+'<p>'+action('edit-trip',hasReferences?'設定旅程日期':'建立我的旅程','','')+'</p></div>';
  }
  const highlights=[['目的地',current.destination],['出發',shortDate(current.startDate||days[0].date)],['回程',shortDate(current.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
- html+=tripQuickView(overview)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
+ html+=tripQuickView(overview,daysUntil)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
  html+='<section class="section" id="day-overview">'+sectionHeading('AT A GLANCE',days.length+' 天路線一覽',action('edit-trip','修改旅程設定'))+'<div class="route-strip">'+days.map((d,i)=>
   '<button type="button" class="route-stop" data-action="jump-day" data-day="'+esc(d.id)+'"><span class="route-day">DAY '+dayNumber(i)+' · '+esc(shortDate(d.date))+'</span><span class="route-title">'+esc(d.title)+'</span><span class="route-sub">'+(d===overview.today?'今天 · ':'')+modeLabel[d.mode]+'</span></button>').join('')+'</div></section>';
  html+=tripReferences('flights')+tripReferences('stays');
