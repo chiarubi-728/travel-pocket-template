@@ -80,3 +80,26 @@ test('original itinerary never mixes another trip or personal lodging metadata',
  assert.match(personal.body,/個人旅館/);
  assert.ok(personal.storage.has(key+':qa-trip-seoul'));
 });
+
+test('flight or lodging still appears in the overview without any travel days',()=>{
+ const flight={id:'flight-only',title:'測試航班 ZZ123',confirmation:'待確認'};
+ const stay={id:'stay-only',title:'測試住宿',note:'入住日期未定'};
+ for(const standalone of [false,true]){
+  const onlyStay=render({...blank,stays:[stay]},'',standalone);
+  assert.match(onlyStay.body,/住宿安排/);
+  assert.match(onlyStay.body,/測試住宿/);
+  assert.match(onlyStay.body,/入住日期未定/);
+  assert.doesNotMatch(onlyStay.body,/id="flights"|id="itinerary"/);
+  assert.equal(onlyStay.tab,true);
+  const onlyFlight=render({...blank,flights:[flight]},'',standalone);
+  assert.match(onlyFlight.body,/測試航班 ZZ123/);
+  assert.match(onlyFlight.body,/訂位：待確認/);
+  assert.doesNotMatch(onlyFlight.body,/id="stay"|id="itinerary"/);
+  assert.equal(onlyFlight.tab,false);
+  const both=render({...blank,stays:[stay],flights:[flight]},'',standalone);
+  assert.match(both.body,/測試住宿/);
+  assert.match(both.body,/測試航班 ZZ123/);
+  assert.match(both.body,/還沒有每日行程/);
+  assert.match(render(blank,'',standalone).body,/從下一趟旅行開始/);
+ }
+});
