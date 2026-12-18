@@ -15,9 +15,9 @@
 
 **[開啟旅行口袋提示詞產生器](https://travel-pocket-prompt-builder.largebag9.chatgpt.site)**：選旅程人數、要顯示的頁面和編輯方式，再複製產生的提示詞貼給 AI。問答不用登入，也不會上傳輸入內容。
 
-將公開儲存庫連結提供給 AI，或透過 **Code → Download ZIP** 下載完整範本，再貼上 [啟動提示詞](docs/AI-START-PROMPT.txt) 並提供旅行資料。**預設使用 ChatGPT Sites 發布到 `chatgpt.site`，不必先登入 GitHub、建立儲存庫或設定 GitHub Pages。**
+依需求選「網站檔案」或「網站網址」。只要檔案時，將單檔範本交給能讀附件並產出下載檔的 AI，不用 Sites。要網址或共編時，提供公開儲存庫連結或 **Code → Download ZIP** 的完整範本，再貼上 [啟動提示詞](docs/AI-START-PROMPT.txt)。
 
-有 Sites 工具時，AI 會依當前 Sites 技能建立獨立旅程網站並回傳實際網址，不需先詢問發布平台。若使用者指定其他平台，或環境沒有 Sites 工具／Sites 發布無法完成，再詢問替代方案。其他 AI 工具未必能使用 `chatgpt.site`。
+有 Sites 工具，可以用 ChatGPT Sites；其他 AI 也可發布到使用者同意且實際可用的平台。不能發布就交付單檔，不把預覽當成公開網址。選擇檔案不需要先登入 GitHub、建立 GitHub Pages 或設定共用資料庫。
 
 每趟旅行建立獨立專案，結束後保留網站與備份。需要自行維護原始碼時，也可以選用 **Use this template → Create a new repository**；這是選配步驟。
 
@@ -38,6 +38,8 @@ node scripts/serve.mjs
 開 `http://127.0.0.1:8080`。本機預覽不需要 npm install、AI API key 或外部套件。Node.js 建議 22 以上。可用 `node scripts/serve.mjs 8081` 指定其他埠。
 
 ## 已實作的功能
+
+- 有交通資料時顯示「交通與訂票」，保留上／下車地圖及獨立的訂位狀態。沒有交通資料時不顯示這個入口。
 
 - 旅程設定：目的地、日期，自動建立最多 60 天的每日時間表。
 - 航班、住宿、行程、心得、略過／已去過狀態；新增、編輯、刪除。

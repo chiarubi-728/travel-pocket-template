@@ -1,6 +1,6 @@
 (function(){'use strict';
 const C=TravelCore,D=window.TRAVEL_DATA,main=document.querySelector('#main'),dialog=document.querySelector('#editor'),form=document.querySelector('#editor-form');
-const KEY='travel-pocket-template-v1',FAILED=KEY+'-unsent';
+const LEGACY_KEY='travel-pocket-template-v1',KEY=LEGACY_KEY+':'+encodeURIComponent(D.trip.id),FAILED=KEY+'-unsent';
 let trip=C.copy(D.trip),syncText='本機保存 · 此裝置可查看',saving=false,view='',origin=null,geoStatus='',geoRequest=0,locating=false,lidLimit=36;
 const filters={lidQ:'',pref:'全部地區',species:'全部寶可夢',lidVisited:'全部',couponQ:'',couponCategory:'全部',couponGroup:'全部',foodQ:'',foodGroup:'',giftGroup:''};
 let editorSave=null,lastFocus=null,toastTimer,openDayId=null,openForDate=null;
@@ -8,7 +8,25 @@ let timelineMode=D.trip.days.length?'plan':'personal',timelineTouched=false,jour
 const draftKey=KEY+'-shared-drafts';
 let sharedDrafts={};try{sharedDrafts=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};}catch{}
 const bookmarkFilters={q:'',area:'',category:'',dayId:'',status:''};
-try{const saved=localStorage.getItem(KEY);if(saved)trip=C.validateTrip(JSON.parse(saved));}catch{syncText='本機備份無法讀取；目前顯示空白範本。';}
+try{
+ const saved=localStorage.getItem(KEY);
+ if(saved)trip=C.validateTrip(JSON.parse(saved));
+ else {
+  const legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'null');
+  if(legacy&&(legacy.id===D.trip.id||(!D.trip.days.length&&D.trip.id==='my-trip'))){
+   trip=C.validateTrip(legacy);
+   try{
+    localStorage.setItem(KEY,JSON.stringify(trip));
+    for(const suffix of ['-unsent','-shared-drafts']){
+     const previous=localStorage.getItem(LEGACY_KEY+suffix);
+     if(previous&&!localStorage.getItem(KEY+suffix))localStorage.setItem(KEY+suffix,previous);
+    }
+    sharedDrafts=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};
+   }catch{}
+  }
+ }
+}catch{syncText='本機備份無法讀取；目前顯示原定範本。';}
+const displayedTrip=()=>timelineMode==='personal'?trip:D.trip;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>globalThis.crypto?.randomUUID?.()||('id-'+Date.now()+'-'+Math.random().toString(36).slice(2));
 const empty=(title,description)=>'<div class="empty"><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div>';
@@ -117,8 +135,21 @@ form.addEventListener('input',()=>captureDraft?.());
 form.onsubmit=async event=>{event.preventDefault();const btn=form.querySelector('[type=submit]');btn.disabled=true;try{await editorSave(Object.fromEntries(new FormData(form)));dialog.close();toast('已儲存');}catch(error){document.querySelector('#form-error').textContent=error.message;}finally{btn.disabled=false;}};
 function editTrip(){openEditor('設定這趟旅行',field('title','網站大標',trip.title,'text',true)+field('subtitle','副標題',trip.subtitle)+field('destination','目的地',trip.destination)+'<div class="form-grid">'+field('startDate','出發日期',trip.startDate,'date',true)+field('endDate','回程日期',trip.endDate,'date',true)+'</div>'+textfield('notes','旅程總筆記',trip.notes),async values=>{const dates=C.dateRange(values.startDate,values.endDate);const excluded=trip.days.filter(d=>!dates.includes(d.date)&&d.events.length);if(excluded.length&&!confirm('日期縮短後將移除 '+excluded.length+' 天行程，建議先下載備份。確定變更？'))throw new Error('尚未變更日期');const next={...C.copy(trip),...values};next.days=dates.map(date=>trip.days.find(d=>d.date===date)||{id:'day-'+date,date,title:'自由安排',mode:'walking',events:[]});await save(next);});}
 function editDay(id){const day=trip.days.find(d=>d.id===id);openEditor('編輯當天主題',field('title','當天主題',day.title,'text',true)+selectfield('mode','每日路線交通方式',[['walking','步行'],['driving','開車'],['transit','大眾運輸']],day.mode),async values=>{const next=C.copy(trip);Object.assign(next.days.find(d=>d.id===id),values);await save(next);});}
-function editEvent(dayId,eventId){const day=trip.days.find(d=>d.id===dayId),e=day.events.find(e=>e.id===eventId)||{id:uid(),title:'',time:'',mapQuery:'',note:'',record:'',status:'planned'};openEditor(eventId?'編輯／記錄這一站':'新增這一站','<div class="form-grid">'+field('time','時間，例如 10:00–12:00',e.time)+selectfield('status','狀態',[['planned','預定／待走'],['done','已去過'],['skipped','略過']],e.status)+'</div>'+field('title','行程／地點',e.title,'text',true)+field('mapQuery','Google 地圖搜尋名稱或完整地址',e.mapQuery)+textfield('note','安排與提醒',e.note)+selectfield('travelMode','前往這一站的交通方式',[['','沿用當天'],['walking','步行'],['transit','大眾運輸'],['driving','自駕']],e.travelMode||'')+selectfield('optional','是否列為可略過的備選',[['false','否'],['true','是']],String(!!e.optional))+textfield('record','實際心得／臨時調整',e.record),async values=>{const next=C.copy(trip),d=next.days.find(d=>d.id===dayId),item={...e,...values,optional:values.optional==='true'};if(!item.travelMode)delete item.travelMode;if(eventId)d.events[d.events.findIndex(x=>x.id===eventId)]=item;else d.events.push(item);await save(next);});}
-function editItem(kind,id){const e=trip[kind].find(x=>x.id===id)||{id:uid(),title:'',area:'',note:'',url:'',mapQuery:'',date:'',time:'',address:''},names={food:'美食',gifts:'伴手禮',bookmarks:'收藏',flights:'航班',stays:'住宿'};let fields=field('title',names[kind]+'名稱',e.title,'text',true);if(['flights','stays'].includes(kind))fields+='<div class="form-grid">'+field('date',kind==='stays'?'入住／退房日期':'日期',e.date)+field('time','時間',e.time)+'</div>';else {fields+=field('area','地區',e.area)+field('category','分類（例如宵夜、糕餅、採買）',e.category);if(kind!=='bookmarks')fields+=field('image','公開照片網址（選填）',e.image,'url');}fields+=field('url','原文／官網網址',e.url)+field('mapQuery','地圖搜尋名稱／地址',e.mapQuery)+textfield('note','重點／筆記',e.note);if(kind==='food')fields+='<p class="hint">填入店家緯度、經度後，即可顯示「離我多遠」。請使用地圖確認的座標。</p><div class="form-grid">'+field('latitude','緯度',e.latitude??'','number')+field('longitude','經度',e.longitude??'','number')+'</div>';openEditor((id?'編輯':'新增')+names[kind],fields,async values=>{if((values.url&&!C.safeURL(values.url))||(values.image&&!C.safeURL(values.image)))throw new Error('請填 http 或 https 網址');const item={...e,...values};if(kind==='food'){if(values.latitude===''&&values.longitude===''){delete item.latitude;delete item.longitude;}else{if(values.latitude===''||values.longitude==='')throw new Error('緯度和經度需一起填寫');item.latitude=Number(values.latitude);item.longitude=Number(values.longitude);if(!C.isPoint(item))throw new Error('緯度或經度超出範圍');}}const next=C.copy(trip);if(id)next[kind][next[kind].findIndex(x=>x.id===id)]=item;else next[kind].push(item);await save(next);});}
+function bookingFields(e){return field('confirmation','訂位／訂票狀態（不要填代號）',e.confirmation)+field('boardingMap','上車地圖網址',e.boardingMap,'url')+field('arrivalMap','下車地圖網址',e.arrivalMap,'url');}
+function checkBookingLinks(e){for(const k of ['boardingMap','arrivalMap','url'])if(e[k]&&!C.safeURL(e[k]))throw new Error('請填 http 或 https 網址');}
+function bookingBadge(e){return e.confirmation?.trim()?'<span class="status booking-status">訂位：'+esc(e.confirmation)+'</span>':'';}
+function transportLinks(e){return link(e.boardingMap,'上車地圖','map-link')+link(e.arrivalMap,'下車地圖','map-link')+link(e.url,'時刻／訂票資訊','map-link');}
+function transportItems(days){
+ const meta=displayedTrip();
+ return [
+  ...meta.flights,
+  ...days.flatMap(day=>day.events.filter(e=>e.transport===true||C.safeURL(e.boardingMap)||C.safeURL(e.arrivalMap)).map(e=>({...e,date:day.date}))),
+  ...meta.bookmarks.filter(e=>e.transport===true||C.safeURL(e.boardingMap)||C.safeURL(e.arrivalMap))
+ ];
+}
+function renderTransport(days){return '<div class="trip-layout">'+hero('TRANSPORT','交通與訂票','上下車地圖和訂位狀態；有填的資料才顯示。')+'<div class="flight-box">'+transportItems(days).map(e=>'<article class="flight"><div class="pocket-reference"><div class="flight-time">'+esc([e.date,e.time].filter(Boolean).join(' · '))+'</div><h3>'+esc(e.title)+'</h3>'+bookingBadge(e)+(e.note?'<p class="event-note">'+esc(e.note)+'</p>':'')+'<div class="links">'+transportLinks(e)+(e.mapQuery?link(C.mapsSearch(e.mapQuery),'Google 地圖','map-link'):'')+'</div></div></article>').join('')+'</div></div>';}
+function editEvent(dayId,eventId){const day=trip.days.find(d=>d.id===dayId),e=day.events.find(e=>e.id===eventId)||{id:uid(),title:'',time:'',mapQuery:'',note:'',record:'',status:'planned'};openEditor(eventId?'編輯／記錄這一站':'新增這一站','<div class="form-grid">'+field('time','時間，例如 10:00–12:00',e.time)+selectfield('status','狀態',[['planned','預定／待走'],['done','已去過'],['skipped','略過']],e.status)+'</div>'+field('title','行程／地點',e.title,'text',true)+field('mapQuery','Google 地圖搜尋名稱或完整地址',e.mapQuery)+textfield('note','安排與提醒',e.note)+selectfield('travelMode','前往這一站的交通方式',[['','沿用當天'],['walking','步行'],['transit','大眾運輸'],['driving','自駕']],e.travelMode||'')+selectfield('optional','是否列為可略過的備選',[['false','否'],['true','是']],String(!!e.optional))+textfield('record','實際心得／臨時調整',e.record)+bookingFields(e)+field('url','時刻／訂票資訊網址',e.url,'url')+selectfield('transport','列入交通與訂票',[['false','有上下車地圖才列入'],['true','列入，即使還沒填地圖']],String(e.transport===true)),async values=>{checkBookingLinks(values);const next=C.copy(trip),d=next.days.find(d=>d.id===dayId),item={...e,...values,optional:values.optional==='true',transport:values.transport==='true'};if(!item.travelMode)delete item.travelMode;if(eventId)d.events[d.events.findIndex(x=>x.id===eventId)]=item;else d.events.push(item);await save(next);});}
+function editItem(kind,id){const e=trip[kind].find(x=>x.id===id)||{id:uid(),title:'',area:'',note:'',url:'',mapQuery:'',date:'',time:'',address:''},names={food:'美食',gifts:'伴手禮',bookmarks:'收藏',flights:'航班',stays:'住宿'};let fields=field('title',names[kind]+'名稱',e.title,'text',true);if(['flights','stays'].includes(kind))fields+='<div class="form-grid">'+field('date',kind==='stays'?'入住／退房日期':'日期',e.date)+field('time','時間',e.time)+'</div>';else {fields+=field('area','地區',e.area)+field('category','分類（例如宵夜、糕餅、採買）',e.category);if(kind!=='bookmarks')fields+=field('image','公開照片網址（選填）',e.image,'url');}fields+=field('url','原文／官網網址',e.url)+field('mapQuery','地圖搜尋名稱／地址',e.mapQuery)+textfield('note','重點／筆記',e.note);if(['flights','stays','bookmarks'].includes(kind))fields+=bookingFields(e);if(kind==='food')fields+='<p class="hint">填入店家緯度、經度後，即可顯示「離我多遠」。請使用地圖確認的座標。</p><div class="form-grid">'+field('latitude','緯度',e.latitude??'','number')+field('longitude','經度',e.longitude??'','number')+'</div>';openEditor((id?'編輯':'新增')+names[kind],fields,async values=>{if((values.url&&!C.safeURL(values.url))||(values.image&&!C.safeURL(values.image)))throw new Error('請填 http 或 https 網址');checkBookingLinks(values);const item={...e,...values};if(kind==='food'){if(values.latitude===''&&values.longitude===''){delete item.latitude;delete item.longitude;}else{if(values.latitude===''||values.longitude==='')throw new Error('緯度和經度需一起填寫');item.latitude=Number(values.latitude);item.longitude=Number(values.longitude);if(!C.isPoint(item))throw new Error('緯度或經度超出範圍');}}const next=C.copy(trip);if(id)next[kind][next[kind].findIndex(x=>x.id===id)]=item;else next[kind].push(item);await save(next);});}
 function itemCard(item,kind){const distance=kind==='food'&&origin?(C.isPoint(item)?'<p class="distance">'+C.formatDistance(C.distanceKm(origin,item))+'<small>直線距離 · '+esc(origin.label)+'</small></p>':'<p class="small">未填座標，請看地圖確認距離。</p>'):'';return '<article class="card">'+(C.safeURL(item.image)?'<a href="'+esc(C.safeURL(item.image))+'" target="_blank" rel="noopener noreferrer"><img class="guide-image" src="'+esc(C.safeURL(item.image))+'" alt="'+esc(item.title)+'" loading="lazy" referrerpolicy="no-referrer"></a>':'')+'<span class="tag">'+esc(item.category||item.area||({flights:'航班',stays:'住宿'}[kind]||'收藏'))+'</span><h3>'+esc(item.title)+'</h3>'+distance+(item.date||item.time?'<p>'+esc([item.date,item.time].filter(Boolean).join(' · '))+'</p>':'')+'<p style="white-space:pre-wrap">'+esc(item.note)+'</p><div class="links">'+link(item.url,'原文／官網')+(item.mapQuery?link(C.mapsSearch(item.mapQuery),'Google 地圖'):'')+'</div><div class="actions">'+action('edit-item','編輯','data-kind="'+kind+'" data-id="'+esc(item.id)+'"')+action('delete-item','刪除','data-kind="'+kind+'" data-id="'+esc(item.id)+'"','danger')+'</div></article>';}
 const shortDate=date=>date.slice(5).replace('-','/');
 const dayNumber=i=>String(i+1).padStart(2,'0');
@@ -129,24 +160,24 @@ function tripQuickView(overview){
  let out='<section class="trip-quick" aria-labelledby="trip-quick-title"><div><p class="section-kicker">'+(today?'今天 · '+esc(shortDate(today.date)):'TRIP AT A GLANCE')+'</p><h2 id="trip-quick-title">'+esc(today?.title||'旅程速覽')+'</h2></div>';
  if(next){
   const {day,event}=next;
-  const place=event.mapQuery||[event.title,trip.destination].filter(Boolean).join(' ');
-  out+='<div class="next-stop"><p class="section-kicker">下一站'+(today===day?'':' · '+esc(shortDate(day.date)))+'</p><h3>'+esc(event.title)+'</h3><p>'+esc(event.time||'時間未定')+'</p><div class="actions">'+link(C.mapsDirections(place,day.mode),'導航到這站','button')+jump(day.id,'看當天行程','secondary')+'</div></div>';
+  const place=event.mapQuery||[event.title,displayedTrip().destination].filter(Boolean).join(' ');
+  out+='<div class="next-stop"><p class="section-kicker">下一站'+(today===day?'':' · '+esc(shortDate(day.date)))+'</p><h3>'+esc(event.title)+'</h3><p>'+esc(event.time||'時間未定')+'</p><div class="actions">'+link(C.mapsDirections(place,Object.hasOwn(modeLabel,event.travelMode)?event.travelMode:day.mode),'導航到這站','button')+jump(day.id,'看當天行程','secondary')+'</div></div>';
  }else out+='<p class="small">'+(today?'沒有下一站，看看今天的時間表。':'目前沒有接下來的行程。')+'</p>';
  return out+'</section>';
 }
 function tripHero(){
- const dates=trip.startDate&&trip.startDate+' — '+trip.endDate;
- return '<header class="hero" id="overview"><div class="hero-content"><p class="eyebrow">TRAVEL POCKET</p><h1>'+esc(trip.title)+'</h1><p class="hero-tagline">'+esc(trip.subtitle)+'</p><p class="hero-subtitle">'+esc([trip.destination,dates].filter(Boolean).join(' · '))+'</p></div></header>';
+ const current=displayedTrip(),dates=current.startDate&&current.startDate+' — '+current.endDate;
+ return '<header class="hero" id="overview"><div class="hero-content"><p class="eyebrow">TRAVEL POCKET</p><h1>'+esc(current.title)+'</h1><p class="hero-tagline">'+esc(current.subtitle)+'</p><p class="hero-subtitle">'+esc([current.destination,dates].filter(Boolean).join(' · '))+'</p></div></header>';
 }
 function sectionHeading(kicker,title,extra=''){
  return '<div class="section-head"><div><div class="section-kicker">'+kicker+'</div><h2>'+title+'</h2></div>'+extra+'</div>';
 }
 function tripReferences(kind){
- const stay=kind==='stays',section=stay?'stay':'flights';
+ const stay=kind==='stays',section=stay?'stay':'flights',items=displayedTrip()[kind];
  return '<section class="section" id="'+section+'">'+sectionHeading(stay?'STAYS':'FLIGHTS',stay?'住宿安排':'航班',action('add-item','新增','data-kind="'+kind+'"'))+
-  (trip[kind].length?'<div class="'+(stay?'hotel-grid':'flight-box')+'">'+trip[kind].map(e=>{
+  (items.length?'<div class="'+(stay?'hotel-grid':'flight-box')+'">'+items.map(e=>{
    const ref=e.mapQuery?link(C.mapsSearch(e.mapQuery),'Google 地圖','map-link'):'';
-   return '<article class="'+(stay?'hotel':'flight')+'"><div class="pocket-reference"><div class="'+(stay?'hotel-date':'flight-time')+'">'+esc([e.date,e.time].filter(Boolean).join(' · '))+'</div><h3>'+esc(e.title)+ref+'</h3><p>'+esc(e.note)+'</p>'+link(e.url,'原文／官網','map-link')+'<div class="actions">'+action('edit-item','編輯','data-kind="'+kind+'" data-id="'+esc(e.id)+'"')+action('delete-item','刪除','data-kind="'+kind+'" data-id="'+esc(e.id)+'"','danger')+'</div></div></article>';
+   return '<article class="'+(stay?'hotel':'flight')+'"><div class="pocket-reference"><div class="'+(stay?'hotel-date':'flight-time')+'">'+esc([e.date,e.time].filter(Boolean).join(' · '))+'</div><h3>'+esc(e.title)+ref+'</h3>'+bookingBadge(e)+'<p>'+esc(e.note)+'</p>'+link(e.url,'原文／官網','map-link')+link(e.boardingMap,'上車地圖','map-link')+link(e.arrivalMap,'下車地圖','map-link')+'<div class="actions">'+action('edit-item','編輯','data-kind="'+kind+'" data-id="'+esc(e.id)+'"')+action('delete-item','刪除','data-kind="'+kind+'" data-id="'+esc(e.id)+'"','danger')+'</div></div></article>';
   }).join('')+'</div>':empty('尚未加入',stay?'飯店還沒定也沒關係，確定後再補。':'加入航班與當地時間。'))+'</section>';
 }
 function renderTimeline(day,index){
@@ -155,8 +186,8 @@ function renderTimeline(day,index){
  const dayAttrs='data-day="'+esc(day.id)+'"';
  const events=day.events.map(e=>{
   const attrs=dayAttrs+' data-id="'+esc(e.id)+'"';
-  const map=link(C.mapsSearch(e.mapQuery||[e.title,trip.destination].filter(Boolean).join(' ')),'Google 地圖','map-link');
-  return '<li class="event '+(showRecords&&e.status==='skipped'?'skipped-event':'')+'"><time>'+esc(e.time||'時間未定')+'</time><div><h4>'+esc(e.title)+map+'</h4><p class="event-note">'+esc(e.note)+'</p>'+
+  const map=link(C.mapsSearch(e.mapQuery||[e.title,displayedTrip().destination].filter(Boolean).join(' ')),'Google 地圖','map-link');
+  return '<li class="event '+(showRecords&&e.status==='skipped'?'skipped-event':'')+'"><time>'+esc(e.time||'時間未定')+'</time><div><h4>'+esc(e.title)+map+'</h4><p class="event-note">'+esc(e.note)+'</p>'+bookingBadge(e)+'<div class="links">'+transportLinks(e)+'</div>'+
    (showRecords?'<div class="chips"><span class="status '+e.status+'">'+({planned:'預定／待走',done:'已去過',skipped:'略過'}[e.status])+'</span></div>'+(e.record?'<p class="record">'+esc(e.record)+'</p>':''):'')+
    '<div class="actions event-actions">'+(personal?action('edit-event','編輯個人紀錄',attrs)+action('delete-event','刪除',attrs,'danger'):editable?action('shared-event','編輯／記錄',attrs):'')+'</div></div></li>';
  }).join('');
@@ -167,18 +198,18 @@ function renderTimeline(day,index){
   (personal||editable?'<div class="actions day-editor">'+(personal?action('edit-day','主題／交通',dayAttrs):'')+action(personal?'add-event':'shared-add','＋ 新增這一站',dayAttrs)+'</div>':'')+'</div></details>';
 }
 function renderTrip(){
- const days=daysForView();
+ const days=daysForView(),current=displayedTrip();
  const clock=C.localTravelClock(),overview=C.tripOverview(days,clock);
  if(openForDate!==clock.date||!days.some(d=>d.id===openDayId)){openDayId=overview.defaultDay?.id??null;openForDate=clock.date;}
  let html='<div class="trip-layout">'+tripHero();
  if(!days.length)return html+storageBar(true)+empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。')+'<p>'+action('edit-trip','建立我的旅程','','')+'</p></div>';
- const highlights=[['目的地',trip.destination],['出發',shortDate(trip.startDate||days[0].date)],['回程',shortDate(trip.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
+ const highlights=[['目的地',current.destination],['出發',shortDate(current.startDate||days[0].date)],['回程',shortDate(current.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
  html+=tripQuickView(overview)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
  html+='<section class="section" id="day-overview">'+sectionHeading('AT A GLANCE',days.length+' 天路線一覽',action('edit-trip','修改旅程設定'))+'<div class="route-strip">'+days.map((d,i)=>
   '<button type="button" class="route-stop" data-action="jump-day" data-day="'+esc(d.id)+'"><span class="route-day">DAY '+dayNumber(i)+' · '+esc(shortDate(d.date))+'</span><span class="route-title">'+esc(d.title)+'</span><span class="route-sub">'+(d===overview.today?'今天 · ':'')+modeLabel[d.mode]+'</span></button>').join('')+'</div></section>';
  html+=tripReferences('flights')+tripReferences('stays');
  html+='<section class="section" id="itinerary">'+sectionHeading('DAILY PLAN','每日時間表')+'<div class="day-list">'+days.map(renderTimeline).join('')+'</div></section>';
- html+='<section class="section" id="trip-notes">'+sectionHeading('BEFORE YOU GO','行前提醒',action('edit-trip','編輯提醒'))+'<div class="callout"><p class="event-note">'+esc(trip.notes||'有會影響出發、交通或住宿的提醒，可以記在這裡。')+'</p></div></section>';
+ html+='<section class="section" id="trip-notes">'+sectionHeading('BEFORE YOU GO','行前提醒',action('edit-trip','編輯提醒'))+'<div class="callout"><p class="event-note">'+esc(current.notes||'有會影響出發、交通或住宿的提醒，可以記在這裡。')+'</p></div></section>';
  return html+'</div>';
 }
 function renderRoutes(){
@@ -187,7 +218,7 @@ function renderRoutes(){
    const routes=C.dayRouteSegments(day),alternate=day.events.some(e=>e.optional&&e.status!=='skipped')?C.dayRouteSegments(day,true):[];
    const stops=day.events.filter(e=>e.status!=='skipped');
    return '<section class="section"><article class="callout">'+sectionHeading('DAY '+dayNumber(i),esc(shortDate(day.date)+'｜'+day.title))+'<p>'+modeLabel[day.mode]+'</p>'+
-    (stops.length?'<ol class="route-links">'+stops.map(e=>'<li>'+link(C.mapsSearch(e.mapQuery||[e.title,trip.destination].filter(Boolean).join(' ')),e.title)+'</li>').join('')+'</ol>':'<p>還沒有要走的地點。</p>')+
+    (stops.length?'<ol class="route-links">'+stops.map(e=>'<li>'+link(C.mapsSearch(e.mapQuery||[e.title,displayedTrip().destination].filter(Boolean).join(' ')),e.title)+'</li>').join('')+'</ol>':'<p>還沒有要走的地點。</p>')+
     '<div class="actions">'+routes.map((part,j)=>link(part.url,'第 '+(j+1)+' 段 · '+modeLabel[part.mode],'button secondary')).join('')+alternate.map((part,j)=>link(part.url,'略過備選 '+(j+1)+' · '+modeLabel[part.mode],'button secondary')).join('')+action('export-map','下載當天標記 CSV','data-day="'+esc(day.id)+'"')+'</div></article></section>';
   }).join(''):empty('還沒有行程','先回總覽建立旅程，再加入想去的地點。'))+'</div>';
 }
@@ -222,15 +253,17 @@ function downloadMap(days,tsv){
 function download(value,filename){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function renderSetup(){let pending=false;try{pending=!!localStorage.getItem(FAILED);}catch{}return hero('MAKE IT YOURS','規劃旅程，留下回憶。','設定日期、加入行程，旅途中隨時記錄。出發前與旅程結束後，都記得下載一份備份。')+storageBar()+'<section class="card setup-card"><h2>旅程設定</h2><p>'+esc(trip.title)+'</p><p>'+esc(trip.destination||'尚未設定目的地')+' · '+esc(trip.startDate||'日期未定')+'</p><div class="actions">'+action('edit-trip','編輯目的地與日期','','')+'</div></section><section class="card setup-card"><h2>備份與匯入</h2><p>備份包含行程、口袋清單、心得及巡禮紀錄；不包含 GPS 位置。固定的 42 筆優惠券與 496 個水溝蓋資料保留在範本資料夾。</p><div class="actions">'+action('export','下載旅程 JSON','','')+action('import','匯入旅程 JSON')+(pending?action('export-draft','下載未送出草稿'):'')+'</div></section><section class="card setup-card"><h2>同行共用</h2><p>'+(journal?'「旅行紀錄」讀取共用雲端；「原定行程」顯示網站發布的版本。個人紀錄與備份不會上傳。':'目前未接上共用服務。原定行程仍可查看，自己的修改只留在個人紀錄。')+'</p><p class="hint">只有啟用共用編輯後，能開啟網站的人才可編輯共用紀錄。</p><div class="actions">'+action('reload','檢查／重新讀取雲端')+'</div></section><section class="card setup-card"><h2>使用 AI 編輯網站</h2><p>將完整範本提供給 ChatGPT、Codex 或 Claude，先讀「START-HERE.txt」及「docs/AI-HANDOFF.md」。預設由具備 Sites 工具的 AI 發布到 chatgpt.site，無需先建立 GitHub 儲存庫。若環境沒有 Sites 工具，再選擇其他發布方式。</p><p>'+link('https://local.pokemon.jp/manhole/','水溝蓋官方來源')+' · '+link(D.coupons.source.url,'優惠收藏原站')+'</p></section><section class="card setup-card"><h2>進階：直接編輯旅程 JSON</h2><p>適合讓 AI 批次填入航班、住宿與行程。儲存前會檢查資料格式。</p>'+action('edit-json','開啟 JSON 編輯器')+'</section>';}
 function render(){
+ const days=daysForView(),hasTransport=transportItems(days).length>0;
+ document.querySelector('.nav a[href="#transport"]').hidden=!hasTransport;
  view=location.hash.slice(1)||'trip';
- if(!['trip','routes','guide','lids','coupons','setup','bookmarks'].includes(view))view='trip';
+ if(!['trip','routes','transport','guide','lids','coupons','setup','bookmarks'].includes(view)||(view==='transport'&&!hasTransport))view='trip';
  document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
- const dateNav=document.querySelector('#trip-nav'),days=daysForView();
+ const dateNav=document.querySelector('#trip-nav');
  dateNav.hidden=view!=='trip'||!days.length;
  const navHtml=days.map(d=>jump(d.id,shortDate(d.date))).join('')+(days.length?action('jump-section','住宿','data-section="stay"','pocket-jump')+action('jump-section','提醒','data-section="trip-notes"','pocket-jump'):'');
  if(dateNav.innerHTML!==navHtml)dateNav.innerHTML=navHtml;
- main.innerHTML=({trip:renderTrip,routes:renderRoutes,guide:renderGuide,lids:renderLids,coupons:renderCoupons,setup:renderSetup,bookmarks:renderBookmarks}[view])();
- document.title=(view==='trip'?trip.title:({routes:'每日路線圖',guide:'口袋清單',lids:'附近的寶可夢水溝蓋',coupons:'日本優惠券收藏',setup:'設定與備份',bookmarks:'共用收藏'}[view]))+'｜旅行口袋';
+ main.innerHTML=({trip:renderTrip,routes:renderRoutes,transport:()=>renderTransport(days),guide:renderGuide,lids:renderLids,coupons:renderCoupons,setup:renderSetup,bookmarks:renderBookmarks}[view])();
+ document.title=(view==='trip'?displayedTrip().title:({routes:'每日路線圖',transport:'交通與訂票',guide:'口袋清單',lids:'附近的寶可夢水溝蓋',coupons:'日本優惠券收藏',setup:'設定與備份',bookmarks:'共用收藏'}[view]))+'｜旅行口袋';
  main.querySelectorAll('[data-fallback-image]').forEach(img=>{img.onerror=()=>{const parent=img.parentElement;parent.textContent='圖片暫時無法載入，請查看官方介紹';parent.classList.add('small');parent.style.padding='20px';};});
 }
 function jumpToDay(id){const target=document.getElementById(id);if(!target)return;openDayId=id;target.open=true;target.querySelector('summary')?.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
