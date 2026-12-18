@@ -59,3 +59,7 @@
 ## 不需要 AI API
 
 網站內容可由使用者透過聊天或開發工具編輯，網站本身沒有 OpenAI／Anthropic 呼叫。不要為建立旅遊網站加上付費 AI API 或索取 API key。
+
+## 成品配色
+- 保留成品右上角的「配色」。初始配色可在 HTML 根元素設定 `data-initial-palette`（`default`、`ocean`、`forest`、`tea`、`rose`）；自訂初始配色使用 `custom`，並在 `html[data-pocket-palette=custom]` 設定樣式變數 `--ocean`、`--palette-bg`、`--gold`、`--ocean-soft`、`--paper`、`--line`、`--coral`、`--ink`、`--muted`。
+- 換色只改外觀。偏好留在這個瀏覽器，不寫入旅程、備份或共用資料，不呼叫 API。唯讀成品可以保留這個與行程寫入無關的外觀選項；不可為了換色把任何既有編輯程式或寫入端點打包進去。

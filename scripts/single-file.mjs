@@ -4,7 +4,7 @@ let html=await readFile(new URL('index.html',web),'utf8');
 html=html.replace('<link rel="icon" href="assets/icon.svg">','');
 const css=await readFile(new URL('assets/style.css',web),'utf8');
 html=html.replace('<link rel="stylesheet" href="assets/style.css">','<style>'+css+'</style>');
-for(const file of ['data/trip.js','data/coupons.js','data/pokefuta.js','assets/core.js','assets/app.js']){
+for(const file of ['data/trip.js','data/coupons.js','data/pokefuta.js','assets/core.js','assets/palette.js','assets/app.js']){
  const code=(await readFile(new URL(file,web),'utf8')).replace(/<\/script/gi,'<\\/script');
  // A replacement function preserves literal $&, $` and $' in authored code.
  html=html.replace('<script src="'+file+'"></script>',()=>'<script>'+code+'</script>');

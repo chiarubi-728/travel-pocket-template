@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createContext,runInContext} from 'node:vm';
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
-const sourcePaths=['data/trip.js','data/coupons.js','data/pokefuta.js','assets/core.js','assets/app.js'];
+const sourcePaths=['data/trip.js','data/coupons.js','data/pokefuta.js','assets/core.js','assets/palette.js','assets/app.js'];
 const blank=JSON.parse(read('web/data/trip.json'));
 const event={id:'bus',title:'測試巴士',time:'09:00–09:40',mapQuery:'測試車站',note:'請先確認月台',record:'',status:'planned',travelMode:'transit'};
 const day={id:'day-test',date:'2090-03-08',title:'市區 → 溫泉',mode:'walking',events:[event]};
@@ -22,7 +22,7 @@ function render(trip,hash='',standalone=false,record=false,initialStorage={},dat
  const context=createContext({...(date?{Date:FixedDate}:{}),document,location,URL,URLSearchParams,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
  context.window=context;context.addEventListener=()=>{};
  for(const [i,path] of sourcePaths.entries()){
-  if(i===4&&trip)context.TRAVEL_DATA.trip=trip;
+  if(path==='assets/app.js'&&trip)context.TRAVEL_DATA.trip=trip;
   runInContext(standalone?blocks[i]:read('web/'+path),context,{filename:path});
  }
  if(record)handlers['#mainclick']({target:{closest:()=>({dataset:{action:'timeline-mode',viewMode:'personal'}})}});
