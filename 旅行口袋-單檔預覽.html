@@ -397,7 +397,15 @@ function renderTrip(){
  const clock=C.localTravelClock(),overview=C.tripOverview(days,clock);
  if(openForDate!==clock.date||!days.some(d=>d.id===openDayId)){openDayId=overview.defaultDay?.id??null;openForDate=clock.date;}
  let html='<div class="trip-layout">'+tripHero();
- if(!days.length)return html+storageBar(true)+empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。')+'<p>'+action('edit-trip','建立我的旅程','','')+'</p></div>';
+ if(!days.length){
+  const hasReferences=current.flights.length||current.stays.length;
+  html+=storageBar(true);
+  if(current.flights.length)html+=tripReferences('flights');
+  if(current.stays.length)html+=tripReferences('stays');
+  return html+(hasReferences
+   ?empty('還沒有每日行程','已填的航班和住宿可先看，日期確定後再補上每日行程。')
+   :empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。'))+'<p>'+action('edit-trip',hasReferences?'設定旅程日期':'建立我的旅程','','')+'</p></div>';
+ }
  const highlights=[['目的地',current.destination],['出發',shortDate(current.startDate||days[0].date)],['回程',shortDate(current.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
  html+=tripQuickView(overview)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
  html+='<section class="section" id="day-overview">'+sectionHeading('AT A GLANCE',days.length+' 天路線一覽',action('edit-trip','修改旅程設定'))+'<div class="route-strip">'+days.map((d,i)=>
