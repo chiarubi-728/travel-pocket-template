@@ -13,12 +13,13 @@ const fakeTrip=withTrip({...event,confirmation:'已確認',boardingMap:'https://
 const single=read('旅行口袋-單檔預覽.html');
 const blocks=[...single.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 
-function render(trip,hash='',standalone=false,record=false,initialStorage={}){
+function render(trip,hash='',standalone=false,record=false,initialStorage={},date=''){
+ class FixedDate extends Date{constructor(...args){super(...(args.length?args:[date+'T08:00:00']));}}
  const nodes=new Map(),handlers={};
  const selector=k=>{if(!nodes.has(k))nodes.set(k,{hidden:false,innerHTML:'',children:[],addEventListener:(event,f)=>{handlers[k+event]=f;},querySelectorAll:()=>[],querySelector:()=>null});return nodes.get(k);};
  const location={hash,protocol:'file:'},document={querySelector:selector,querySelectorAll:()=>[],title:''};
  const storage=new Map(Object.entries(initialStorage));
- const context=createContext({document,location,URL,URLSearchParams,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
+ const context=createContext({...(date?{Date:FixedDate}:{}),document,location,URL,URLSearchParams,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
  context.window=context;context.addEventListener=()=>{};
  for(const [i,path] of sourcePaths.entries()){
   if(i===4&&trip)context.TRAVEL_DATA.trip=trip;
@@ -28,7 +29,7 @@ function render(trip,hash='',standalone=false,record=false,initialStorage={}){
  return {body:selector('#main').innerHTML,tab:selector('.nav a[href="#transport"]').hidden,title:document.title,core:context.TravelCore,storage};
 }
 test('transport retains independent booking status and both original station links',()=>{
- const {body,tab}=render(fakeTrip);
+ const {body,tab}=render(fakeTrip,'',false,false,{},day.date);
  assert.equal(tab,false);
  assert.match(body,/訂位：已確認/);
  assert.match(body,/訂位：住宿已確認/);
@@ -101,5 +102,26 @@ test('flight or lodging still appears in the overview without any travel days',(
   assert.match(both.body,/測試航班 ZZ123/);
   assert.match(both.body,/還沒有每日行程/);
   assert.match(render(blank,'',standalone).body,/從下一趟旅行開始/);
+ }
+});
+
+test('countdown uses whole calendar days and switches to today/next on departure',()=>{
+ for(const standalone of [false,true]){
+  const view=(trip,date)=>render(trip,'',standalone,false,{},date).body;
+  const before=view(fakeTrip,'2090-03-06');
+  assert.match(before,/距離出發還有 2 天/);
+  assert.doesNotMatch(before,/class="next-stop"|導航到這站/);
+  assert.match(view(fakeTrip,'2090-03-07'),/距離出發還有 1 天/);
+  const departure=view(fakeTrip,day.date);
+  assert.doesNotMatch(departure,/距離出發還有/);
+  assert.match(departure,/class="next-stop"/);
+  assert.match(departure,/今天 · /);
+  for(const trip of [fakeTrip,{...fakeTrip,startDate:''},{...fakeTrip,startDate:'2090-02-30'}])
+   assert.doesNotMatch(view(trip,'2090-03-09'),/距離出發還有/);
+  assert.doesNotMatch(view({...fakeTrip,startDate:''},'2090-03-07'),/距離出發還有/);
+  const onlyStay={...fakeTrip,days:[]};
+  const emptyBefore=view(onlyStay,'2090-03-07');
+  assert.match(emptyBefore,/距離出發還有 1 天/);assert.match(emptyBefore,/測試旅館/);
+  assert.doesNotMatch(view(onlyStay,day.date),/距離出發還有/);
  }
 });

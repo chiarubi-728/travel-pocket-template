@@ -36,6 +36,7 @@ function markerExport(days,separator=','){
  return '\uFEFF'+rows.map(row=>row.map(cell).join(separator)).join('\r\n');
 }
 const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+function daysUntilDeparture(start,today){return isoDate(start)&&isoDate(today)&&start>today?(Date.parse(start+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000:0;}
 function dateRange(start,end){if(!isoDate(start)||!isoDate(end)||start>end)throw new Error('請填正確的起訖日期');const out=[];for(let t=Date.parse(start+'T12:00:00Z'),last=Date.parse(end+'T12:00:00Z');t<=last;t+=86400000){if(out.length>=60)throw new Error('單一旅程最多 60 天');out.push(new Date(t).toISOString().slice(0,10));}return out;}
 function localTravelClock(now=new Date()){
  const pad=n=>String(n).padStart(2,'0');
@@ -64,5 +65,5 @@ function validateTrip(t){if(!t||t.schemaVersion!==1||typeof t.id!=='string'||!t.
 function couponExpiry(validity,today){const all=[...String(validity).matchAll(/(20\d{2})[\/.-](\d{1,2})[\/.-](\d{1,2})/g)];if(!all.length)return 'unknown';const m=all.at(-1),date=[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-');return isoDate(date)?(date<today?'expired':'dated'):'unknown';}
 const aliases={'卡蒂狗':'ガーディ','風速狗':'ウインディ','皮卡丘':'ピカチュウ','伊布':'イーブイ','百變怪':'メタモン','小火龍':'ヒトカゲ','妙蛙種子':'フシギダネ','傑尼龜':'ゼニガメ','拉普拉斯':'ラプラス','吉利蛋':'ラッキー','呆呆獸':'ヤドン','快龍':'カイリュー','可達鴨':'コダック','胖丁':'プリン','波加曼':'ポッチャマ','六尾':'ロコン','木木梟':'モクロー','椰蛋樹':'ナッシー','水躍魚':'ミズゴロウ','路卡利歐':'ルカリオ','謎擬Ｑ':'ミミッキュ','謎擬q':'ミミッキュ','可可多拉':'ココドラ'};
 function lidMatch(item,q){q=String(q).trim().toLowerCase();const japanese=aliases[q]||q;return [item.title,item.address,...item.pokemon].join(' ').toLowerCase().includes(japanese.toLowerCase());}
-root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dayRouteSegments,markerExport,dateRange,validateTrip,localTravelClock,tripOverview,couponExpiry,lidMatch,aliases};
+root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dayRouteSegments,markerExport,dateRange,validateTrip,localTravelClock,daysUntilDeparture,tripOverview,couponExpiry,lidMatch,aliases};
 })(globalThis);

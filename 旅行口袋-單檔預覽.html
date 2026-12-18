@@ -163,6 +163,7 @@ function markerExport(days,separator=','){
  return '\uFEFF'+rows.map(row=>row.map(cell).join(separator)).join('\r\n');
 }
 const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
+function daysUntilDeparture(start,today){return isoDate(start)&&isoDate(today)&&start>today?(Date.parse(start+'T12:00:00Z')-Date.parse(today+'T12:00:00Z'))/86400000:0;}
 function dateRange(start,end){if(!isoDate(start)||!isoDate(end)||start>end)throw new Error('請填正確的起訖日期');const out=[];for(let t=Date.parse(start+'T12:00:00Z'),last=Date.parse(end+'T12:00:00Z');t<=last;t+=86400000){if(out.length>=60)throw new Error('單一旅程最多 60 天');out.push(new Date(t).toISOString().slice(0,10));}return out;}
 function localTravelClock(now=new Date()){
  const pad=n=>String(n).padStart(2,'0');
@@ -191,7 +192,7 @@ function validateTrip(t){if(!t||t.schemaVersion!==1||typeof t.id!=='string'||!t.
 function couponExpiry(validity,today){const all=[...String(validity).matchAll(/(20\d{2})[\/.-](\d{1,2})[\/.-](\d{1,2})/g)];if(!all.length)return 'unknown';const m=all.at(-1),date=[m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-');return isoDate(date)?(date<today?'expired':'dated'):'unknown';}
 const aliases={'卡蒂狗':'ガーディ','風速狗':'ウインディ','皮卡丘':'ピカチュウ','伊布':'イーブイ','百變怪':'メタモン','小火龍':'ヒトカゲ','妙蛙種子':'フシギダネ','傑尼龜':'ゼニガメ','拉普拉斯':'ラプラス','吉利蛋':'ラッキー','呆呆獸':'ヤドン','快龍':'カイリュー','可達鴨':'コダック','胖丁':'プリン','波加曼':'ポッチャマ','六尾':'ロコン','木木梟':'モクロー','椰蛋樹':'ナッシー','水躍魚':'ミズゴロウ','路卡利歐':'ルカリオ','謎擬Ｑ':'ミミッキュ','謎擬q':'ミミッキュ','可可多拉':'ココドラ'};
 function lidMatch(item,q){q=String(q).trim().toLowerCase();const japanese=aliases[q]||q;return [item.title,item.address,...item.pokemon].join(' ').toLowerCase().includes(japanese.toLowerCase());}
-root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dayRouteSegments,markerExport,dateRange,validateTrip,localTravelClock,tripOverview,couponExpiry,lidMatch,aliases};
+root.TravelCore={copy,isPoint,distanceKm,formatDistance,nearest,safeURL,mapsSearch,mapsDirections,routeSegments,dayRouteSegments,markerExport,dateRange,validateTrip,localTravelClock,daysUntilDeparture,tripOverview,couponExpiry,lidMatch,aliases};
 })(globalThis);
 </script><script>(function(){'use strict';
 const C=TravelCore,D=window.TRAVEL_DATA,main=document.querySelector('#main'),dialog=document.querySelector('#editor'),form=document.querySelector('#editor-form');
@@ -350,7 +351,8 @@ const shortDate=date=>date.slice(5).replace('-','/');
 const dayNumber=i=>String(i+1).padStart(2,'0');
 const modeLabel={walking:'步行',driving:'自駕',transit:'大眾運輸'};
 const jump=(id,label,cls='pocket-jump')=>action('jump-day',label,'data-day="'+esc(id)+'"',cls);
-function tripQuickView(overview){
+function tripQuickView(overview,daysUntil){
+ if(daysUntil>0)return '<section class="trip-quick" aria-labelledby="trip-quick-title"><div><p class="section-kicker">出發倒數</p><h2 id="trip-quick-title">距離出發還有 '+daysUntil+' 天</h2></div></section>';
  const {today,next}=overview;
  let out='<section class="trip-quick" aria-labelledby="trip-quick-title"><div><p class="section-kicker">'+(today?'今天 · '+esc(shortDate(today.date)):'TRIP AT A GLANCE')+'</p><h2 id="trip-quick-title">'+esc(today?.title||'旅程速覽')+'</h2></div>';
  if(next){
@@ -395,9 +397,11 @@ function renderTimeline(day,index){
 function renderTrip(){
  const days=daysForView(),current=displayedTrip();
  const clock=C.localTravelClock(),overview=C.tripOverview(days,clock);
+ const daysUntil=C.daysUntilDeparture(current.startDate,clock.date);
  if(openForDate!==clock.date||!days.some(d=>d.id===openDayId)){openDayId=overview.defaultDay?.id??null;openForDate=clock.date;}
  let html='<div class="trip-layout">'+tripHero();
  if(!days.length){
+  if(daysUntil>0)html+=tripQuickView(overview,daysUntil);
   const hasReferences=current.flights.length||current.stays.length;
   html+=storageBar(true);
   if(current.flights.length)html+=tripReferences('flights');
@@ -407,7 +411,7 @@ function renderTrip(){
    :empty('從下一趟旅行開始','先設定日期與目的地，系統會自動建立每日時間表。'))+'<p>'+action('edit-trip',hasReferences?'設定旅程日期':'建立我的旅程','','')+'</p></div>';
  }
  const highlights=[['目的地',current.destination],['出發',shortDate(current.startDate||days[0].date)],['回程',shortDate(current.endDate||days.at(-1).date)],['旅程',days.length+' 天']];
- html+=tripQuickView(overview)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
+ html+=tripQuickView(overview,daysUntil)+'<section class="quick-grid" aria-label="旅程摘要">'+highlights.map(([label,value])=>'<div class="quick"><span>'+label+'</span><strong>'+esc(value||'未設定')+'</strong></div>').join('')+'</section>'+storageBar(true);
  html+='<section class="section" id="day-overview">'+sectionHeading('AT A GLANCE',days.length+' 天路線一覽',action('edit-trip','修改旅程設定'))+'<div class="route-strip">'+days.map((d,i)=>
   '<button type="button" class="route-stop" data-action="jump-day" data-day="'+esc(d.id)+'"><span class="route-day">DAY '+dayNumber(i)+' · '+esc(shortDate(d.date))+'</span><span class="route-title">'+esc(d.title)+'</span><span class="route-sub">'+(d===overview.today?'今天 · ':'')+modeLabel[d.mode]+'</span></button>').join('')+'</div></section>';
  html+=tripReferences('flights')+tripReferences('stays');
