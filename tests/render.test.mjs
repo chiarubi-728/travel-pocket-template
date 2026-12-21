@@ -125,3 +125,31 @@ test('countdown uses whole calendar days and switches to today/next on departure
   assert.doesNotMatch(view(onlyStay,day.date),/距離出發還有/);
  }
 });
+
+
+test('today surfaces only explicit original meetings and supplied map details',()=>{
+ const meeting={...event,id:'meet',title:'飯店大廳集合',time:'08:30',mapQuery:'',note:'',url:'https://maps.app.goo.gl/DemoMeetingOnly'};
+ const invalid={...meeting,id:'no-map',title:'南門集合',time:'10:00',url:'javascript:bad()'};
+ const exclusions=[{...invalid,id:'untimed',title:'車站集合',time:''},{...invalid,id:'not-meeting',title:'不用集合'},{...invalid,id:'skipped',title:'東門集合',status:'skipped'},{...invalid,id:'museum',title:'集合住宅展'},{...invalid,id:'late',title:'西門集合'}];
+ const trip=withTrip(meeting,invalid,...exclusions.slice(0,-1));
+ trip.endDate='2090-03-09';
+ trip.days.push({...day,id:'tomorrow',date:trip.endDate,events:[exclusions.at(-1)]});
+ const box=body=>body.match(/<div class="next-stop trip-meeting">([\s\S]*?)<\/section>/)?.[1].split('<div class="next-stop">')[0]??'';
+ for(const standalone of [false,true]){
+  const body=render(trip,'',standalone,false,{},day.date).body;
+  const summary=box(body);
+  assert.match(summary,/集合提醒[\s\S]*08:30 飯店大廳集合/);
+  assert.match(summary,/maps\.app\.goo\.gl\/DemoMeetingOnly[^>]*>集合地點地圖/);
+  assert.match(summary,/10:00 南門集合/);
+  assert.doesNotMatch(summary,/西門|東門|車站|不用集合|集合住宅展|javascript/);
+  assert.equal((summary.match(/集合地點地圖/g)||[]).length,1);
+  assert.ok(body.indexOf('集合提醒')<body.indexOf('下一站'));
+  assert.doesNotMatch(render(trip,'',standalone,false,{},'2090-03-07').body,/集合提醒/);
+  assert.doesNotMatch(render(withTrip(event),'',standalone,false,{},day.date).body,/集合提醒/);
+  const personal=withTrip({...meeting,title:'個人私下集合'});
+  const key='travel-pocket-template-v1:'+trip.id;
+  const personalBody=render(trip,'',standalone,true,{[key]:JSON.stringify(personal)},day.date).body;
+  assert.match(box(personalBody),/飯店大廳集合/);
+  assert.doesNotMatch(box(personalBody),/個人私下集合/);
+ }
+});
