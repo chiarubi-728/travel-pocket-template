@@ -26,7 +26,7 @@ function render(trip,hash='',standalone=false,record=false,initialStorage={},dat
   runInContext(standalone?blocks[i]:read('web/'+path),context,{filename:path});
  }
  if(record)handlers['#mainclick']({target:{closest:()=>({dataset:{action:'timeline-mode',viewMode:'personal'}})}});
- return {body:selector('#main').innerHTML,tab:selector('.nav a[href="#transport"]').hidden,title:document.title,core:context.TravelCore,storage};
+ return {body:selector('#main').innerHTML,tab:selector('.nav a[href="#transport"]').hidden,title:document.title,core:context.TravelCore,storage,setCouponRegion(value){handlers['#mainchange']({target:{dataset:{filter:'couponGroup'},value}});return selector('#main').innerHTML;}};
 }
 test('transport retains independent booking status and both original station links',()=>{
  const {body,tab}=render(fakeTrip,'',false,false,{},day.date);
@@ -152,4 +152,28 @@ test('today surfaces only explicit original meetings and supplied map details',(
   assert.match(box(personalBody),/飯店大廳集合/);
   assert.doesNotMatch(box(personalBody),/個人私下集合/);
  }
+});
+
+
+test('coupon tabs filter by actual region in web and downloaded HTML',()=>{
+ for(const single of [false,true]){
+  const result=render(blank,'#coupons',single,false,{},'2026-12-21');
+  assert.match(result.body,/全日本優惠券/);
+  assert.match(result.body,/46／46/);
+  assert.doesNotMatch(result.body,/沖繩優先|創作者合作碼/);
+  const tohoku=result.setCouponRegion('東北');
+  assert.match(tohoku,/三井 OUTLET PARK/);
+  assert.doesNotMatch(tohoku,/永旺琉球/);
+  const chugoku=result.setCouponRegion('中國地方');
+  assert.match(chugoku,/廣島市旅人優惠 HOP/);
+  assert.doesNotMatch(chugoku,/阪神梅田本店/);
+  const nationwide=result.setCouponRegion('全國連鎖');
+  assert.match(nationwide,/唐吉訶德/);
+  assert.match(nationwide,/Bic Camera/);
+  assert.doesNotMatch(nationwide,/永旺琉球/);
+  const okinawa=result.setCouponRegion('沖繩');
+  assert.match(okinawa,/永旺琉球/);
+  assert.doesNotMatch(okinawa,/廣島市旅人優惠 HOP/);
+ }
+ assert.match(render(blank,'#coupons',true,false,{},'2027-02-01').body,/大阪梅田商圈購物餐飲券[\s\S]*?原券期限已過/);
 });

@@ -56,13 +56,19 @@ test('blank trip is reusable, JSON round trips, malformed imports are rejected',
  assert.throws(()=>C.validateTrip({...next,food:[{id:'f',title:'x',latitude:0}]}));
  assert.throws(()=>C.validateTrip({...next,days:[{...next.days[0],events:[{...next.days[0].events[0],status:'invalid'}]}]}));
 });
-test('all coupon snapshots are retained, including other regions',async()=>{
- const merged=await load('coupons.json'),a=await load('coupons-original-primary.json'),b=await load('coupons-original-collection.json');
- assert.equal(merged.items.length,42);assert.equal(a.coupons.length,15);assert.equal(b.items.length,27);
- assert.equal(new Set(merged.items.map(c=>c.id)).size,42);
- assert.deepEqual(merged.items.map(c=>c.id).sort(),[...a.coupons,...b.items].map(c=>c.id).sort());
- assert.ok(merged.items.some(c=>c.area.includes('成田')));
- for(const c of merged.items){assert.ok(C.safeURL(c.url));assert.ok(C.safeURL(c.source));}
+test('Japan coupon catalog is regional, with old snapshots archived separately',async()=>{
+ const data=await load('coupons.json'),a=await load('coupons-original-primary.json'),b=await load('coupons-original-collection.json');
+ assert.equal(data.items.length,46);assert.equal(a.coupons.length,15);assert.equal(b.items.length,27);
+ assert.equal(new Set(data.items.map(c=>c.id)).size,data.items.length);
+ for(const region of data.regionOrder)assert.ok(data.items.some(c=>c.regions.includes(region)),region);
+ for(const c of data.items){assert.ok(C.safeURL(c.url));assert.ok(C.safeURL(c.source));assert.ok(c.regions.length && c.regions.every(r=>data.regionOrder.includes(r)));assert.ok(c.checkedOn);}
+ const byId=id=>data.items.find(c=>c.id===id);
+ assert.deepEqual(byId('donki').regions,['全國連鎖']);
+ assert.deepEqual(byId('satudora').regions,['北海道','沖繩']);
+ assert.deepEqual(byId('hiroshima-hop').regions,['中國地方']);
+ assert.equal(C.couponExpiry(byId('osaka-umeda').validity,'2027-02-01'),'expired');
+ assert.equal(data.items.filter(c=>c.verification==='已查原頁').length,15);
+ assert.equal(data.items.some(c=>c.group==='沖繩優先'||c.id==='kojima'||c.code),false);
 });
 test('all lid coordinates and official provenance are valid; aliases work',async()=>{
  const data=await load('pokefuta.json');assert.equal(data.count,data.items.length);
