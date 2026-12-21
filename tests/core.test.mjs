@@ -58,7 +58,7 @@ test('blank trip is reusable, JSON round trips, malformed imports are rejected',
 });
 test('Japan coupon catalog is regional, with old snapshots archived separately',async()=>{
  const data=await load('coupons.json'),a=await load('coupons-original-primary.json'),b=await load('coupons-original-collection.json');
- assert.equal(data.items.length,46);assert.equal(a.coupons.length,15);assert.equal(b.items.length,27);
+ assert.equal(data.items.length,37);assert.equal(a.coupons.length,15);assert.equal(b.items.length,27);
  assert.equal(new Set(data.items.map(c=>c.id)).size,data.items.length);
  for(const region of data.regionOrder)assert.ok(data.items.some(c=>c.regions.includes(region)),region);
  for(const c of data.items){assert.ok(C.safeURL(c.url));assert.ok(C.safeURL(c.source));assert.ok(c.regions.length && c.regions.every(r=>data.regionOrder.includes(r)));assert.ok(c.checkedOn);}
@@ -67,8 +67,13 @@ test('Japan coupon catalog is regional, with old snapshots archived separately',
  assert.deepEqual(byId('satudora').regions,['北海道','沖繩']);
  assert.deepEqual(byId('hiroshima-hop').regions,['中國地方']);
  assert.equal(C.couponExpiry(byId('osaka-umeda').validity,'2027-02-01'),'expired');
- assert.equal(data.items.filter(c=>c.verification==='已查原頁').length,15);
+ assert.equal(data.items.filter(c=>c.verification==='已查原頁'&&c.checkedOn==='2026/12/21').length,37);
  assert.equal(data.items.some(c=>c.group==='沖繩優先'||c.id==='kojima'||c.code),false);
+ assert.equal(data.items.some(c=>c.url.includes('canva.site')),false);
+ assert.equal(byId('saved-w').url,'https://matcha-jp.com/en/coupon/127');
+ assert.equal(byId('drug-eleven').url,'https://app.likejapan.com/en-us/coupon/drug-eleven-coupon-en');
+ assert.notEqual(byId('saved-h').url,byId('wellness').url);
+ assert.equal(byId('saved-e'),undefined);
 });
 test('all lid coordinates and official provenance are valid; aliases work',async()=>{
  const data=await load('pokefuta.json');assert.equal(data.count,data.items.length);

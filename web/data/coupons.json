@@ -8,6 +8,46 @@
   },
   "items": [
     {
+      "id": "saved-p",
+      "title": "AEON／AEON STYLE 5% Happy Coupon",
+      "group": "全國連鎖",
+      "area": "AEON、AEON STYLE 指定商品；不是 AEON MALL 專櫃通用券",
+      "category": "超市／電器",
+      "offer": "指定商品 5% OFF",
+      "threshold": "原頁未列滿額門檻；限適用品項",
+      "validity": "至 2027/02/28",
+      "note": "商場官網原券寫可在日本各地 AEON／AEON STYLE 使用。外國旅客限定，付款前出示原頁、不接受列印、不與其他活動併用。實際排除商品因店而異。",
+      "url": "https://en.aeonmall.global/mall/miyazaki/coupons/42",
+      "source": "https://en.aeonmall.global/mall/miyazaki/coupons/42",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "depo",
+      "title": "Alpen／SPORTS DEPO／Golf5",
+      "group": "全國連鎖",
+      "area": "日本各地參與門市；依合作券及 Alpen 店家名單",
+      "category": "運動／服飾",
+      "offer": "指定商品 5% OFF；限時最高 7% 見券面",
+      "threshold": "滿 ¥5,500（含稅）；限時券另有條件",
+      "validity": "基本券至 2027/12/31",
+      "note": "付款前出示 LikeJapan 手機券及護照，不與其他折扣併用。短期最高 7% 是另一組條件，勿把 7% 套到整年。",
+      "url": "https://app.likejapan.com/en-us/coupon/alpen-coupon-en",
+      "source": "https://app.likejapan.com/en-us/coupon/alpen-coupon-en",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "maps": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁"
+    },
+    {
       "id": "bic-japan",
       "title": "Bic Camera／Kojima 全日本合作券",
       "group": "全國連鎖",
@@ -46,6 +86,66 @@
         "全國連鎖"
       ],
       "verification": "已查原頁"
+    },
+    {
+      "id": "saved-a",
+      "title": "KoKuMiN 國民藥妝",
+      "group": "全國連鎖",
+      "area": "日本 KoKuMiN 指定免稅店，不適用 Welcia",
+      "category": "藥妝",
+      "offer": "滿額 5%／8% OFF",
+      "threshold": "¥10,000 → 5%；¥30,000 → 8%；計算方式依券面",
+      "validity": "繁中原券列至 2027/12/31",
+      "note": "結帳前出示這張繁中合作券；不同語言頁曾顯示不同效期，不要混用。部分商品除外，不能與其他券併用。",
+      "url": "https://matcha-jp.com/tw/coupon/123",
+      "source": "https://matcha-jp.com/tw/coupon/123",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-6",
+      "title": "SUGI 藥局",
+      "group": "全國連鎖",
+      "area": "SUGI 藥局指定免稅對應門市",
+      "category": "藥妝",
+      "offer": "滿額 4%／6%／8% OFF",
+      "threshold": "¥10,000／¥30,000／¥50,000；依官方券計算",
+      "validity": "至 2027/02/28",
+      "note": "付款前出示這張官方旅客券。部分商品不適用；同頁另有指定品項券，不能與退稅券併用。",
+      "url": "https://www.sugi-net.jp/en/coupon/",
+      "source": "https://www.sugi-net.jp/en/coupon/",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-8",
+      "title": "SUNDRUG 尚都樂客",
+      "group": "全國連鎖",
+      "area": "日本各地參與的 SUNDRUG 免稅門市",
+      "category": "藥妝",
+      "offer": "滿額 3%／5%／7% OFF",
+      "threshold": "¥10,000／¥30,000／¥50,000；依原券計算",
+      "validity": "合作原頁未列固定截止日",
+      "note": "在結帳前出示 LIVE JAPAN 合作券，以原頁和分店當期條件為準。部分商品不適用；不要把退稅與折扣百分比直接相加。",
+      "url": "https://livejapan.com/public/operation/coupon/sundrug/ja.html",
+      "source": "https://livejapan.com/public/operation/coupon/sundrug/ja.html",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
     },
     {
       "id": "yamada",
@@ -88,6 +188,26 @@
       "verification": "已查原頁"
     },
     {
+      "id": "daikoku",
+      "title": "大國藥妝 Daikoku Drug",
+      "group": "全國連鎖",
+      "area": "大國藥妝・參與實體免稅門市",
+      "category": "藥妝／雜貨",
+      "offer": "滿額 3%／5%／8% OFF",
+      "threshold": "未稅 ¥10,000 → 3%；¥30,000 → 5%；¥50,000 → 8%",
+      "validity": "街口原頁未列固定截止日",
+      "note": "付款前出示街口券面，並用街口支付的日本版 PayPay 付款碼付款；刷卡不能用這張。以當期活動頁及分店為準。",
+      "url": "https://mkt.jkopay.com/zh-TW/campaign/daikoku-coupon",
+      "source": "https://mkt.jkopay.com/zh-TW/campaign/daikoku-coupon",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "maps": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁"
+    },
+    {
       "id": "matsukiyo",
       "title": "松本清 Matsumoto Kiyoshi",
       "group": "全國連鎖",
@@ -106,6 +226,26 @@
         "全國連鎖"
       ],
       "verification": "已查原頁"
+    },
+    {
+      "id": "saved-9",
+      "title": "鶴羽藥妝 TSURUHA",
+      "group": "全國連鎖",
+      "area": "日本各地參與的 TSURUHA DRUG 免稅門市",
+      "category": "藥妝",
+      "offer": "滿額 3%／5%／7% OFF",
+      "threshold": "含稅 ¥10,000／¥30,000／¥50,000",
+      "validity": "至 2027/12/31",
+      "note": "限原券指定門市，付款前出示合作券及護照。其他同集團品牌不直接適用。",
+      "url": "https://app.likejapan.com/en-us/coupon/tsuruha-drug-en",
+      "source": "https://app.likejapan.com/en-us/coupon/tsuruha-drug-en",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "全國連鎖"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
     },
     {
       "id": "rycom",
@@ -188,6 +328,30 @@
       "maps": ""
     },
     {
+      "id": "saved-13",
+      "title": "大丸／松坂屋",
+      "group": "跨區（依門市）",
+      "area": "札幌、東京、上野、名古屋、靜岡、關西、下關指定店",
+      "category": "百貨",
+      "offer": "指定商品 5% OFF",
+      "threshold": "單筆滿 ¥3,000（含稅）",
+      "validity": "至 2027/08/31",
+      "note": "限符合身分的外國旅客，依原頁出示券與護照；食品、特價、部分精品和櫃位除外。此列是 MATCHA 版，以該券條款為準，不預設持有特定信用卡。",
+      "url": "https://matcha-jp.com/en/coupon/83",
+      "source": "https://matcha-jp.com/en/coupon/83",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "北海道",
+        "關東",
+        "中部／北陸",
+        "關西",
+        "中國地方"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
       "id": "satudora",
       "title": "札幌藥妝 SATUDORA",
       "group": "跨區（依門市）",
@@ -207,6 +371,70 @@
         "沖繩"
       ],
       "verification": "已查原頁"
+    },
+    {
+      "id": "saved-17",
+      "title": "Snow Peak",
+      "group": "跨區（依門市）",
+      "area": "東北、關東、中部、近畿、九州參與門市（見券面）",
+      "category": "品牌",
+      "offer": "指定商品 7% OFF",
+      "threshold": "結帳金額滿 ¥10,000；計算方式依券面",
+      "validity": "至 2027/03/31",
+      "note": "使用 FUN! JAPAN 這一張：結帳前出示，不與其他券併用；適用門市、商品以這張券為準。不要混用舊版分級門檻。",
+      "url": "https://www.fun-japan.jp/tw/light-coupons/51",
+      "source": "https://www.fun-japan.jp/tw/light-coupons/51",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "東北",
+        "關東",
+        "中部／北陸",
+        "關西",
+        "九州"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-w",
+      "title": "ANA DUTY FREE SHOP・成田",
+      "group": "關東",
+      "area": "成田 T1 第四衛星廊及南翼指定 ANA 店",
+      "category": "機場",
+      "offer": "指定商品 5% OFF",
+      "threshold": "限原頁列出的品類與門市",
+      "validity": "至 2027/03/31",
+      "note": "付款前出示；指定化妝品等商品適用，部分商品除外。不可與其他折扣合併。",
+      "url": "https://matcha-jp.com/en/coupon/127",
+      "source": "https://matcha-jp.com/en/coupon/127",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-x",
+      "title": "ANA DUTY FREE SHOP・羽田 T2／T3 指定店",
+      "group": "關東",
+      "area": "羽田 T2／T3 指定 ANA DUTY FREE 店，以券面為準",
+      "category": "機場",
+      "offer": "指定商品最高 5% OFF",
+      "threshold": "限居住日本以外的旅客及適用商品",
+      "validity": "至 2027/03/31",
+      "note": "這是 FUN! JAPAN 的櫃檯券，結帳前出示。不是 MATCHA 的事前預約專用券，兩種不可混用。",
+      "url": "https://fun-japan.jp/tw/light-coupons/49",
+      "source": "https://fun-japan.jp/tw/light-coupons/49",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
     },
     {
       "id": "edion",
@@ -232,6 +460,88 @@
         "九州"
       ],
       "verification": "已查原頁"
+    },
+    {
+      "id": "saved-15",
+      "title": "Victoria／Super Sports Xebio",
+      "group": "關東",
+      "area": "關東參與門市（見券面）",
+      "category": "品牌",
+      "offer": "指定商品 5% OFF",
+      "threshold": "依原券指定商品與退稅結帳條件",
+      "validity": "至 2027/03/31",
+      "note": "付款前出示 FUN! JAPAN 券面；店別、排除品和門檻以這張券為準。",
+      "url": "https://fun-japan.jp/en/light-coupons/16",
+      "source": "https://fun-japan.jp/en/light-coupons/16",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-z",
+      "title": "京王百貨・新宿店",
+      "group": "關東",
+      "area": "東京・新宿",
+      "category": "百貨",
+      "offer": "指定商品 5% OFF",
+      "threshold": "單筆滿 ¥3,000（未稅）",
+      "validity": "至 2027/03/31 16:20（日本時間，依合作券頁）",
+      "note": "限外國旅客；付款前出示原券。餐廳、特價與部分樓層／櫃位不適用，見原頁。",
+      "url": "https://matcha-jp.com/en/coupon/115",
+      "source": "https://matcha-jp.com/en/coupon/115",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-11",
+      "title": "東武百貨・池袋本店",
+      "group": "關東",
+      "area": "東京・池袋",
+      "category": "百貨",
+      "offer": "指定商品 5% OFF",
+      "threshold": "單筆超過 ¥1,000（含稅）",
+      "validity": "至 2027/09/30",
+      "note": "先出示原頁換折扣券，再購物。限池袋本店，指定商品和櫃位不適用。",
+      "url": "https://matcha-jp.com/en/coupon/64",
+      "source": "https://matcha-jp.com/en/coupon/64",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-10",
+      "title": "西武／SOGO",
+      "group": "跨區（依門市）",
+      "area": "西武池袋／福井、SOGO 橫濱／千葉／廣島／大宮",
+      "category": "百貨",
+      "offer": "指定商品 5% OFF",
+      "threshold": "未稅滿 ¥1,000",
+      "validity": "至 2027/12/31（此 FUN! JAPAN 券）",
+      "note": "付款前出示這張合作券與護照。食品、特價、部分精品除外；不要把其他合作券的門市或截止日混過來。",
+      "url": "https://fun-japan.jp/tw/light-coupons/29",
+      "source": "https://fun-japan.jp/tw/light-coupons/29",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關東",
+        "中部／北陸",
+        "中國地方"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
     },
     {
       "id": "takashimaya",
@@ -278,6 +588,49 @@
       "maps": ""
     },
     {
+      "id": "saved-12",
+      "title": "近鐵百貨",
+      "group": "跨區（依門市）",
+      "area": "阿倍野、上本町、和歌山、奈良、四日市、草津等原頁指定店",
+      "category": "百貨",
+      "offer": "指定正價商品 5% OFF",
+      "threshold": "單筆滿 ¥2,000（未稅）",
+      "validity": "至 2026/12/31",
+      "note": "只確認這張到年底，未確認續期。付款前出示原券，辦理退稅時也依原頁提示出示；食品、福袋、特價品等除外。",
+      "url": "https://www.iwafu.com/en/coupons/30",
+      "source": "https://www.iwafu.com/en/coupons/30",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "中部／北陸",
+        "關西"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "saved-g",
+      "title": "LADY 藥妝",
+      "group": "跨區（依門市）",
+      "area": "愛媛・兵庫・德島・香川・岡山・高知・廣島",
+      "category": "藥妝",
+      "offer": "滿額 3%／5%／7% OFF",
+      "threshold": "¥10,000／¥30,000／¥50,000；依原券結帳計算",
+      "validity": "至 2027/02/28",
+      "note": "付款前出示合作券，限參與店及符合退稅資格的旅客；不可與其他優惠併用。",
+      "url": "https://matcha-jp.com/tw/coupon/144",
+      "source": "https://matcha-jp.com/tw/coupon/144",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "關西",
+        "中國地方",
+        "四國"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
       "id": "osaka-umeda",
       "title": "大阪梅田商圈購物餐飲券",
       "group": "關西",
@@ -318,6 +671,46 @@
       "maps": ""
     },
     {
+      "id": "saved-h",
+      "title": "Wants 藥妝",
+      "group": "中國地方",
+      "area": "廣島、山口等指定店",
+      "category": "藥妝",
+      "offer": "滿額 3%／5%／7% OFF",
+      "threshold": "¥10,000／¥30,000／¥50,000；依原券結帳計算",
+      "validity": "至 2027/03/31",
+      "note": "付款前出示 Wants 的合作券。Wellness 是另一張券，不能通用。限符合退稅資格的旅客；不可併用。",
+      "url": "https://matcha-jp.com/tw/coupon/136",
+      "source": "https://matcha-jp.com/tw/coupon/136",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "中國地方"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
+      "id": "wellness",
+      "title": "Wellness 藥妝",
+      "group": "中國地方",
+      "area": "鳥取、島根指定門市",
+      "category": "藥妝",
+      "offer": "滿額 3%／5%／7% OFF",
+      "threshold": "¥10,000／¥30,000／¥50,000；依原券結帳計算",
+      "validity": "至 2027/03/31",
+      "note": "付款前出示 Wellness 合作券；Wants 是另一張券。限符合退稅資格的旅客，折扣按店內含稅標價計算；不可併用。",
+      "url": "https://matcha-jp.com/tw/coupon/137",
+      "source": "https://matcha-jp.com/tw/coupon/137",
+      "checkedOn": "2026/12/21",
+      "code": "",
+      "regions": [
+        "中國地方"
+      ],
+      "verification": "已查原頁",
+      "maps": ""
+    },
+    {
       "id": "hiroshima-hop",
       "title": "廣島市旅人優惠 HOP",
       "group": "中國地方",
@@ -338,489 +731,45 @@
       "maps": ""
     },
     {
-      "id": "daikoku",
-      "title": "大國藥妝 Daikoku Drug",
-      "group": "全國連鎖",
-      "area": "大國藥妝・參與實體免稅門市",
-      "category": "藥妝／雜貨",
-      "offer": "滿額 3%／5%／8% OFF",
-      "threshold": "未稅 ¥10,000 → 3%；¥30,000 → 5%；¥50,000 → 8%",
-      "validity": "活動頁未確認固定截止日",
-      "note": "付款前出示街口活動頁上的優惠券，並使用街口支付「日本版 PayPay 付款碼」結帳。一般刷卡不能直接套用這張合作券。\n部分商品除外；使用前請讓門市確認券面效期、適用品項與付款方式。\n這是街口支付合作券，不能把其他平台（例如樂天卡）的優惠與付款條件混用。\n另有網購折價碼活動，與這張日本實體門市券不同。",
-      "url": "https://mkt.jkopay.com/zh-TW/campaign/daikoku-coupon",
-      "source": "https://mkt.jkopay.com/zh-TW/campaign/daikoku-coupon",
-      "checkedOn": "2026/11/24",
-      "code": "",
-      "maps": "",
-      "regions": [
-        "全國連鎖"
-      ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "saved-18",
-      "title": "JUNGLE 密林",
-      "group": "跨區（依門市）",
-      "area": "東京・大阪・名古屋・福岡・札幌指定店",
-      "category": "品牌",
-      "offer": "滿額 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：券面未列截止日",
-      "note": "未稅 ¥5,500（含稅 ¥6,050）起；僅限免稅交易與指定門市，部分商品除外。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/f6d342df737460f6bee4f31839fcc0e2.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-18",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "北海道",
-        "關東",
-        "中部／北陸",
-        "關西",
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-q",
-      "title": "LAOX 樂購仕",
-      "group": "跨區（依門市）",
-      "area": "東京・新千歲／成田機場指定店",
-      "category": "超市／電器",
-      "offer": "指定商品 8% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2026/12/31",
-      "note": "購買 ¥5,000 以上，限券面所列東京及部分機場門市；Apple、藥品等除外。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/b0d8f623b03b5ab743d4c190a996eefc.png",
-      "source": "https://alinchuang.my.canva.site/#page-q",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "北海道",
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-17",
-      "title": "Snow Peak",
-      "group": "跨區（依門市）",
-      "area": "東京・關西・北海道・九州等指定店",
-      "category": "品牌",
-      "offer": "滿額贈品／5%／7% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "¥10,000 起贈品、¥30,000 起 5%、¥50,000 起 7%；優惠擇一，限券面指定店。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/9bb9dafb36efc7227eb8076a744bd552.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-17",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "北海道",
-        "關東",
-        "關西",
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-13",
-      "title": "大丸／松坂屋",
-      "group": "跨區（依門市）",
-      "area": "大丸／松坂屋指定分店",
-      "category": "百貨",
-      "offer": "滿額 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/08/31",
-      "note": "含稅 ¥3,000 起，部分品牌與食品除外；另有滿額退稅贈美食券，條件看原券。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/bbdd13165e098d2214044a4f4e456a36.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-13",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "北海道",
-        "關東",
-        "中部／北陸",
-        "關西",
-        "中國地方"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-p",
-      "title": "AEON／AEON STYLE（本州・四國指定門市）",
-      "group": "跨區（依門市）",
-      "area": "本州、四國指定 AEON／AEON STYLE",
-      "category": "超市／電器",
-      "offer": "指定商品 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/02/28",
-      "note": "限原券列出的本州、四國實體店；不是所有日本 AEON 或 AEON MALL 通用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/567301a5d0a7437384a34568390dd42b.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-p",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "東北",
-        "關東",
-        "中部／北陸",
-        "關西",
-        "中國地方",
-        "四國"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-w",
-      "title": "ANA DUTY FREE SHOP・成田",
-      "group": "關東",
-      "area": "成田機場 T1",
-      "category": "機場",
-      "offer": "指定商品 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "券面列成田 T1 兩間指定店；白色戀人、獺祭等部分商品除外。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/dbae1a3071d371a2f9e6b5d93ce33646.png",
-      "source": "https://alinchuang.my.canva.site/#page-w",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-x",
-      "title": "ANA DUTY FREE SHOP・羽田 T2／T3 指定店",
-      "group": "關東",
-      "area": "羽田機場 T2／T3",
-      "category": "機場",
-      "offer": "指定商品 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "羽田 T2／T3 指定店，券面要求事先預約商品；不能視為所有免稅店通用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/11e74be46527450b8598d13dffc2e396.png",
-      "source": "https://alinchuang.my.canva.site/#page-x",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-19",
-      "title": "BRIEFING",
-      "group": "跨區（依門市）",
-      "area": "東京・京都・大阪・福岡等指定店",
-      "category": "品牌",
-      "offer": "指定商品 10% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/02/28",
-      "note": "限券面所列店，特價品不適用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/e4f32219a135a080afddd4514c5e0d5b.png",
-      "source": "https://alinchuang.my.canva.site/#page-19",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東",
-        "關西",
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-i",
-      "title": "COSMOS 科摩思",
-      "group": "跨區（依門市）",
-      "area": "東京・大阪・福岡指定店",
-      "category": "藥妝",
-      "offer": "5%／7%／9% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/12/31",
-      "note": "未稅 ¥10,000／¥30,000／¥50,000 三級門檻；只限券面所列四間門市。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/42856a3f162334c119e3fddcfd3b3d2d.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-i",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東",
-        "關西",
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-v",
-      "title": "JAPAN DUTY FREE",
-      "group": "關東",
-      "area": "成田機場",
-      "category": "機場",
-      "offer": "指定商品 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "成田機場指定免稅店；加熱式菸等部分商品除外，不可併用其他券。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/c345df03f1460c737e4de2fb182d07b4.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-v",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-z",
-      "title": "京王百貨・新宿店",
-      "group": "關東",
-      "area": "東京・新宿",
-      "category": "百貨",
-      "offer": "滿額 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "單次未稅 ¥3,000 起；食品、特價及指定品牌除外，付款前出示。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/1b10c2e10afa3634dd43c09fd68cd09c.png",
-      "source": "https://alinchuang.my.canva.site/#page-z",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-11",
-      "title": "東武百貨・池袋本店",
-      "group": "關東",
-      "area": "東京・池袋",
-      "category": "百貨",
-      "offer": "5% 折扣券兌換券",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/09/30",
-      "note": "攜護照至池袋本店 2F 旅客服務處換券；適用未稅單價 ¥1,000 起商品。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/a42e09fce56c369d7aa771bd1958bba6.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-11",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-e",
-      "title": "福太郎藥妝",
-      "group": "關東",
-      "area": "東京・千葉",
-      "category": "藥妝",
-      "offer": "3%／5%／8% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/04/30",
-      "note": "含稅 ¥10,000／¥30,000／¥50,000 三級門檻；僅限東京、千葉指定店。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/a950656427147cde2c14927e36a4155e.png",
-      "source": "https://alinchuang.my.canva.site/#page-e",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關東"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-f",
-      "title": "杏林堂 Kyorindo",
-      "group": "中部／北陸",
-      "area": "靜岡等指定門市",
-      "category": "藥妝",
-      "offer": "4%／6%／8% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/02/28",
-      "note": "含稅 ¥10,000／¥30,000／¥50,000 三級門檻；限參與免稅門市。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/97f3320570c743ffee1914d9352138e7.png",
-      "source": "https://alinchuang.my.canva.site/#page-f",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "中部／北陸"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-g",
-      "title": "LADY 藥妝",
-      "group": "跨區（依門市）",
-      "area": "愛媛・兵庫・德島・香川・岡山・高知・廣島",
-      "category": "藥妝",
-      "offer": "3%／5%／7% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/02/28",
-      "note": "含稅 ¥10,000／¥30,000／¥50,000 三級門檻；指定地區與門市適用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/cc4ad1a7e07270a8d2162605b581df10.png",
-      "source": "https://alinchuang.my.canva.site/#page-g",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關西",
-        "中國地方",
-        "四國"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-12",
-      "title": "近鐵百貨",
-      "group": "關西",
-      "area": "關西等指定百貨",
-      "category": "百貨",
-      "offer": "滿額 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2026/12/31",
-      "note": "單次未稅 ¥2,000 起；限阿倍野海闊天空、上本町等券面指定分店。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/4ffb824d07f66c1c5c4b35e9b8939350.png",
-      "source": "https://alinchuang.my.canva.site/#page-12",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "關西"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-h",
-      "title": "Wants／Wellness",
-      "group": "跨區（依門市）",
-      "area": "廣島・山口・島根・鳥取・九州指定地區",
-      "category": "藥妝",
-      "offer": "3%／5%／7% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "含稅 ¥10,000／¥30,000／¥50,000 三級門檻；券面列沖繩除外，依品牌地域使用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/0f920abe1f171d6c01d89f014667321a.png",
-      "source": "https://alinchuang.my.canva.site/#page-h",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "中國地方",
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
       "id": "drug-eleven",
       "title": "Drug Eleven ドラッグイレブン",
       "group": "跨區（依門市）",
-      "area": "九州、沖繩指定免稅門市",
+      "area": "福岡免稅店、那霸國際通店、石垣島 4 家指定店",
       "category": "藥妝／雜貨",
       "offer": "滿額 3%／5%／7% OFF",
       "threshold": "含稅 ¥10,000 → 3%；¥30,000 → 5%；¥50,000 → 7%",
       "validity": "至 2027/02/28",
-      "note": "付款前出示對應級距的優惠券與護照；先確認該門市適用。\n限符合資格的免稅交易與指定門市，不可與其他優惠併用。\n折扣從店內含稅標價扣除；部分商品不適用，結帳後不能補折扣。\n不直接視為所有 Drug Eleven 門市通用，依該張券的適用清單為準。",
-      "url": "https://matcha-jp.com/tw/coupon/138",
-      "source": "https://alinchuang.my.canva.site/#page-b",
-      "checkedOn": "2026/12/01",
+      "note": "付款前出示 LikeJapan 當期券與護照。限指定店、不可併用。舊網址曾顯示不同截止日，請用本卡的合作券。",
+      "url": "https://app.likejapan.com/en-us/coupon/drug-eleven-coupon-en",
+      "source": "https://app.likejapan.com/en-us/coupon/drug-eleven-coupon-en",
+      "checkedOn": "2026/12/21",
       "code": "",
       "maps": "",
       "regions": [
         "九州",
         "沖繩"
       ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "saved-d",
-      "title": "OHGA 大賀藥局",
-      "group": "九州",
-      "area": "九州指定實體店，依原券",
-      "category": "藥妝",
-      "offer": "每滿 ¥10,000 折 ¥500",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2028/12/31",
-      "note": "按稅前金額計；券面明列沖繩地區、處方藥店及部分並設店不適用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/086df78a1190fae83dc47c73d7f50f17.png",
-      "source": "https://alinchuang.my.canva.site/#page-d",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "九州"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
+      "verification": "已查原頁"
     },
     {
       "id": "murasaki",
       "title": "MURASAKI SPORTS",
       "group": "沖繩",
-      "area": "Rycom",
+      "area": "AEON MALL Okinawa Rycom 內的 MURASAKI SPORTS",
       "category": "運動／服飾",
       "offer": "指定商品 5% OFF",
       "threshold": "部分商品除外；券頁未列滿額門檻",
       "validity": "至 2027/02/28",
-      "note": "結帳前出示手機上的官方優惠券畫面。\n外國旅客限定，不能與其他折扣或活動併用。\n列印無效；這間與 SPORTS DEPO 是不同店家。",
+      "note": "付款前出示商場官網的手機券，限外國旅客、不接受列印、不可併用。",
       "url": "https://en.aeonmall.global/mall/okinawarycom/coupons/258",
       "source": "https://en.aeonmall.global/mall/okinawarycom/coupons/258",
-      "checkedOn": "2026/11/24",
+      "checkedOn": "2026/12/21",
       "code": "",
       "maps": "",
       "regions": [
         "沖繩"
       ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "paris-miki",
-      "title": "PARIS MIKI 巴黎三城",
-      "group": "沖繩",
-      "area": "那霸・Main Place 2F",
-      "category": "服飾／眼鏡",
-      "offer": "指定商品 5% OFF",
-      "threshold": "限券面所列門市與適用商品",
-      "validity": "原券標示至 2026/12/31",
-      "note": "逛 Main Place 時，先向 2F 門市確認這張券與所購商品適用；付款前出示。\n不能與其他折扣併用，結帳後不能補折；其他事項依門市當日公告。\n券面列那霸 Main Place 店，不直接視為所有巴黎三城分店通用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/02523dd4b9eb92c7aa5d45d292be12ba.png",
-      "source": "https://alinchuang.my.canva.site/#page-1a",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "maps": "https://www.google.com/maps/search/?api=1&query=PARIS+MIKI+那覇メインプレイス店",
-      "regions": [
-        "沖繩"
-      ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "depo",
-      "title": "SPORTS DEPO 天久店",
-      "group": "沖繩",
-      "area": "那霸・天久",
-      "category": "運動／服飾",
-      "offer": "指定商品 5% OFF",
-      "threshold": "券頁列滿 ¥5,500（含稅）",
-      "validity": "券頁目前列至 2027/12/31",
-      "note": "付款前出示 LikeJapan 優惠券畫面；辦理旅客退稅時帶護照。\n外國旅客限定，部分商品除外，不可與其他折扣併用。\n天久店列於 Alpen 官方旅客免稅店名單；實際適用品項請結帳前確認。",
-      "url": "https://app.likejapan.com/en-us/coupon/alpen-coupon-en",
-      "source": "https://app.likejapan.com/en-us/coupon/alpen-coupon-en",
-      "checkedOn": "2026/11/24",
-      "code": "",
-      "maps": "",
-      "regions": [
-        "沖繩"
-      ],
-      "verification": "舊版收藏，行前請查原券"
+      "verification": "已查原頁"
     },
     {
       "id": "aeon-okinawa",
@@ -831,156 +780,16 @@
       "offer": "指定商品 5% OFF",
       "threshold": "限參與直營店與適用商品",
       "validity": "官方頁列至 2026/12/31",
-      "note": "付款前打開永旺琉球官方券頁，直接出示原券；不能用截圖或列印。\n限遊日外國旅客，不能與其他折扣券併用。\n僅適用沖繩縣內指定 AEON、MaxValu、AEON DRUG；The Big 與專賣店除外。\n與 Rycom 的 ¥500 兌換券不同；原站另一張 AEON／AEON STYLE 券請另查適用區域，勿直接混用。",
+      "note": "限永旺琉球指定直營店與適用商品。付款前開原頁，不能截圖、列印或併用。原頁列到 2026/12/31，未確認續期。",
       "url": "https://world.aeon-ryukyu.jp/tc/shopping/5-off-coupon/",
-      "source": "https://alinchuang.my.canva.site/#page-p",
-      "checkedOn": "2026/12/01",
+      "source": "https://world.aeon-ryukyu.jp/tc/shopping/5-off-coupon/",
+      "checkedOn": "2026/12/21",
       "code": "",
       "maps": "",
       "regions": [
         "沖繩"
       ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "aoyama",
-      "title": "洋服の青山・那霸新都心店",
-      "group": "沖繩",
-      "area": "那霸・新都心",
-      "category": "服飾／眼鏡",
-      "offer": "指定商品 10% OFF",
-      "threshold": "優惠券未另列折扣門檻；免稅資格另計",
-      "validity": "原券標示至 2027/06/30",
-      "note": "付款前向店員出示原券與護照，確認所購商品適用後結帳。\n限定品、福袋、Outlet 及訂製商品等不適用；不能與其他券或部分促銷套餐併用。\n折扣與免稅／退稅分開計算，免稅資格依門市確認。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/750d58911dd90408c096eca2ce65a4e8.png",
-      "source": "https://alinchuang.my.canva.site/#page-16",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "maps": "https://www.google.com/maps/search/?api=1&query=洋服の青山+那覇新都心店",
-      "regions": [
-        "沖繩"
-      ],
-      "verification": "舊版收藏，行前請查原券"
-    },
-    {
-      "id": "saved-a",
-      "title": "KoKuMiN 國民藥妝",
-      "group": "跨區（依門市）",
-      "area": "KoKuMiN 指定免稅門市",
-      "category": "藥妝",
-      "offer": "5%／8% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/12/31",
-      "note": "未稅 ¥10,000 起 5%；¥30,000 起 8%；券面列每人每月一次，部分商品除外。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/84d6fd99ac133a4861d721a50fa5ff24.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-a",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-6",
-      "title": "SUGI 藥局",
-      "group": "跨區（依門市）",
-      "area": "指定免稅門市",
-      "category": "藥妝",
-      "offer": "4%／6%／8% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/02/28",
-      "note": "¥10,000／¥30,000／¥50,000 三級門檻；食品等部分商品除外。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/23fce69d9c4edd9394f9b975640d1a5e.png",
-      "source": "https://alinchuang.my.canva.site/#page-6",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-8",
-      "title": "SUNDRUG 尚都樂客",
-      "group": "跨區（依門市）",
-      "area": "指定免稅門市",
-      "category": "藥妝",
-      "offer": "3%／5%／7% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：券面未列截止日",
-      "note": "未稅 ¥10,000／¥30,000／¥50,000 三級門檻；不可與其他券併用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/2705831a00acecef0ecb4a09cf33ac50.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-8",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-15",
-      "title": "Victoria 維多利亞",
-      "group": "跨區（依門市）",
-      "area": "指定門市",
-      "category": "品牌",
-      "offer": "指定商品 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/03/31",
-      "note": "Victoria、Victoria Golf、L-Breath 等券面所列品牌；不與其他券併用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/f45ee7f3f8ac63cd6c3a17d9abc06c44.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-15",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-10",
-      "title": "西武／SOGO",
-      "group": "跨區（依門市）",
-      "area": "池袋、橫濱等指定百貨",
-      "category": "百貨",
-      "offer": "滿額 5% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/12/31",
-      "note": "指定分店、未稅 ¥1,000 起；食品、專賣店等除外，出示護照與原券。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/41af7bffbf3efac166bbb6dc58b5fbf6.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-10",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
-    },
-    {
-      "id": "saved-9",
-      "title": "鶴羽藥妝 TSURUHA",
-      "group": "跨區（依門市）",
-      "area": "指定免稅門市",
-      "category": "藥妝",
-      "offer": "3%／5%／7% OFF",
-      "threshold": "詳見原券",
-      "validity": "原券標示：2027/12/31",
-      "note": "含稅 ¥10,000／¥30,000／¥50,000 三級門檻；與其他集團品牌券分開使用。",
-      "url": "https://alinchuang.my.canva.site/_assets/media/3141a489a0fd2632a23766838f74cdc5.jpg",
-      "source": "https://alinchuang.my.canva.site/#page-9",
-      "checkedOn": "2026/12/01",
-      "code": "",
-      "regions": [
-        "跨區（依門市）"
-      ],
-      "verification": "舊版收藏，行前請查原券",
-      "maps": ""
+      "verification": "已查原頁"
     }
   ],
   "pending": [],
@@ -994,7 +803,6 @@
     "中國地方",
     "四國",
     "九州",
-    "沖繩",
-    "跨區（依門市）"
+    "沖繩"
   ]
 }

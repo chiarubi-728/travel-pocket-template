@@ -159,8 +159,8 @@ test('coupon tabs filter by actual region in web and downloaded HTML',()=>{
  for(const single of [false,true]){
   const result=render(blank,'#coupons',single,false,{},'2026-12-21');
   assert.match(result.body,/全日本優惠券/);
-  assert.match(result.body,/46／46/);
-  assert.doesNotMatch(result.body,/沖繩優先|創作者合作碼/);
+  assert.match(result.body,/37／37/);
+  assert.doesNotMatch(result.body,/沖繩優先|創作者合作碼|尚未重查/);
   const tohoku=result.setCouponRegion('東北');
   assert.match(tohoku,/三井 OUTLET PARK/);
   assert.doesNotMatch(tohoku,/永旺琉球/);
