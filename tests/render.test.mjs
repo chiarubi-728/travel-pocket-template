@@ -11,6 +11,10 @@ const day={id:'day-test',date:'2090-03-08',title:'市區 → 溫泉',mode:'walki
 const withTrip=(...events)=>({...blank,id:'qa-trip-seoul',title:'假行程',destination:'測試市',startDate:day.date,endDate:day.date,days:[{...day,events}],stays:[{id:'stay',title:'測試旅館',date:day.date,time:'15:00',mapQuery:'測試旅館',confirmation:'住宿已確認'}]});
 const fakeTrip=withTrip({...event,confirmation:'已確認',boardingMap:'https://www.google.com/maps/search/?api=1&query=FakeBoard',arrivalMap:'https://www.google.com/maps/search/?api=1&query=FakeArrival',url:'https://example.com/tickets'});
 const single=read('旅行口袋-單檔預覽.html');
+test('standalone HTML also identifies itself as UTF-8 when served as plain text',()=>{
+ assert.match(single,/^\uFEFF<!doctype html>/i);
+ assert.match(single,/<title>旅行口袋/);
+});
 const blocks=[...single.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 
 function render(trip,hash='',standalone=false,record=false,initialStorage={},date=''){

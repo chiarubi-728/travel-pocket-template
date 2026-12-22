@@ -4,6 +4,7 @@
 | --- | --- |
 | 第一次使用、選 HTML／網址／PDF | [快速開始](../START-HERE.txt) · [公版首頁](../README.md) |
 | 交給 AI 建成這趟旅行 | [可複製的啟動提示詞](AI-START-PROMPT.txt) · [AI 開發交接](AI-HANDOFF.md) · [行程 JSON 格式](TRIP-SCHEMA.md) |
+| 修改既有旅行、升級或轉成網站 | [八組常用修改指令](PROMPT-EXAMPLES.md) |
 | 發布或讓同行跨裝置共編 | [ChatGPT Sites](SITES-SETUP.md) · [自選 Cloudflare](CLOUD-SETUP.md) |
 | 啟用旅伴暱稱與個人待辦 | [進階選配安裝、限制及測試](../addons/traveler-checklists/README.md) |
 | 查優惠券、水溝蓋的來源與日期 | [資料來源](DATA-SOURCES.md) · [優惠券複查紀錄](COUPON-AUDIT-2026-12-21.md) |
@@ -14,7 +15,7 @@
 - **公版以 GitHub `main` 為準。** 日常修改在 `web/`；`web/data/trip.json` 是預載的空白旅程，須與直接開網頁使用的 `trip.js` 同步。優惠券和水溝蓋也各有同名 JSON／JS，兩者要一致。`PACKAGE-INFO.json` 記錄套件快照的筆數與日期。
 - **生成檔不要手改。** `node scripts/build.mjs` 生成靜態 `dist/`；`node scripts/single-file.mjs` 把公版做成「旅行口袋-單檔預覽.html」。共編版本才用 `node scripts/build-sites.mjs` 產生 Sites Worker；`worker/`、`drizzle/` 和 `migrations/` 是後端與資料庫設定。
 - **ZIP 是完整原始碼，不是公開網址。** GitHub 的 **Code → Download ZIP** 會包含該版本已提交的原始碼、文件與單檔，不含本機 `dist/`、資料庫狀態或 Git 歷史。需要後端的選配由新旅程先行安裝，不加到其他輸出。
-- **入口下載是獨立快照。** 網站下載的 `.txt` 內是公版的單檔 HTML，不會跟著 GitHub 自動更新；不同旅程的成品也不會隨公版更新。公開入口換版時，用合併後的單檔原樣更新下載檔，並同步更新版本化的下載檔名與連結。
+- **入口下載是獨立快照。** 網站下載的 `.txt` 內是公版的單檔 HTML，不會跟著 GitHub 自動更新；不同旅程的成品也不會隨公版更新。產生單檔時會加入 UTF-8 BOM，讓瀏覽器直接讀取 TXT 也能辨識中文。公開入口換版時，用合併後的單檔原樣更新下載檔，並同步更新版本化的下載檔名與連結。
 
 ## 修改後怎麼確認？
 
