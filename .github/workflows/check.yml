@@ -16,6 +16,8 @@ jobs:
           package-manager-cache: false
       - name: Test data and travel helpers
         run: node --test tests/*.test.mjs
+      - name: Test optional traveler checklists
+        run: node --test addons/traveler-checklists/test.mjs
       - name: Check JavaScript
         run: |
           node --check web/assets/app.js

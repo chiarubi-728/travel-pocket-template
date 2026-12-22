@@ -78,6 +78,10 @@ node scripts/build.mjs
 
 一個部署網址對應一份共用旅程。只有旅程擁有者同意「持有網址者可以編輯」時，才啟用免登入共用寫入。
 
+## 進階選配：旅伴身分與個人待辦
+
+可選擇啟用 1～16 位旅伴的免登入身分選擇、可修改暱稱、個人待辦與跨裝置同步。僅限有資料庫的網站，預設不啟用、不包含於單檔及入口提示詞。[選配安裝與限制](addons/traveler-checklists/README.md)。
+
 ## 搭配 AI 工具使用
 
 - ChatGPT／Codex：讀 `AGENTS.md`、`docs/AI-HANDOFF.md` 及 `docs/SITES-SETUP.md`，有 Sites 工具就預設發布到 `chatgpt.site`。
