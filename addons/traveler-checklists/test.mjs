@@ -105,14 +105,25 @@ test('UI asks unrenamed members on explicit choice only; skip and autosync do no
  const flush=()=>new Promise(r=>setImmediate(r));
  const select=async id=>{events['#tc-choose:click']({target:{closest:()=>({dataset:{member:String(id)}})}});await flush();await flush()};
  runInNewContext(await read(root,'addons/traveler-checklists/travelers.js'),{window,document:{querySelector:node},localStorage:{getItem:key=>local.get(key),setItem:(key,v)=>local.set(key,v)},location:{protocol:'https:'},fetch,confirm:()=>true,console});
- await flush();await select(1);assert.equal(node('#tc-dialog').open,true);assert.equal(node('#tc-name-heading').textContent,'要先取個暱稱嗎？');assert.equal(node('#tc-cancel').textContent,'先略過');
+ await flush();
+ assert.match(node('#tc-choose').innerHTML,/data-member="1"[^>]*><strong>1<\/strong><\/button>/);
+ assert.match(node('#tc-choose').innerHTML,/data-member="2"[^>]*><strong>旅伴乙<\/strong><\/button>/);
+ assert.doesNotMatch(node('#tc-choose').innerHTML,/<small>|旅伴 2/);
+ await select(1);assert.equal(node('#tc-name').textContent,'1');assert.equal(node('#tc-dialog').open,true);assert.equal(node('#tc-name-heading').textContent,'要先取個暱稱嗎？');assert.equal(node('#tc-cancel').textContent,'先略過');
  events['#tc-cancel:click']();assert.equal(node('#tc-dialog').open,false);const opens=node('#tc-dialog').opens;
  events['window:focus']();await flush();await flush();assert.equal(node('#tc-dialog').opens,opens);
  await select(2);assert.equal(node('#tc-dialog').opens,opens);
+ assert.equal(node('#tc-name').textContent,'旅伴乙');assert.equal(node('#tc-status').textContent,'已同步・旅伴乙');
  await select(3);assert.equal(node('#tc-dialog').opens,opens); // even a saved numeric nickname counts
  await select(4);assert.equal(node('#tc-dialog').opens,opens); // read-only will not offer a write
  await select(1);assert.equal(node('#tc-dialog').open,true);
- node('#tc-name-input').value='1';await events['#tc-name-form:submit']({preventDefault(){}});assert.equal(profiles[1].hasName,true);assert.equal(node('#tc-dialog').open,false);
+ node('#tc-name-input').value='旅伴甲 <測試>';await events['#tc-name-form:submit']({preventDefault(){}});assert.equal(profiles[1].hasName,true);assert.equal(node('#tc-dialog').open,false);
+ assert.equal(node('#tc-name').textContent,'旅伴甲 <測試>');
+ assert.match(node('#tc-choose').innerHTML,/data-member="1"[^>]*><strong>旅伴甲 &lt;測試&gt;<\/strong><\/button>/);
  const after=node('#tc-dialog').opens;await select(2);await select(1);assert.equal(node('#tc-dialog').opens,after);
+ assert.equal(node('#tc-status').textContent,'已同步・旅伴甲 <測試>');
+ assert.equal(local.get('travel-pocket-traveler-v1:test-trip'),'1');
+ events['window:focus']();await flush();await flush();
+ assert.equal(node('#tc-name').textContent,'旅伴甲 <測試>');
  events['#tc-rename:click']();assert.equal(node('#tc-dialog').open,true);assert.equal(node('#tc-name-heading').textContent,'修改暱稱');
 });
