@@ -14,7 +14,7 @@
 - **公版以 GitHub `main` 為準。** 日常修改在 `web/`；`web/data/trip.json` 是預載的空白旅程，須與直接開網頁使用的 `trip.js` 同步。優惠券和水溝蓋也各有同名 JSON／JS，兩者要一致。`PACKAGE-INFO.json` 記錄套件快照的筆數與日期。
 - **生成檔不要手改。** `node scripts/build.mjs` 生成靜態 `dist/`；`node scripts/single-file.mjs` 把公版做成「旅行口袋-單檔預覽.html」。共編版本才用 `node scripts/build-sites.mjs` 產生 Sites Worker；`worker/`、`drizzle/` 和 `migrations/` 是後端與資料庫設定。
 - **ZIP 是完整原始碼，不是公開網址。** GitHub 的 **Code → Download ZIP** 會包含該版本已提交的原始碼、文件與單檔，不含本機 `dist/`、資料庫狀態或 Git 歷史。需要後端的選配由新旅程先行安裝，不加到其他輸出。
-- **入口下載是獨立快照。** 網站下載的 `.txt` 內是公版的單檔 HTML，不會跟著 GitHub 自動更新；不同旅程的成品也不會隨公版更新。公開入口換版時，用合併後的單檔原樣更新下載檔，並同步切換下載版本參數。
+- **入口下載是獨立快照。** 網站下載的 `.txt` 內是公版的單檔 HTML，不會跟著 GitHub 自動更新；不同旅程的成品也不會隨公版更新。公開入口換版時，用合併後的單檔原樣更新下載檔，並同步更新版本化的下載檔名與連結。
 
 ## 修改後怎麼確認？
 
