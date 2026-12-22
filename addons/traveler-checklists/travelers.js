@@ -12,12 +12,13 @@ function render(){if(!cfg)return;$('#tc-choose').innerHTML=cfg.members.map(m=>'<
  $('#tc-groups').innerHTML=cfg.groups.map(g=>'<section class="tc-card"><h2>'+esc(g.name)+'</h2>'+g.items.map(t=>row(t)).join('')+'</section>').join('');
  $('#tc-custom').innerHTML=profile.custom.length?profile.custom.map(t=>row(t,true)).join(''):'<p>還沒有個人新增項目。</p>';
 }
-async function choose(id){if(busy||!cfg?.members.some(m=>m.id===id))return;const mySeq=++seq;status('讀取中…');try{let p=await api('/'+id);if(mySeq!==seq)return;profile=p;preferred=id;try{localStorage.setItem(key,String(id))}catch{}render();status(p.editable?'已同步・旅伴 '+id:'已讀取・本站尚未開放寫入')}catch(e){if(mySeq===seq)status(e.message)}}
+function openNameDialog(first=false){if(!profile?.editable)return;$('#tc-name-heading').textContent=first?'要先取個暱稱嗎？':'修改暱稱';$('#tc-name-hint').hidden=!first;$('#tc-cancel').textContent=first?'先略過':'取消';$('#tc-name-input').value=first?'':profile.name;$('#tc-name-input').placeholder=first?'輸入暱稱':'';if(!$('#tc-dialog').open)$('#tc-dialog').showModal();}
+async function choose(id,askName=false){if(busy||!cfg?.members.some(m=>m.id===id))return;const mySeq=++seq;status('讀取中…');try{let p=await api('/'+id);if(mySeq!==seq)return;profile=p;preferred=id;try{localStorage.setItem(key,String(id))}catch{}render();status(p.editable?'已同步・旅伴 '+id:'已讀取・本站尚未開放寫入');if(askName&&p.hasName===false&&p.editable)openNameDialog(true)}catch(e){if(mySeq===seq)status(e.message)}}
 async function start(){if(busy)return;const mySeq=++seq;status('連線中…');try{const next=await api();if(mySeq!==seq)return;cfg=next;render();if(cfg.members.some(m=>m.id===preferred))await choose(preferred);else status(cfg.editable?'先選擇你的編號。':'本站尚未開放寫入，只能查看。')}catch(e){if(mySeq===seq){cfg=null;profile=null;$('#tc-choose').textContent='未連線';$('#tc-person').hidden=true;status(e.message)}}}
 async function save(kind,body){if(!profile||busy||!profile.editable)return false;const id=profile.id;busy=true;++seq;render();status('儲存中…');try{const next=await api('/'+id+'/'+kind,body);profile=next;cfg.members=cfg.members.map(m=>m.id===id?{id,name:next.name}:m);status('已同步');return true}catch(e){status('未儲存：'+e.message);return false}finally{busy=false;render()}}
-$('#tc-choose').addEventListener('click',e=>{const b=e.target.closest('[data-member]');if(b)choose(Number(b.dataset.member))});
+$('#tc-choose').addEventListener('click',e=>{const b=e.target.closest('[data-member]');if(b)choose(Number(b.dataset.member),true)});
 $('#tc-retry').addEventListener('click',start);
-$('#tc-rename').addEventListener('click',()=>{$('#tc-name-input').value=profile.name;$('#tc-dialog').showModal()});
+$('#tc-rename').addEventListener('click',()=>openNameDialog(false));
 $('#tc-cancel').addEventListener('click',()=>$('#tc-dialog').close());
 $('#tc-name-form').addEventListener('submit',async e=>{e.preventDefault();const name=$('#tc-name-input').value.trim();if(name&&await save('name',{name}))$('#tc-dialog').close()});
 $('#tc-person').addEventListener('change',e=>{if(e.target.matches('[data-task]'))save('check',{task:e.target.dataset.task,done:e.target.checked})});
