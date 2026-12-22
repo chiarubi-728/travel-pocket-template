@@ -1,0 +1,7 @@
+{
+  "members": 4,
+  "groups": [
+    {"name":"行前準備","items":[{"id":"passport","label":"確認護照及入境文件"},{"id":"flights","label":"確認交通與航班"},{"id":"stay","label":"確認住宿與集合資訊"},{"id":"insurance","label":"確認旅遊保險"},{"id":"payment","label":"確認付款方式及現金"}]},
+    {"name":"行李","items":[{"id":"clothes","label":"準備衣物"},{"id":"charger","label":"準備充電器及行動電源"},{"id":"documents","label":"備份必要行程文件"}]}
+  ]
+}
