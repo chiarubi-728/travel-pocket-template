@@ -9,5 +9,6 @@ for(const file of ['data/trip.js','data/coupons.js','data/pokefuta.js','assets/c
  // A replacement function preserves literal $&, $` and $' in authored code.
  html=html.replace('<script src="'+file+'"></script>',()=>'<script>'+code+'</script>');
 }
-await writeFile(new URL('旅行口袋-單檔預覽.html',root),html);
+// The same bytes are served as text/plain on the prompt builder. Signal UTF-8 to text viewers.
+await writeFile(new URL('旅行口袋-單檔預覽.html',root),'\uFEFF'+html.replace(/^\uFEFF/,''));
 console.log('Created standalone HTML. Shared hosting still needs the worker and database.');
