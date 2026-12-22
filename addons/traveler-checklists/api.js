@@ -8,7 +8,7 @@ async function tcProfile(db,id,editable){
   db.prepare('SELECT task_id,done FROM pocket_traveler_check WHERE member_id=?').bind(id).all(),
   db.prepare('SELECT id,label FROM pocket_traveler_task WHERE member_id=? ORDER BY created_at,id').bind(id).all()
  ]);
- return {id,name:name?.name??String(id),editable,checks:Object.fromEntries(checks.results.map(x=>[x.task_id,x.done===1])),custom:custom.results};
+ return {id,name:name?.name??String(id),hasName:Boolean(name),editable,checks:Object.fromEntries(checks.results.map(x=>[x.task_id,x.done===1])),custom:custom.results};
 }
 async function travelerPocket(request,env){
  const url=new URL(request.url),p=url.pathname;

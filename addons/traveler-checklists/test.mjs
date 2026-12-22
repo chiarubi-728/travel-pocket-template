@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {runInNewContext} from 'node:vm';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 async function fixture(){
  const wd=await mkdtemp(path.join(os.tmpdir(),'travel-checklists-'));
@@ -52,6 +53,10 @@ test('default build remains opt-out, optional install produces worker and isolat
   const initial=await(await a('/api/travelers')).json();
   assert.deepEqual(initial.members.map(x=>x.name),['1','2','3','4']);
   assert.equal(initial.editable,true);
+  assert.equal((await(await a('/api/travelers/1')).json()).hasName,false);
+  assert.equal((await(await a('/api/travelers/4/name',{name:'4'})).json()).hasName,true);
+  assert.equal((await(await b('/api/travelers/4')).json()).hasName,true);
+  assert.equal((await(await a('/api/travelers/3')).json()).hasName,false);
   assert.equal((await b('/api/travelers/5')).status,404);
   const check=(await(await ro('/api/travelers')).json());assert.equal(check.editable,false);
   assert.equal((await ro('/api/travelers/1/name',{name:'不能寫'})).status,403);
@@ -60,7 +65,7 @@ test('default build remains opt-out, optional install produces worker and isolat
   assert.equal((await b('/api/travelers/2/name',{name:'旅伴乙'})).status,200);
   await Promise.all([a('/api/travelers/1/check',{task:'passport',done:true}),b('/api/travelers/2/check',{task:'flights',done:true})]);
   const ap=await(await b('/api/travelers/1')).json(),bp=await(await a('/api/travelers/2')).json();
-  assert.equal(ap.name,'旅伴甲');assert.equal(bp.name,'旅伴乙');
+  assert.equal(ap.name,'旅伴甲');assert.equal(bp.name,'旅伴乙');assert.equal(ap.hasName,true);assert.equal(bp.hasName,true);
   assert.equal(ap.checks.passport,true);assert.equal(bp.checks.passport,undefined);assert.equal(bp.checks.flights,true);assert.equal(ap.checks.flights,undefined);
   const created=await(await a('/api/travelers/1/custom',{op:'add',label:'測試待辦 <tag>'})).json();
   const task=created.custom[0];assert.equal(task.label,'測試待辦 <tag>');
@@ -84,4 +89,30 @@ test('installer accepts 1–16 people and rejects bad config before writing file
   run(wd,'addons/traveler-checklists/enable.mjs','--people','6');
   assert.match(await read(wd,'worker/pocket.js'),/const travelerConfig=\{"members":6/);
  }finally{await rm(wd,{recursive:true,force:true})}
+});
+
+
+test('UI asks unrenamed members on explicit choice only; skip and autosync do not open a naming dialog',async()=>{
+ const nodes=new Map(),events={},profiles={
+  1:{id:1,name:'1',hasName:false,editable:true,checks:{},custom:[]},
+  2:{id:2,name:'旅伴乙',hasName:true,editable:true,checks:{},custom:[]},
+  3:{id:3,name:'3',hasName:true,editable:true,checks:{},custom:[]},
+  4:{id:4,name:'4',hasName:false,editable:false,checks:{},custom:[]}
+ };
+ const node=s=>{if(!nodes.has(s))nodes.set(s,{textContent:'',value:'',hidden:false,open:false,opens:0,addEventListener:(type,f)=>events[s+':'+type]=f,showModal(){this.open=true;this.opens++},close(){this.open=false}});return nodes.get(s)};
+ const local=new Map(),window={TRAVEL_DATA:{trip:{id:'test-trip'}},addEventListener:(e,h)=>events['window:'+e]=h};
+ const fetch=async(path,options)=>({ok:true,json:async()=>{if(path==='/api/travelers')return {editable:true,groups:[{name:'行前',items:[{id:'passport',label:'護照'}]}],members:Object.values(profiles).map(p=>({id:p.id,name:p.name}))};const id=Number(path.match(/\/(\d+)/)[1]);if(path.endsWith('/name')){profiles[id].name=JSON.parse(options.body).name;profiles[id].hasName=true}return structuredClone(profiles[id])}});
+ const flush=()=>new Promise(r=>setImmediate(r));
+ const select=async id=>{events['#tc-choose:click']({target:{closest:()=>({dataset:{member:String(id)}})}});await flush();await flush()};
+ runInNewContext(await read(root,'addons/traveler-checklists/travelers.js'),{window,document:{querySelector:node},localStorage:{getItem:key=>local.get(key),setItem:(key,v)=>local.set(key,v)},location:{protocol:'https:'},fetch,confirm:()=>true,console});
+ await flush();await select(1);assert.equal(node('#tc-dialog').open,true);assert.equal(node('#tc-name-heading').textContent,'要先取個暱稱嗎？');assert.equal(node('#tc-cancel').textContent,'先略過');
+ events['#tc-cancel:click']();assert.equal(node('#tc-dialog').open,false);const opens=node('#tc-dialog').opens;
+ events['window:focus']();await flush();await flush();assert.equal(node('#tc-dialog').opens,opens);
+ await select(2);assert.equal(node('#tc-dialog').opens,opens);
+ await select(3);assert.equal(node('#tc-dialog').opens,opens); // even a saved numeric nickname counts
+ await select(4);assert.equal(node('#tc-dialog').opens,opens); // read-only will not offer a write
+ await select(1);assert.equal(node('#tc-dialog').open,true);
+ node('#tc-name-input').value='1';await events['#tc-name-form:submit']({preventDefault(){}});assert.equal(profiles[1].hasName,true);assert.equal(node('#tc-dialog').open,false);
+ const after=node('#tc-dialog').opens;await select(2);await select(1);assert.equal(node('#tc-dialog').opens,after);
+ events['#tc-rename:click']();assert.equal(node('#tc-dialog').open,true);assert.equal(node('#tc-name-heading').textContent,'修改暱稱');
 });
