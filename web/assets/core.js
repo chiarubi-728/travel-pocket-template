@@ -43,7 +43,7 @@ function localTravelClock(now=new Date()){
  return {date:[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-'),minute:now.getHours()*60+now.getMinutes()};
 }
 function timeWindow(value){
- const parsed=String(value??'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—－〜～~至]\s*([01]?\d|2[0-3]):([0-5]\d))?(?!\d)/);
+ const parsed=String(value??'').normalize('NFKC').trim().replace(/^(?:建議\s*)?(?:大?約\s*)?/,'').match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—－〜～~至]\s*([01]?\d|2[0-3]):([0-5]\d))?(?!\d)/);
  if(!parsed)return null;
  const start=Number(parsed[1])*60+Number(parsed[2]);
  const end=parsed[3]===undefined?start:Number(parsed[3])*60+Number(parsed[4]);
