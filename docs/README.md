@@ -4,6 +4,7 @@
 | --- | --- |
 | 第一次使用、選 HTML／網址／PDF | [快速開始](../START-HERE.txt) · [公版首頁](../README.md) |
 | 交給 AI 建成這趟旅行 | [可複製的啟動提示詞](AI-START-PROMPT.txt) · [AI 開發交接](AI-HANDOFF.md) · [行程 JSON 格式](TRIP-SCHEMA.md) |
+| 只讀行程、依指定 ID 打包選配 | [唯讀靜態網站與單檔](READONLY.md) |
 | 修改既有旅行、升級或轉成網站 | [八組常用修改指令](PROMPT-EXAMPLES.md) |
 | 發布或讓同行跨裝置共編 | [ChatGPT Sites](SITES-SETUP.md) · [自選 Cloudflare](CLOUD-SETUP.md) |
 | 啟用旅伴暱稱與個人待辦 | [進階選配安裝、限制及測試](../addons/traveler-checklists/README.md) |

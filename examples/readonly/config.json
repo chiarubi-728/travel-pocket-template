@@ -1,0 +1,11 @@
+{
+  "mode": "readonly",
+  "palette": "forest",
+  "pages": {
+    "food": ["f1"],
+    "gifts": [],
+    "bookmarks": [],
+    "coupons": ["saved-p"],
+    "lids": ["496"]
+  }
+}
