@@ -190,7 +190,7 @@ function localTravelClock(now=new Date()){
  return {date:[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-'),minute:now.getHours()*60+now.getMinutes()};
 }
 function timeWindow(value){
- const parsed=String(value??'').trim().match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—－〜～~至]\s*([01]?\d|2[0-3]):([0-5]\d))?(?!\d)/);
+ const parsed=String(value??'').normalize('NFKC').trim().replace(/^(?:建議\s*)?(?:大?約\s*)?/,'').match(/^([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—－〜～~至]\s*([01]?\d|2[0-3]):([0-5]\d))?(?!\d)/);
  if(!parsed)return null;
  const start=Number(parsed[1])*60+Number(parsed[2]);
  const end=parsed[3]===undefined?start:Number(parsed[3])*60+Number(parsed[4]);
@@ -303,6 +303,58 @@ async function connect(report=false){
  if(bookmarks.status==='fulfilled'&&Array.isArray(bookmarks.value.entries))sharedBookmarks=bookmarks.value;
  render();
 }
+// Display-only bounds. Never substitute these for a next-stop clock.
+const periods=new Map([
+ ['上午',[0,12*60]],['上午至中午',[0,14*60]],['午餐',[11*60,14*60]],
+ ['下午',[12*60,18*60]],['晚間',[18*60,24*60]]
+]);
+function journalWindow(time){
+ const text=time.normalize('NFKC').trim();
+ const period=periods.get(text);
+ if(period)return {start:period[0],end:period[1],broad:true};
+ // Whole field only. No date rollover, time zone or incidental clock inference.
+ const m=text.match(/^(?:建議\s*)?(?:大?約\s*)?([01]?\d|2[0-3]):([0-5]\d)(?:\s*[-–—〜~至]\s*([01]?\d|2[0-3]):([0-5]\d))?$/);
+ if(!m)return null;
+ const start=Number(m[1])*60+Number(m[2]);
+ const end=m[3]===undefined?start:Number(m[3])*60+Number(m[4]);
+ return end<start?null:{start,end};
+}
+function journalOrder(original,events){
+ // Within this day overrides occupy the original slots; custom rows follow.
+ const rows=events.map((event,index)=>{
+  const slot=journalWindow(event.time),base=original[index];
+  const old=base&&journalWindow(base.time);
+  const move=slot&&!slot.broad&&(!old||slot.start!==old.start||slot.end!==old.end);
+  return {event,index,slot,move};
+ });
+ // If fixed anchors disagree, leave this row in place. Ties, unknowns and
+ // overlapping intervals must stay on their original side of the row.
+ const anchors=rows.filter(r=>!r.move);
+ for(const r of rows){
+  if(!r.move)continue;
+  let seenLater=false;
+  for(const a of anchors){
+   const later=a.slot&&a.slot.start>r.slot.end;
+   const earlier=a.slot&&a.slot.end<r.slot.start;
+   if(later||(!earlier&&a.index>r.index))seenLater=true;
+   else if(seenLater){r.move=false;break;}
+  }
+ }
+ // Stable insertion across strictly disjoint neighbours only. Never compare
+ // two unchanged stops with a global sort or mutate the plan/journal.
+ for(let i=1;i<rows.length;i++){
+  const row=rows[i];
+  let j=i;
+  while(j>0){
+   const prev=rows[j-1];
+   if(!(row.move||prev.move)||!row.slot||!prev.slot||row.slot.end>=prev.slot.start)break;
+   rows[j]=prev;
+   j--;
+  }
+  rows[j]=row;
+ }
+ return rows.map(r=>r.event);
+}
 function daysForView(){
  if(timelineMode==='personal')return trip.days;
  const source=D.trip.days;
@@ -314,9 +366,11 @@ function daysForView(){
    const v=overrides.get(journalId(day.id,e.id));
    return v?{...e,title:v.title,time:v.time,mapQuery:v.mapQuery||e.mapQuery,record:v.note,status:v.status}:e;
   });
-  for(const {id,data:v} of edits)if(v.custom==='true')events.push({id,title:v.title,time:v.time,mapQuery:v.mapQuery,note:'',record:v.note,status:v.status});
-  const rank=e=>{const m=e.time.match(/^(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):e.time.includes('上午')?540:e.time.includes('午餐')?720:e.time.includes('下午')?840:e.time.includes('晚')?1080:1440;};
-  return {...day,events:edits.length?events.sort((a,b)=>rank(a)-rank(b)):events};
+  // GET is ordered by record ID; use the same deterministic custom-row order
+  // immediately after a save and after reload, without changing saved records.
+  const custom=edits.filter(x=>x.data.custom==='true').sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  for(const {id,data:v} of custom)events.push({id,title:v.title,time:v.time,mapQuery:v.mapQuery,note:'',record:v.note,status:v.status});
+  return {...day,events:edits.length?journalOrder(day.events,events):events};
  });
 }
 const journalId=(dayId,eventId)=>JSON.stringify([dayId,eventId]);
@@ -334,7 +388,7 @@ function openCloudJournal(dayId,id){
  const revision=saved?.revision||0;
  openEditor('共用旅行紀錄','<p class="hint">儲存到雲端後，能開啟此網站的人都看得到。私人內容請用個人紀錄。</p>'+field('title','景點名稱',e.title,'text',true)+field('time','時間',e.time)+field('mapQuery','Google 地圖搜尋名稱',e.mapQuery)+selectfield('status','狀態',[['planned','預定／待走'],['done','已去過'],['skipped','略過']],e.status)+textfield('note','共用心得／臨時調整',e.note),async v=>{
   stash(temp,v);const result=await cloudApi('journal','PUT',{id:key,revision,data:{...v,dayId,custom:String(!isOriginal)}});
-  journal.entries=journal.entries.filter(x=>x.id!==key).concat(result.entry);
+  journal.entries=saved?journal.entries.map(x=>x.id===key?result.entry:x):journal.entries.concat(result.entry);
   stash(temp,null);render();
  });
  captureDraft=()=>stash(temp,Object.fromEntries(new FormData(form)));
