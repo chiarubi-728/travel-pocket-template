@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-only",
+  "title": "散步練習曲",
+  "subtitle": "兩天一夜・合成測試",
+  "destination": "示範島",
+  "startDate": "2030-04-01",
+  "endDate": "2030-04-02",
+  "flights": [
+    {"id":"a1","date":"2030-04-01","time":"08:00","title":"測試航班 XX000","confirmation":"已確認"}
+  ],
+  "stays": [
+    {"id":"s1","date":"04/01–04/02","title":"示範旅店","mapQuery":"示範島旅店"}
+  ],
+  "days": [
+    {
+      "id":"d1","date":"2030-04-01","title":"沿岸散步","mode":"walking",
+      "events":[
+        {"id":"e1","time":"10:00","title":"海港站集合","mapQuery":"示範島海港站","status":"planned","record":"","note":""},
+        {"id":"e2","time":"建議 11:00–12:00","title":"燈塔展望台","mapQuery":"示範島燈塔","status":"planned","record":"","note":"","transport":true,"travelMode":"transit","boardingMap":"https://www.google.com/maps/search/?api=1&query=TestPier","arrivalMap":"https://www.google.com/maps/search/?api=1&query=TestLight"},
+        {"id":"e3","time":"","title":"貝殼小徑","mapQuery":"示範島步道","status":"planned","record":"","note":"","optional":true}
+      ]
+    },
+    {
+      "id":"d2","date":"2030-04-02","title":"市集早晨","mode":"walking",
+      "events":[
+        {"id":"e4","time":"09:30","title":"晨光市集","mapQuery":"示範島市集","status":"planned","record":"","note":""}
+      ]
+    }
+  ],
+  "food": [{"id":"f1","title":"海風食堂","category":"午餐","area":"海港","mapQuery":"示範島食堂"}],
+  "gifts": [{"id":"g1","title":"星砂餅乾","area":"市集"}],
+  "bookmarks": [{"id":"b1","title":"木棧道觀景點","mapQuery":"示範島木棧道"}],
+  "visits": {},
+  "notes": ""
+}
